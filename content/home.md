@@ -8,9 +8,8 @@ template = "home.html"
   <div class="hero-grid">
     <div class="hero-copy-block">
       <p class="eyebrow">Sangharsh Jadhav</p>
-      <p class="hero-role">Technical Account Manager | Enterprise Implementation Lead | Solutions Specialist</p>
+      <h1 class="hero-role" id="hero-title">Technical Account Manager | Enterprise Implementation Lead | Solutions Specialist</h1>
       <p class="location">Pune, India · Hybrid / Remote · US and Global Time Zones</p>
-      <h1 id="hero-title">Stop choosing between an engineer who can't face clients and an account manager who can't debug the stack.</h1>
       <p class="hero-copy">Most teams are forced to split the role or absorb endless friction between Support, Sales, and Engineering. I sit directly in the middle: hands-on enough to isolate a firewall, VLAN, Linux, or API defect myself, and commercially grounded enough to protect enterprise renewals and lead executive escalations.</p>
       <div class="hero-actions"><a class="button primary" href="/Sangharsh_Jadhav_TAM_Resume.pdf">Download Resume <span aria-hidden="true">↓</span></a><a class="button secondary" href="https://www.linkedin.com/in/thesangha" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="text-link" href="mailto:smj.engg@icloud.com">Email</a></div>
     </div>
