@@ -22,10 +22,10 @@ jobs:
           sudo mv zola /usr/local/bin/
 
       - name: Build site
-        run: |
-          zola build
-          test -s public/home/index.html
-          cp public/home/index.html public/index.html
+        run: zola build
+
+      - name: Verify homepage output
+        run: grep -q "Stop choosing between an engineer" public/index.html
 
       - name: Configure AWS credentials via OIDC
         uses: aws-actions/configure-aws-credentials@v4

@@ -1,5 +1,6 @@
 +++
 title = "Sangharsh Jadhav"
+description = "Technical Account Manager, Enterprise Implementation Lead, and Solutions Specialist bridging AWS, Linux, and network depth with global team leadership and commercial operations."
 template = "home.html"
 +++
 
@@ -13,7 +14,7 @@ template = "home.html"
       <p class="hero-copy">Most teams are forced to split the role or absorb endless friction between Support, Sales, and Engineering. I sit directly in the middle: hands-on enough to isolate a firewall, VLAN, Linux, or API defect myself, and commercially grounded enough to protect enterprise renewals and lead executive escalations.</p>
       <div class="hero-actions"><a class="button primary" href="/Sangharsh_Jadhav_TAM_Resume.pdf">Download Resume <span aria-hidden="true">↓</span></a><a class="button secondary" href="https://www.linkedin.com/in/thesangha">LinkedIn</a><a class="text-link" href="mailto:smj.engg@icloud.com">Email</a></div>
     </div>
-    <figure class="hero-portrait"><img src="/headshot.png" alt="Sangharsh Jadhav" width="1400" height="1680" /></figure>
+    <figure class="hero-portrait"><img src="/headshot.jpg" alt="Sangharsh Jadhav" width="768" height="1553" fetchpriority="high" /></figure>
   </div>
 </section>
 
@@ -69,7 +70,7 @@ template = "home.html"
   <p><strong>Education:</strong> B.E., Mechanical Engineering, College of Engineering, Osmanabad (2012 to 2016)</p>
 </section>
 
-<section class="contact" aria-labelledby="contact-title">
+<section class="contact" id="contact" aria-labelledby="contact-title">
   <h2 id="contact-title">Contact</h2>
   <p>Currently open to Technical Account Manager (TAM), Implementation Lead, and Solutions / Pre-Sales Engineer roles (Pune Hybrid/On-site or Remote; immediate joiner, experienced across US and global time zones).</p>
   <p><a href="mailto:smj.engg@icloud.com">smj.engg@icloud.com</a> | <a href="https://www.linkedin.com/in/thesangha">LinkedIn: thesangha</a> | <a href="tel:+919404214958">+91-9404214958</a></p>

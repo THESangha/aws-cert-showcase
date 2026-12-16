@@ -1,0 +1,15 @@
+{%- set page_path = current_path | default(value="/") -%}
+{%- if page_path == "/" or page_path == "/home/" -%}
+	{{- config.title -}}
+{%- elif page.title -%}
+	{{- page.title ~ " - " ~ config.title -}}
+{%- elif section.title -%}
+	{{- section.title ~ " - " ~ config.title -}}
+{%- elif term.name -%}
+	{{- term.name ~ " - " ~ config.title -}}
+{%- elif taxonomy.name -%}
+	{%- set taxonomy_title = taxonomy.name | capitalize -%}
+	{{- taxonomy_title ~ " - " ~ config.title -}}
+{%- else -%}
+	{{- config.title -}}
+{%- endif -%}

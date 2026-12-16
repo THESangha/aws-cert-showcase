@@ -20,7 +20,7 @@ theme = "catppuccin-mocha"
 [extra]
 default_theme = false
 accent_color = "oklch(0.18 0.02 225)"
-bundled_fonts = true
+bundled_fonts = false
 styles = ["executive-portfolio.css"]
 scripts = []
 site_name = "Sangharsh Jadhav"
