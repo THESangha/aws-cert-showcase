@@ -307,6 +307,18 @@ section.executive-hero h2.hero-role {
   object-position: center top;
   filter: none;
 }
+.hero-portrait img.no-hover,
+.hero-portrait img.no-hover:hover {
+  cursor: default;
+  transform: none;
+  transition: none;
+  box-shadow: none;
+  border-radius: 0;
+}
+.hero-portrait img.no-hover {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 76%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 76%, transparent 100%);
+}
 
 #main-content > section { scroll-margin: 0; }
 #main-content > section:target {
