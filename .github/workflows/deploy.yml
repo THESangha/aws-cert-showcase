@@ -25,7 +25,7 @@ jobs:
         run: zola build
 
       - name: Verify homepage output
-        run: grep -q "Stop choosing between an engineer" public/index.html
+        run: grep -q '<h2 class="hero-role" id="hero-title">Technical Account Manager' public/index.html
 
       - name: Configure AWS credentials via OIDC
         uses: aws-actions/configure-aws-credentials@v4
