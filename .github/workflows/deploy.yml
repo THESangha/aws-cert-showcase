@@ -24,6 +24,7 @@ jobs:
       - name: Build site
         run: |
           zola build
+          test -s public/home/index.html
           cp public/home/index.html public/index.html
 
       - name: Configure AWS credentials via OIDC

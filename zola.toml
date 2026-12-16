@@ -21,7 +21,7 @@ theme = "catppuccin-mocha"
 default_theme = false
 accent_color = "oklch(0.18 0.02 225)"
 bundled_fonts = true
-styles = ["custom.css"]
+styles = ["executive-portfolio.css"]
 scripts = []
 site_name = "Sangharsh Jadhav"
 # Put all your custom variables hereme
