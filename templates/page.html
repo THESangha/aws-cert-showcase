@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block content %}
+<article class="editorial-page">
+	{% include "partials/editorial-header.html" %}
+	{%- include "partials/statements.html" -%}
+	{%- if page.extra.toc and not page.extra.toc_sidebar -%}
+		{%- include "partials/toc.html" -%}
+	{%- endif -%}
+	<div class="editorial-content">
+		{{ page.content | safe }}
+	</div>
+</article>
+{% endblock content %}

@@ -1,14 +1,10 @@
 # The URL the site will be built for
 base_url = "https://aws.sangharshjadhav.com"
-title = "Sangharsh Jadhav"
-description = "A blog about my journey to AWS certification"
+title = "Sangharsh Jadhav | Technical Account Manager and Implementation Lead"
+description = "Technical Account Manager, Enterprise Implementation Lead, and Solutions Specialist bridging AWS, Linux, and network depth with global team leadership and commercial operations."
 theme = "duckquill"
 default_language = "en"
 
-taxonomies = [
-    { name = "tags", feed = true },
-    { name = "categories" },
-]
 
 # Whether to automatically compile all Sass files in the sass directory
 compile_sass = true
@@ -22,18 +18,12 @@ build_search_index = false
 theme = "catppuccin-mocha"
 
 [extra]
-default_theme = "auto"
-accent_color = "oklch(0.76 0.1 275)"
+default_theme = false
+accent_color = "oklch(0.18 0.02 225)"
 bundled_fonts = true
 styles = ["custom.css"]
-scripts = ["interactions.js"]
+scripts = []
 site_name = "Sangharsh Jadhav"
-source_url = "https://github.com/daidodo/duckquill"
-socials = [
-    { name = "LinkedIn", url = "https://www.linkedin.com/in/thesangha" },
-    { name = "GitHub", url = "https://github.com/THESangha" },
-    { name = "WhatsApp", url = "https://wa.me/919404214958?text=Hi%20Sangharsh" },
-]
 # Put all your custom variables hereme
 
 [extra.footer]
@@ -42,13 +32,14 @@ copyright = "&copy; 2026 Sangharsh Jadhav"
 show_powered_by = false
 
 [extra.nav]
+show_theme_switcher = false
+show_feed = false
+show_repo = false
 links = [
-    { name = "Blog", url = "/blog/" },
-    { name = "Projects", url = "/projects/" },
-    { name = "CV", url = "/cv.pdf" },
-    { name = "Links", menu = [
-        { name = "LinkedIn", url = "https://www.linkedin.com/in/thesangha" },
-        { name = "GitHub", url = "https://github.com/THESangha" },
-        { name = "WhatsApp", url = "https://wa.me/919404214958?text=Hi%20Sangharsh" },
-    ] },
+    { name = "Overview", url = "#overview" },
+    { name = "My Path", url = "#my-path" },
+    { name = "Case Studies", url = "#case-studies" },
+    { name = "Stack", url = "#stack" },
+    { name = "Resume (PDF)", url = "/Sangharsh_Jadhav_TAM_Resume.pdf" },
+    { name = "LinkedIn", url = "https://www.linkedin.com/in/thesangha" },
 ]

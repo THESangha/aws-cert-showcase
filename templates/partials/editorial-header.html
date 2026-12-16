@@ -1,0 +1,25 @@
+{%- set date_format = macros_translate::translate(key="date_format", default="%B %d, %Y", language_strings=language_strings) -%}
+{%- set date_locale = macros_translate::translate(key="date_locale", default="en_US", language_strings=language_strings) -%}
+
+<header class="editorial-header">
+	<div class="editorial-meta">
+		{%- if page.date -%}
+			<time datetime="{{ page.date | date(format=' %+') }}">{{ page.date | date(format=date_format, locale=date_locale) }}</time>
+		{%- else -%}
+			<span>Project</span>
+		{%- endif -%}
+		{%- if page.taxonomies.tags -%}
+			<span aria-hidden="true">·</span>
+			{%- for tag in page.taxonomies.tags -%}
+				<a href="{{ get_taxonomy_url(kind='tags', name=tag, lang=lang) }}">{{ tag }}</a>{% if not loop.last %}<span aria-hidden="true">,</span>{% endif %}
+			{%- endfor -%}
+		{%- endif -%}
+	</div>
+	<h1>{{ page.title }}</h1>
+	{%- if page.description -%}
+		<p class="editorial-subtitle">{{ page.description }}</p>
+	{%- endif -%}
+	{%- if page.authors -%}
+		<p class="editorial-author">By {% include "partials/authors.html" %}</p>
+	{%- endif -%}
+</header>

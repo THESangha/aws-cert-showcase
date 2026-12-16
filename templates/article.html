@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<article class="editorial-page">
+	{%- if page.extra.banner -%}
+		<div id="banner-container">
+			<img id="banner" class="full-bleed{% if page.extra.banner_pixels %} pixels{% endif %}" src="{{ current_url ~ page.extra.banner }}" {% if config.markdown.lazy_async_image %}decoding="async" loading="lazy"{% endif %} />
+		</div>
+	{%- endif -%}
+
+	{% include "partials/editorial-header.html" %}
+	{%- include "partials/statements.html" -%}
+	{%- if page.extra.toc and not page.extra.toc_sidebar -%}
+		{%- include "partials/toc.html" -%}
+	{%- endif -%}
+	<div class="editorial-content">
+		{{ page.content | safe }}
+	</div>
+</article>
+
+{%- if page.extra.comments.id -%}
+	{%- include "partials/comments.html" -%}
+{%- endif -%}
+
+{%- if page.lower or page.higher -%}
+	<hr />
+	<nav id="post-nav">
+		{%- if page.higher -%}
+			<a class="post-nav-item post-nav-prev" href="{{ page.higher.permalink }}">
+				<div class="nav-arrow">Previous</div>
+				<span class="post-title">{{ page.higher.title }}</span>
+			</a>
+		{%- endif -%}
+		{%- if page.lower -%}
+			<a class="post-nav-item post-nav-next" href="{{ page.lower.permalink }}">
+				<div class="nav-arrow">Next</div>
+				<span class="post-title">{{ page.lower.title }}</span>
+			</a>
+		{%- endif -%}
+	</nav>
+{%- endif -%}
+{% endblock content %}

@@ -22,7 +22,9 @@ jobs:
           sudo mv zola /usr/local/bin/
 
       - name: Build site
-        run: zola build
+        run: |
+          zola build
+          cp public/home/index.html public/index.html
 
       - name: Configure AWS credentials via OIDC
         uses: aws-actions/configure-aws-credentials@v4
