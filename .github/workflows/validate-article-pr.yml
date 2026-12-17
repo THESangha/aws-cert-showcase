@@ -1,0 +1,45 @@
+name: Validate Article Review PR
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "content/articles/**"
+      - "scripts/**"
+      - "zola.toml"
+      - "templates/**"
+      - ".github/workflows/validate-article-pr.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out site
+        uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Test publishing tools
+        run: python -m unittest discover -s scripts -p "test_*.py"
+
+      - name: Validate scheduled articles
+        run: python scripts/validate_scheduled_articles.py
+
+      - name: Install Zola
+        run: |
+          curl -sL https://github.com/getzola/zola/releases/download/v0.22.1/zola-v0.22.1-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          sudo mv zola /usr/local/bin/
+
+      - name: Check site
+        run: zola check
+
+      - name: Build site
+        run: zola build

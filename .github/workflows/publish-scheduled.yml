@@ -1,0 +1,82 @@
+name: Publish Scheduled Articles
+
+on:
+  schedule:
+    - cron: "30 3 * * *"
+  workflow_dispatch:
+    inputs:
+      publish_linkedin:
+        description: "Also publish due LinkedIn posts"
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency:
+  group: scheduled-publishing
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out site
+        uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Release due scheduled articles
+        run: python3 scripts/prepare_scheduled_articles.py
+
+      - name: Install Zola
+        run: |
+          curl -sL https://github.com/getzola/zola/releases/download/v0.22.1/zola-v0.22.1-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          sudo mv zola /usr/local/bin/
+
+      - name: Build site
+        run: zola build
+
+      - name: Verify homepage output
+        run: grep -q '<h1 class="hero-title" id="hero-title">It all starts with asking the right questions.</h1>' public/index.html
+
+      - name: Configure AWS credentials via OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::440890470649:role/github-actions-aws-cert-showcase
+          aws-region: us-east-1
+
+      - name: Sync site to S3
+        run: aws s3 sync public/ s3://sangharshjadhav-aws-cert-showcase --delete
+
+      - name: Invalidate CloudFront cache
+        run: aws cloudfront create-invalidation --distribution-id E1E5SZB6IX3PWZ --paths "/*"
+
+      - name: Publish due LinkedIn posts
+        if: github.event_name == 'schedule' || inputs.publish_linkedin
+        env:
+          LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
+          LINKEDIN_AUTHOR_URN: ${{ secrets.LINKEDIN_AUTHOR_URN }}
+          LINKEDIN_VERSION: ${{ vars.LINKEDIN_VERSION }}
+        run: python3 scripts/publish_linkedin.py
+
+      - name: Save release and LinkedIn state
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .github/publishing-state.json content/articles
+          if git diff --cached --quiet; then
+            echo "No publishing state changed."
+            exit 0
+          fi
+          git commit -m "Record scheduled LinkedIn posts [skip ci]"
+          git push origin HEAD:main

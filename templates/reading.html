@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% import "macros/translate.html" as macros_translate %}
+
+{% block content %}
+{% set site_strings = load_data(path="i18n/site_" ~ lang ~ ".toml", required=false) %}
+<section class="reading-hub" aria-labelledby="reading-title">
+  <header>
+    <p class="eyebrow">{{ macros_translate::translate(key="reading_eyebrow", default="A living collection", language_strings=site_strings) }}</p>
+    <h1 id="reading-title">{{ page.title }}</h1>
+    <p>{{ page.description }}</p>
+  </header>
+  {{ page.content | safe }}
+</section>
+{% endblock content %}

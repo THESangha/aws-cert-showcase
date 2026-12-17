@@ -1,6 +1,6 @@
 +++
 title = "Sangharsh Jadhav"
-description = "Systems thinking, technical account management, and enterprise implementation across support, infrastructure, and AI-assisted workflows."
+description = "Technical account management, enterprise implementation, and practical notes on technology, career growth, and ideas worth exploring."
 template = "home.html"
 +++
 
@@ -12,9 +12,38 @@ template = "home.html"
       <p class="hero-role">Systems Thinking · Technical Account Management · Implementation &amp; Solutions</p>
       <p class="location">Pune, India · Hybrid / Remote · US &amp; Global Time Zones</p>
       <p class="hero-copy">Most careers pick one lane. Mine connects the systems between them: commercial sales and account management, financial reconciliations, security and surveillance infrastructure, and hands-on technical support. I bring that end-to-end perspective to enterprise deployments and implementation, cloud AI and RAG knowledge-retrieval workflows such as Atlassian Rovo, and global team leadership—turning complex customer problems into clear, reliable outcomes.</p>
-      <div class="hero-actions"><a class="button secondary" href="https://www.linkedin.com/in/thesangha" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="button secondary" href="mailto:smj.engg@icloud.com">Email</a></div>
+      <div class="hero-actions">
+        <a class="button primary" href="/articles/">Explore articles <span aria-hidden="true">→</span></a>
+        <a class="button secondary" href="https://www.linkedin.com/in/thesangha" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a class="button text-link" href="/Sangharsh_Jadhav_TAM_Resume.pdf">View resume <span aria-hidden="true">↓</span></a>
+      </div>
     </div>
     <figure class="hero-portrait"><img class="no-hover" src="/photo-transparent.webp" alt="Sangharsh Jadhav" width="646" height="1415" fetchpriority="high" /></figure>
+  </div>
+</section>
+
+<section class="home-content-hub" id="ideas" aria-labelledby="ideas-title">
+  <header>
+    <p class="eyebrow">Learn in public</p>
+    <h2 id="ideas-title">A professional profile—and a place for ideas.</h2>
+    <p>I write about what I’m learning across technology, customer work, career growth, and life. Expect practical notes, thoughtful reading, and useful signals from a fast-changing tech world—not a claim to have everything figured out.</p>
+  </header>
+  <div class="hub-grid">
+    <article class="hub-card">
+      <h3>Field notes</h3>
+      <p>Lessons from enterprise implementations, troubleshooting, cloud, and AI-assisted workflows.</p>
+      <a href="/articles/">Explore articles <span aria-hidden="true">→</span></a>
+    </article>
+    <article class="hub-card">
+      <h3>Reading &amp; ideas</h3>
+      <p>Books, thoughtful people, and reliable sources that help me understand technology and grow.</p>
+      <a href="/reading/">Browse the reading list <span aria-hidden="true">→</span></a>
+    </article>
+    <article class="hub-card">
+      <h3>Follow along</h3>
+      <p>Want new writing in your Substack reader or inbox? Follow there. This website does not collect email addresses.</p>
+      <a href="https://substack.com/@selfjournals" target="_blank" rel="noopener noreferrer">Follow on Substack <span aria-hidden="true">↗</span></a>
+    </article>
   </div>
 </section>
 
@@ -97,6 +126,6 @@ template = "home.html"
 <section class="contact" id="contact" aria-labelledby="contact-title">
   <h2 id="contact-title">Contact</h2>
   <p>Currently open to Technical Account Manager (TAM), Customer Success Manager, Implementation Lead, and Solutions / Pre-Sales Engineer roles (Pune Hybrid/On-site or Remote; immediate joiner, experienced across US and global time zones).</p>
-  <p><a href="/articles/">Read articles</a> · <a href="https://substack.com/@selfjournals" target="_blank" rel="noopener noreferrer">Subscribe on Substack</a></p>
-  <p><a href="mailto:smj.engg@icloud.com">smj.engg@icloud.com</a> | <a href="https://www.linkedin.com/in/thesangha" target="_blank" rel="noopener noreferrer">LinkedIn: thesangha</a> | <a href="tel:+919404214958">+91-9404214958</a></p>
+  <p><a href="/articles/">Read articles</a> · <a href="https://substack.com/@selfjournals" target="_blank" rel="noopener noreferrer">Follow on Substack</a></p>
+  <p><a href="mailto:smj.engg@icloud.com">smj.engg@icloud.com</a> | <a href="https://www.linkedin.com/in/thesangha" target="_blank" rel="noopener noreferrer">LinkedIn: thesangha</a></p>
 </section>

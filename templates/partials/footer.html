@@ -1,10 +1,86 @@
+{% import "macros/translate.html" as macros_translate %}
+{% set site_strings = load_data(path="i18n/site_" ~ lang ~ ".toml", required=false) %}
+{% set localized_home = load_data(path="content/home." ~ lang ~ ".md", format="plain", required=false) %}
+{% set localized_reading = load_data(path="content/reading." ~ lang ~ ".md", format="plain", required=false) %}
+{% set localized_articles = load_data(path="content/articles/_index." ~ lang ~ ".md", format="plain", required=false) %}
+{% if localized_home %}
+{% set home_url = get_url(path="@/home.md", lang=lang) %}
+{% else %}
+{% set home_url = get_url(path="@/home.md") %}
+{% endif %}
+{% if localized_reading %}
+{% set reading_url = get_url(path="@/reading.md", lang=lang) %}
+{% else %}
+{% set reading_url = get_url(path="@/reading.md") %}
+{% endif %}
+{% if localized_articles %}
+{% set articles_url = get_url(path="@/articles/_index.md", lang=lang) %}
+{% else %}
+{% set articles_url = get_url(path="@/articles/_index.md") %}
+{% endif %}
 <footer id="site-footer">
-  <div class="footer-center">
-    <svg class="footer-motif" viewBox="0 0 120 90" aria-hidden="true" focusable="false"><circle cx="60" cy="45" r="32"/><path d="M60 69C38 57 37 39 60 17c23 22 22 40 0 52Zm0 0C43 72 27 64 19 48c18-4 32 2 41 21Zm0 0c17 3 33-5 41-21-18-4-32 2-41 21ZM28 76h64"/></svg>
-    <p class="footer-reflection">Clarity in thought. Stillness in escalation. Care in every detail.</p>
+  <div class="footer-inner">
+    <div class="footer-feature">
+      <div class="footer-brand">
+        <p class="footer-index" aria-hidden="true">01 /</p>
+        <a class="footer-name" href="{{ home_url }}#overview">Sangharsh Jadhav</a>
+        <p class="footer-note">{{ macros_translate::translate(key="tagline", default="Clarity in thought. Stillness in escalation. Care in every detail.", language_strings=site_strings) }}</p>
+        <ul class="footer-social-links">
+          <li><a href="mailto:smj.engg@icloud.com">{{ macros_translate::translate(key="email", default="Email", language_strings=site_strings) }} <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://www.linkedin.com/in/thesangha" target="_blank" rel="noopener noreferrer">{{ macros_translate::translate(key="linkedin", default="LinkedIn", language_strings=site_strings) }} <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://substack.com/@selfjournals" target="_blank" rel="noopener noreferrer">Self Journals on Substack <span aria-hidden="true">↗</span></a></li>
+          <li><a href="{{ get_url(path='Sangharsh_Jadhav_TAM_Resume.pdf') }}">{{ macros_translate::translate(key="resume", default="Resume", language_strings=site_strings) }} <span aria-hidden="true">↓</span></a></li>
+        </ul>
+      </div>
+      <section class="footer-newsletter" aria-labelledby="footer-newsletter-title">
+        <p class="footer-index" aria-hidden="true">02 /</p>
+        <p class="footer-newsletter-eyebrow">{{ macros_translate::translate(key="newsletter_eyebrow", default="Writing for curious minds", language_strings=site_strings) }}</p>
+        <h2 id="footer-newsletter-title">{{ macros_translate::translate(key="newsletter_heading", default="New writing, straight to your inbox", language_strings=site_strings) }}</h2>
+        <p class="footer-newsletter-description">{{ macros_translate::translate(key="newsletter_description", default="Practical notes on technology, AI, customer work, and ideas worth exploring.", language_strings=site_strings) }}</p>
+        <iframe
+          class="footer-substack-embed"
+          src="https://selfjournals.substack.com/embed"
+          title="{{ macros_translate::translate(key='newsletter_embed_title', default='Subscribe to Self Journals on Substack', language_strings=site_strings) }}"
+          width="480"
+          height="330"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <p class="footer-newsletter-note">{{ macros_translate::translate(key="newsletter_privacy", default="Signup and subscriber preferences are managed by Substack; this website does not store your email.", language_strings=site_strings) }}</p>
+      </section>
+    </div>
+    <nav class="footer-nav" aria-label="{{ macros_translate::translate(key='footer_navigation', default='Footer navigation', language_strings=site_strings) }}">
+      <div class="footer-link-group">
+        <h2>{{ macros_translate::translate(key="explore", default="Explore", language_strings=site_strings) }}</h2>
+        <ul>
+          <li><a href="{{ home_url }}#overview">{{ macros_translate::translate(key="profile", default="Profile", language_strings=site_strings) }}</a></li>
+          <li><a href="{{ home_url }}#case-studies">{{ macros_translate::translate(key="case_studies", default="Case studies", language_strings=site_strings) }}</a></li>
+          <li><a href="{{ home_url }}#stack">{{ macros_translate::translate(key="expertise", default="Expertise", language_strings=site_strings) }}</a></li>
+          <li><a href="{{ home_url }}#about-me">{{ macros_translate::translate(key="about", default="About", language_strings=site_strings) }}</a></li>
+          <li><a href="{{ home_url }}#contact">{{ macros_translate::translate(key="contact", default="Contact", language_strings=site_strings) }}</a></li>
+        </ul>
+      </div>
+      <div class="footer-link-group">
+        <h2>{{ macros_translate::translate(key="read_learn", default="Read & learn", language_strings=site_strings) }}</h2>
+        <ul>
+          <li><a href="{{ articles_url }}">{{ macros_translate::translate(key="articles", default="Articles", language_strings=site_strings) }}</a></li>
+          <li><a href="{{ reading_url }}">{{ macros_translate::translate(key="reading_ideas", default="Reading & ideas", language_strings=site_strings) }}</a></li>
+          <li><a href="{{ reading_url }}#books">{{ macros_translate::translate(key="books", default="Books", language_strings=site_strings) }}</a></li>
+          <li><a href="{{ reading_url }}#people">{{ macros_translate::translate(key="people_to_learn_from", default="People to learn from", language_strings=site_strings) }}</a></li>
+          <li><a href="{{ reading_url }}#signals">{{ macros_translate::translate(key="tech_signals", default="Tech signals", language_strings=site_strings) }}</a></li>
+        </ul>
+      </div>
+      <div class="footer-link-group">
+        <h2>{{ macros_translate::translate(key="connect", default="Connect", language_strings=site_strings) }}</h2>
+        <ul>
+          <li><a href="https://substack.com/@selfjournals" target="_blank" rel="noopener noreferrer">{{ macros_translate::translate(key="follow_substack", default="Follow on Substack", language_strings=site_strings) }} <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://www.linkedin.com/in/thesangha" target="_blank" rel="noopener noreferrer">{{ macros_translate::translate(key="linkedin", default="LinkedIn", language_strings=site_strings) }} <span aria-hidden="true">↗</span></a></li>
+          <li><a href="{{ get_url(path='Sangharsh_Jadhav_TAM_Resume.pdf') }}">{{ macros_translate::translate(key="resume", default="Resume", language_strings=site_strings) }} <span aria-hidden="true">↓</span></a></li>
+        </ul>
+      </div>
+    </nav>
   </div>
   <div class="footer-bottom">
     <p>&copy; 2026 Sangharsh Jadhav</p>
-    <a href="#overview">Back to top ↑</a>
+    <a href="{{ home_url }}#overview">{{ macros_translate::translate(key="back_to_top", default="Back to top", language_strings=site_strings) }} ↑</a>
   </div>
 </footer>

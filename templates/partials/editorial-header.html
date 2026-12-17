@@ -1,3 +1,4 @@
+{% set site_strings = load_data(path="i18n/site_" ~ lang ~ ".toml", required=false) %}
 {%- set date_format = macros_translate::translate(key="date_format", default="%B %d, %Y", language_strings=language_strings) -%}
 {%- set date_locale = macros_translate::translate(key="date_locale", default="en_US", language_strings=language_strings) -%}
 
@@ -6,7 +7,7 @@
 		{%- if page.date -%}
 			<time datetime="{{ page.date | date(format=' %+') }}">{{ page.date | date(format=date_format, locale=date_locale) }}</time>
 		{%- else -%}
-			<span>Project</span>
+			<span>{{ macros_translate::translate(key="project", default="Project", language_strings=site_strings) }}</span>
 		{%- endif -%}
 		{%- if page.taxonomies.tags -%}
 			<span aria-hidden="true">·</span>
@@ -20,6 +21,6 @@
 		<p class="editorial-subtitle">{{ page.description }}</p>
 	{%- endif -%}
 	{%- if page.authors -%}
-		<p class="editorial-author">By {% include "partials/authors.html" %}</p>
+		<p class="editorial-author">{{ macros_translate::translate(key="by", default="By", language_strings=site_strings) }} {% include "partials/authors.html" %}</p>
 	{%- endif -%}
 </header>

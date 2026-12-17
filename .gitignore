@@ -7,3 +7,10 @@ infra/*.tfvars
 
 # Zola build output
 public/
+
+# Python test caches
+__pycache__/
+*.py[cod]
+
+# Local publisher environment
+.venv-publisher/

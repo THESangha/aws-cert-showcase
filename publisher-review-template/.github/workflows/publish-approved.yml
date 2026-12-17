@@ -1,0 +1,52 @@
+name: Publish Approved Article Drafts
+
+on:
+  pull_request:
+    types: [closed]
+    branches: [main]
+    paths:
+      - "content/articles/**"
+
+permissions:
+  contents: read
+
+jobs:
+  sync-approved-articles:
+    if: github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out private review repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Check out public website repository
+        uses: actions/checkout@v4
+        with:
+          repository: THESangha/aws-cert-showcase
+          token: ${{ secrets.PUBLIC_REPO_TOKEN }}
+          ref: main
+          path: public-site
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Sync approved article drafts
+        run: >-
+          python scripts/sync_approved_articles.py
+          --source content/articles
+          --target public-site/content/articles
+
+      - name: Commit approved articles to the public site
+        run: |
+          if [ -z "$(git -C public-site status --porcelain -- content/articles)" ]; then
+            echo "No new approved articles to sync."
+            exit 0
+          fi
+          git -C public-site config user.name "github-actions[bot]"
+          git -C public-site config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C public-site add content/articles
+          git -C public-site commit -m "Add approved article drafts"
+          git -C public-site push origin HEAD:main

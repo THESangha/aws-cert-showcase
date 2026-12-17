@@ -1,7 +1,7 @@
 # The URL the site will be built for
 base_url = "https://sangharshjadhav.com"
-title = "Sangharsh Jadhav | Technical Account Manager and Implementation Lead"
-description = "Technical Account Manager, Enterprise Implementation Lead, and Solutions Specialist bridging AWS, Linux, and network depth with global team leadership and commercial operations."
+title = "Sangharsh Jadhav | Technical Account Manager & Implementation Lead"
+description = "Technical account management, enterprise implementation, and practical writing on cloud, AI, career growth, and ideas worth exploring."
 theme = "duckquill"
 default_language = "en"
 
@@ -21,10 +21,10 @@ theme = "catppuccin-mocha"
 
 [extra]
 default_theme = false
-accent_color = "oklch(0.18 0.02 225)"
+accent_color = "#1d1d1f"
 bundled_fonts = false
 styles = ["executive-portfolio.css"]
-scripts = []
+scripts = ["site-navigation.js"]
 site_name = "Sangharsh Jadhav"
 # Put all your custom variables hereme
 
@@ -34,14 +34,21 @@ copyright = "&copy; 2026 Sangharsh Jadhav"
 show_powered_by = false
 
 [extra.nav]
-show_theme_switcher = false
+show_theme_switcher = true
 show_feed = false
 show_repo = false
 links = [
-    { name = "Overview", url = "#overview" },
-    { name = "My Path", url = "#my-path" },
-    { name = "Case Studies", url = "#case-studies" },
-    { name = "Stack", url = "#stack" },
-    { name = "Resume (PDF)", url = "/Sangharsh_Jadhav_TAM_Resume.pdf" },
-    { name = "LinkedIn", url = "https://www.linkedin.com/in/thesangha" },
+    { name = "Profile", url = "/#overview" },
+    { name = "Articles", url = "/articles/" },
+    { name = "Reading & Ideas", url = "/reading/" },
+    { name = "Case Studies", url = "/#case-studies" },
+    { name = "About", url = "/#about-me" },
 ]
+
+[languages.hi]
+title = "Sangharsh Jadhav | तकनीकी खाता प्रबंधन और कार्यान्वयन"
+description = "क्लाउड, AI, करियर विकास और उपयोगी विचारों पर तकनीकी खाता प्रबंधन, एंटरप्राइज़ कार्यान्वयन और व्यावहारिक लेखन।"
+
+[languages.mr]
+title = "Sangharsh Jadhav | तांत्रिक खाते व्यवस्थापन आणि अंमलबजावणी"
+description = "क्लाउड, AI, करिअर विकास आणि उपयुक्त विचारांवरील तांत्रिक खाते व्यवस्थापन, एंटरप्राइझ अंमलबजावणी आणि व्यावहारिक लेखन."

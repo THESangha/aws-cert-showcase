@@ -1,0 +1,33 @@
+name: Validate Private Article Review PR
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "content/articles/**"
+      - "scripts/**"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out private review repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Test approved article sync
+        run: python -m unittest discover -s scripts -p "test_*.py"
+
+      - name: Validate article front matter
+        run: >-
+          python scripts/sync_approved_articles.py
+          --source content/articles
+          --target /tmp/publishing-validation
+          --validate-only

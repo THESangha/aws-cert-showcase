@@ -1,29 +1,102 @@
+{% import "macros/translate.html" as macros_translate %}
+{% set site_strings = load_data(path="i18n/site_" ~ lang ~ ".toml", required=false) %}
+{% set localized_home = load_data(path="content/home." ~ lang ~ ".md", format="plain", required=false) %}
+{% set localized_reading = load_data(path="content/reading." ~ lang ~ ".md", format="plain", required=false) %}
+{% set localized_articles = load_data(path="content/articles/_index." ~ lang ~ ".md", format="plain", required=false) %}
+{% if localized_home %}
+{% set home_url = get_url(path="@/home.md", lang=lang) %}
+{% else %}
+{% set home_url = get_url(path="@/home.md") %}
+{% endif %}
+{% if localized_reading %}
+{% set reading_url = get_url(path="@/reading.md", lang=lang) %}
+{% else %}
+{% set reading_url = get_url(path="@/reading.md") %}
+{% endif %}
+{% if localized_articles %}
+{% set articles_url = get_url(path="@/articles/_index.md", lang=lang) %}
+{% set articles_feed_url = get_url(path="articles/atom.xml", lang=lang) %}
+{% else %}
+{% set articles_url = get_url(path="@/articles/_index.md") %}
+{% set articles_feed_url = get_url(path="articles/atom.xml") %}
+{% endif %}
 <header id="site-nav">
-  <nav class="site-nav-inner" aria-label="Primary navigation">
-    <a href="#main-content" class="skip-link">Skip to main content</a>
-    <div class="nav-topline">
-      <div class="nav-topline-inner">
-        <a class="site-brand" href="/" aria-label="Sangharsh Jadhav, home">Sangharsh Jadhav</a>
-        <ul class="nav-links">
-          <li><a href="/#overview">Overview</a></li>
-          <li><a href="/#my-path">My Path</a></li>
-          <li><a href="/#case-studies">Case Studies</a></li>
-          <li><a href="/articles/">Articles</a></li>
-          <li><a href="/#stack">Expertise</a></li>
-          <li><a href="/#about-me">About</a></li>
-          <li><a href="/#contact">Contact</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="nav-subline">
-      <div class="nav-subline-inner">
-        <span class="nav-context">Professional Profile</span>
-        <div class="nav-actions">
-          <a class="nav-subscribe" href="https://substack.com/@selfjournals" target="_blank" rel="noopener noreferrer">Subscribe</a>
-          <a class="nav-linkedin" href="https://www.linkedin.com/in/thesangha" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
-          <a class="nav-resume" href="/Sangharsh_Jadhav_TAM_Resume.pdf">Resume <span aria-hidden="true">↓</span></a>
+  <nav class="site-nav-inner" aria-label="{{ macros_translate::translate(key='primary_navigation', default='Primary navigation', language_strings=site_strings) }}">
+    <a href="{{ home_url }}#overview" class="site-brand" aria-label="Sangharsh Jadhav, home">Sangharsh Jadhav</a>
+    <a href="#main-content" class="skip-link">{{ macros_translate::translate(key="skip_to_content", default="Skip to main content", language_strings=site_strings) }}</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+      <span>{{ macros_translate::translate(key="menu", default="Menu", language_strings=site_strings) }}</span>
+      <span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+    <div class="nav-menu" id="primary-navigation">
+      <ul class="nav-links">
+        <li><a href="{{ home_url }}#overview">{{ macros_translate::translate(key="profile", default="Profile", language_strings=site_strings) }}</a></li>
+        <li><a href="{{ articles_url }}">{{ macros_translate::translate(key="articles", default="Articles", language_strings=site_strings) }}</a></li>
+        <li><a href="{{ reading_url }}">{{ macros_translate::translate(key="reading_ideas", default="Reading & Ideas", language_strings=site_strings) }}</a></li>
+      </ul>
+      <details class="nav-tree closable">
+        <summary>{{ macros_translate::translate(key="site_map", default="Site map", language_strings=site_strings) }}</summary>
+        <div class="nav-tree-panel">
+          <ul class="site-map-tree">
+            <li>
+              <a href="{{ home_url }}#overview">{{ macros_translate::translate(key="home_profile", default="Home & profile", language_strings=site_strings) }}</a>
+              <ul>
+                <li><a href="{{ home_url }}#ideas">{{ macros_translate::translate(key="what_youll_find", default="What you’ll find here", language_strings=site_strings) }}</a></li>
+                <li><a href="{{ home_url }}#impact">{{ macros_translate::translate(key="impact", default="Impact", language_strings=site_strings) }}</a></li>
+                <li><a href="{{ home_url }}#my-path">{{ macros_translate::translate(key="my_path", default="My path", language_strings=site_strings) }}</a></li>
+                <li><a href="{{ home_url }}#how-i-operate">{{ macros_translate::translate(key="how_i_work", default="How I work", language_strings=site_strings) }}</a></li>
+                <li>
+                  <a href="{{ home_url }}#case-studies">{{ macros_translate::translate(key="case_studies", default="Case studies", language_strings=site_strings) }}</a>
+                  <ul><li><a href="{{ home_url }}#case-studies-follow-up">{{ macros_translate::translate(key="earlier_experience", default="Earlier experience", language_strings=site_strings) }}</a></li></ul>
+                </li>
+                <li><a href="{{ home_url }}#what-changes">{{ macros_translate::translate(key="team_impact", default="Team impact", language_strings=site_strings) }}</a></li>
+                <li><a href="{{ home_url }}#stack">{{ macros_translate::translate(key="expertise_credentials", default="Expertise & credentials", language_strings=site_strings) }}</a></li>
+                <li><a href="{{ home_url }}#about-me">{{ macros_translate::translate(key="about", default="About", language_strings=site_strings) }}</a></li>
+                <li><a href="{{ home_url }}#contact">{{ macros_translate::translate(key="contact", default="Contact", language_strings=site_strings) }}</a></li>
+              </ul>
+            </li>
+            <li>
+              <a href="{{ articles_url }}">{{ macros_translate::translate(key="articles_field_notes", default="Articles & field notes", language_strings=site_strings) }}</a>
+              <ul><li><a href="{{ articles_feed_url }}">{{ macros_translate::translate(key="atom_feed", default="Atom feed", language_strings=site_strings) }}</a></li></ul>
+            </li>
+            <li>
+              <a href="{{ reading_url }}">{{ macros_translate::translate(key="reading_ideas", default="Reading & ideas", language_strings=site_strings) }}</a>
+              <ul>
+                <li><a href="{{ reading_url }}#books">{{ macros_translate::translate(key="books", default="Books", language_strings=site_strings) }}</a></li>
+                <li><a href="{{ reading_url }}#people">{{ macros_translate::translate(key="people_to_learn_from", default="People to learn from", language_strings=site_strings) }}</a></li>
+                <li><a href="{{ reading_url }}#signals">{{ macros_translate::translate(key="tech_signals", default="Tech signals", language_strings=site_strings) }}</a></li>
+              </ul>
+            </li>
+            <li>
+              <a href="{{ home_url }}#contact">{{ macros_translate::translate(key="connect", default="Connect", language_strings=site_strings) }}</a>
+              <ul>
+                <li><a href="https://substack.com/@selfjournals" target="_blank" rel="noopener noreferrer">{{ macros_translate::translate(key="follow_substack", default="Follow on Substack", language_strings=site_strings) }}</a></li>
+                <li><a href="https://www.linkedin.com/in/thesangha" target="_blank" rel="noopener noreferrer">{{ macros_translate::translate(key="linkedin", default="LinkedIn", language_strings=site_strings) }}</a></li>
+                <li><a href="{{ get_url(path='Sangharsh_Jadhav_TAM_Resume.pdf') }}">{{ macros_translate::translate(key="resume", default="Resume", language_strings=site_strings) }}</a></li>
+              </ul>
+            </li>
+          </ul>
         </div>
+      </details>
+      {% include "partials/language-switcher.html" %}
+      <div class="nav-actions">
+        <a class="nav-subscribe" href="https://substack.com/@selfjournals" target="_blank" rel="noopener noreferrer">{{ macros_translate::translate(key="follow_substack", default="Follow on Substack", language_strings=site_strings) }} <span aria-hidden="true">↗</span></a>
+        <a class="nav-linkedin" href="https://www.linkedin.com/in/thesangha" target="_blank" rel="noopener noreferrer">{{ macros_translate::translate(key="linkedin", default="LinkedIn", language_strings=site_strings) }} <span aria-hidden="true">↗</span></a>
+        <a class="nav-resume" href="{{ get_url(path='Sangharsh_Jadhav_TAM_Resume.pdf') }}">{{ macros_translate::translate(key="resume", default="Resume", language_strings=site_strings) }} <span aria-hidden="true">↓</span></a>
       </div>
     </div>
+    {% if config.extra.default_theme or config.extra.nav.show_theme_switcher %}
+    <details id="theme-switcher" class="theme-switcher closable">
+      <summary aria-label="{{ macros_translate::translate(key='choose_appearance', default='Choose reading appearance', language_strings=site_strings) }}" title="{{ macros_translate::translate(key='choose_appearance', default='Choose reading appearance', language_strings=site_strings) }}">
+        <span class="icon" aria-hidden="true"></span>
+        <span>{{ macros_translate::translate(key="appearance", default="Appearance", language_strings=site_strings) }}</span>
+      </summary>
+      <ul>
+        <li><button type="button" id="theme-light"><span class="icon" aria-hidden="true"></span><span>{{ macros_translate::translate(key="light", default="Light", language_strings=site_strings) }}</span></button></li>
+        <li><button type="button" id="theme-dark"><span class="icon" aria-hidden="true"></span><span>{{ macros_translate::translate(key="dark", default="Dark", language_strings=site_strings) }}</span></button></li>
+        <li><button type="button" id="theme-system"><span class="icon" aria-hidden="true"></span><span>{{ macros_translate::translate(key="system", default="System", language_strings=site_strings) }}</span></button></li>
+      </ul>
+    </details>
+    {% endif %}
   </nav>
 </header>

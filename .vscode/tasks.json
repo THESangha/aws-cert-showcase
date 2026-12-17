@@ -1,0 +1,17 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Create Apple Notes review PR",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv-publisher/bin/python",
+      "args": [
+        "${workspaceFolder}/scripts/publishing_tool.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    }
+  ]
+}
