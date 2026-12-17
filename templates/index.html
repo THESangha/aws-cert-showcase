@@ -3,4 +3,50 @@
 {% block content %}
 {% set home_page = get_page(path="home.md") %}
 {{ home_page.content | safe }}
+<nav class="slide-indicator" aria-label="Slide navigation">
+  <a href="#overview" aria-label="Overview" title="Overview"></a>
+  <a href="#impact" aria-label="Impact at a Glance" title="Impact at a Glance"></a>
+  <a href="#my-path" aria-label="My Path" title="My Path"></a>
+  <a href="#how-i-operate" aria-label="How I Operate" title="How I Operate"></a>
+  <a href="#case-studies" aria-label="Selected Operational Case Studies" title="Case Studies"></a>
+  <a href="#what-changes" aria-label="What Changes on Your Team" title="What Changes"></a>
+  <a href="#stack" aria-label="Stack and Credentials" title="Stack and Credentials"></a>
+  <a href="#about-me" aria-label="About Me" title="About Me"></a>
+  <a href="#contact" aria-label="Contact" title="Contact"></a>
+  <a href="#site-footer" aria-label="Closing Reflection" title="Closing Reflection"></a>
+</nav>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+    const reflection = document.querySelector(".footer-reflection");
+    if (reflection) {
+      const reflections = [
+        "Clarity in thought. Stillness in escalation. Care in every detail.",
+        "The right question turns a complex problem into a shared path forward.",
+        "Listen for the need. Find the cause. Deliver what moves the customer forward.",
+        "Customer trust is built one clear answer and one kept commitment at a time.",
+        "Technical depth matters most when it creates confidence for people.",
+        "Stay curious in discovery, calm in escalation, and accountable through resolution.",
+        "Better systems begin with better questions—and improve with every response."
+      ];
+      const previousReflection = sessionStorage.getItem("footer-reflection") || reflection.textContent.trim();
+      const availableReflections = reflections.filter((quote) => quote !== previousReflection);
+      const nextReflection = availableReflections[Math.floor(Math.random() * availableReflections.length)];
+      reflection.textContent = nextReflection;
+      sessionStorage.setItem("footer-reflection", nextReflection);
+    }
+
+      const slideLinks = Array.from(document.querySelectorAll(".slide-indicator a"));
+      const slides = Array.from(document.querySelectorAll("#main-content > section, #site-footer"));
+      const slideObserver = new IntersectionObserver((entries) => {
+        const activeSlide = entries.find((entry) => entry.isIntersecting);
+        if (!activeSlide) return;
+        slideLinks.forEach((link) => {
+          const isActive = link.hash === `#${activeSlide.target.id}`;
+          if (isActive) link.setAttribute("aria-current", "location");
+          else link.removeAttribute("aria-current");
+        });
+      }, { rootMargin: "-45% 0px -45% 0px", threshold: 0 });
+      slides.forEach((slide) => slideObserver.observe(slide));
+    });
+</script>
 {% endblock content %}

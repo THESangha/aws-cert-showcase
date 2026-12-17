@@ -25,7 +25,7 @@ jobs:
         run: zola build
 
       - name: Verify homepage output
-        run: grep -q '<h2 class="hero-role" id="hero-title">Technical Account Manager' public/index.html
+        run: grep -q '<h1 class="hero-title" id="hero-title">It all starts with asking the right questions.</h1>' public/index.html
 
       - name: Configure AWS credentials via OIDC
         uses: aws-actions/configure-aws-credentials@v4
