@@ -7,11 +7,12 @@
 
 - Primary domain: `sangharshjadhav.com`.
 - Static Zola site, deployed to S3/CloudFront by GitHub Actions with AWS OIDC.
-- Existing changes from earlier website work are still uncommitted. Preserve them; do not reset or discard unrelated changes.
+- Website and publishing-workflow changes were committed as `f06ebd5` and pushed to `main`. The deploy workflow succeeded and the live homepage returned HTTP 200 on 2026-12-17.
+- Before making further changes, check the current Git status and preserve any new work; do not reset or discard unrelated changes.
 
 ## Current implementation state
 
-- Responsive navigation, site map, theme selection, homepage content hub, articles hub, reading/resources page, and sitewide footer exist in the working tree.
+- Responsive navigation, site map, theme selection, homepage content hub, articles hub, reading/resources page, and sitewide footer are deployed. Mobile main text is left-aligned.
 - Zola languages `hi` and `mr` are configured. Interface labels have Hindi and Marathi entries; main site copy has not been translated.
 - Localized root sections currently use `render = false` so empty language homepages are not published. See [translations.md](./translations.md) for the authoring workflow.
 - Internal links fall back to English where a locale-specific content file is missing. The language switcher only appears for actual page/section translations.
@@ -51,7 +52,7 @@
 1. The user needs to configure the Substack welcome email in the publication dashboard.
 2. Actual Hindi/Marathi page translations remain future work and require review before publication.
 3. If phone visibility must be guaranteed across every public asset, inspect and update the downloadable resume PDF through its editable source.
-4. When the user is ready, define an Apple Notes export/intake and editorial review workflow, then build out the 100-article archive without publishing unapproved drafts.
+4. Complete and verify the Apple Notes workflow on the Mac Mini, then build out the 100-article archive without publishing unapproved drafts.
 5. Verify and, if appropriate, enable CloudFront gzip/Brotli compression; remeasure deployed page transfer and Web Vitals. The current public CSS response was not compressed.
 
 ## Apple Notes Publishing Studio v2
@@ -59,11 +60,21 @@
 - The user clarified the required flow: Apple Notes → article draft/rewrite → human review/approval → scheduled website and LinkedIn publication; Substack remains manual.
 - [Publishing workflow v2](./publishing-workflow-v2.md) specifies that unapproved drafts and review PRs must remain in the separate private repository `THESangha/aws-cert-publishing-studio`; the public website repository must never be used as the review queue.
 - `.vscode/tasks.json` adds the VS Code task, `scripts/export_apple_notes.applescript` exports the selected Notes folder, and `scripts/publishing_tool.py` verifies the review repository is private and the sync-secret name exists before it exports notes or calls Bedrock. Its first run creates a notes-free setup PR; article drafts are created in the private repository only after setup is merged.
-- The private repository's `PUBLIC_REPO_TOKEN` Actions secret is restricted to public repository contents read/write access. Only a merged article PR triggers sync; direct pushes and unmerged PRs do not. `publishing_id` makes retries safe and detects slug/ID collisions.
+- The private repository's `PUBLIC_REPO_TOKEN` Actions secret must be restricted to public repository contents read/write access. A merged article PR triggers the sync; direct pushes and unmerged PRs do not themselves trigger it. `publishing_id` makes retries safe and detects slug/ID collisions.
 - Merged articles remain `draft = true` until their scheduled date. The daily publishing workflow deploys them to the website and posts to LinkedIn after release; Substack is still manual. Zola 0.22.1 publishes future-dated pages if `draft = false`, so the standard deployment validates that future scheduled articles remain drafts.
 - Setup is pending on the Mac Mini: create the private repository, merge its setup PR, add `PUBLIC_REPO_TOKEN`, install Python 3.11+ and `boto3`, configure AWS CLI/SSO access with `bedrock:InvokeModel`, authenticate GitHub CLI, and configure LinkedIn Actions credentials/version. No Apple Notes content was available in this workspace; the macOS AppleScript and live Bedrock/LinkedIn calls have not been tested here.
 - Validation status: Zola check/build, 18 site/publisher tests, and 6 private-sync tests pass. Browser checks at a 390 px viewport confirm left-aligned main headings/body text and no horizontal overflow. The Notes-to-private-PR flow remains unverified until its first Mac Mini run.
 
+## Mac Mini handoff
+
+1. Open a checkout of `THESangha/aws-cert-showcase` in VS Code. Check for local changes before updating to the latest `main`; read this checkpoint and [Publishing workflow v2](./publishing-workflow-v2.md).
+2. With the user's participation, configure GitHub CLI, Python, the private review repository and its setup PR, `PUBLIC_REPO_TOKEN`, AWS authentication/Bedrock, and the Apple Notes `Blog Publishing` folder. Configure LinkedIn credentials separately before relying on scheduled posting.
+3. Before any real content is exported or sent to AWS, explain the action and get the user's explicit approval. The importer asks for confirmation before Bedrock, but exports the selected Notes folder first; the assistant must ask separately before running it. Do not use `--yes`. Never ask the user to paste credentials into chat.
+4. Test with one deliberately selected, non-sensitive note. Review the resulting private PR with the user, and do not merge it or publish anything without explicit approval. Substack remains manual.
+5. Before relying on the approval boundary, inspect and test the private sync end to end. It currently scans all article files on private `main` when a merged article PR triggers it, so a prior direct push of an article could be synced by a later PR. Protect `main` against direct article pushes or fix and test the sync to copy only approved PR files. Avoid claiming this boundary is verified until tested.
+6. Check the setup-PR rerun path: the tool fetches `origin/main` but checks template files in the cached checkout, which may remain stale after the setup PR is merged. Fix and test this before relying on onboarding.
+7. No private review repository, Apple Notes export, Bedrock request, or live LinkedIn test was completed in this Windows session. Update this checkpoint with actual setup and verification results on the Mac.
+
 ## Continuation guidance
 
-Start with the follow-up items above. Re-run `git diff --check`, `zola check`, and `zola build` after changes. Do not add an email database, custom email service, or signup popup without a new explicit decision.
+Start with the Mac Mini handoff above. Re-run `git diff --check`, `zola check`, and `zola build` after code changes. Do not add an email database, custom email service, or signup popup without a new explicit decision.
