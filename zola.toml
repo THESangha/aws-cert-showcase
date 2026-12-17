@@ -1,5 +1,5 @@
 # The URL the site will be built for
-base_url = "https://aws.sangharshjadhav.com"
+base_url = "https://sangharshjadhav.com"
 title = "Sangharsh Jadhav | Technical Account Manager and Implementation Lead"
 description = "Technical Account Manager, Enterprise Implementation Lead, and Solutions Specialist bridging AWS, Linux, and network depth with global team leadership and commercial operations."
 theme = "duckquill"
@@ -11,6 +11,8 @@ compile_sass = true
 
 # Whether to build a search index to be used later on by a JavaScript library
 build_search_index = false
+generate_feeds = true
+feed_filenames = ["atom.xml"]
 
 [markdown]
 

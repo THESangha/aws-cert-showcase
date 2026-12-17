@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="articles-hub" aria-labelledby="articles-title">
+  <header>
+    <h1 id="articles-title">{{ section.title }}</h1>
+    <p>{{ section.description }}</p>
+    <div class="hero-actions">
+      <a class="button secondary" href="https://substack.com/@selfjournals" target="_blank" rel="noopener noreferrer">Subscribe on Substack</a>
+    </div>
+  </header>
+  {% if section.pages %}
+  <div class="article-list">
+    {% for page in section.pages %}
+    <article class="article-card">
+      {% if page.date %}<time datetime="{{ page.date | date(format='%Y-%m-%d') }}">{{ page.date | date(format='%B %d, %Y') }}</time>{% endif %}
+      <h2><a href="{{ page.permalink }}">{{ page.title }}</a></h2>
+      {% if page.description %}<p>{{ page.description }}</p>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="articles-empty">The first articles are in progress. Subscribe on Substack to get new notes by email.</p>
+  {% endif %}
+  <p><a href="{{ get_url(path='articles/atom.xml') }}">Follow the Atom feed</a></p>
+</section>
+{% endblock content %}

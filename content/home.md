@@ -97,5 +97,6 @@ template = "home.html"
 <section class="contact" id="contact" aria-labelledby="contact-title">
   <h2 id="contact-title">Contact</h2>
   <p>Currently open to Technical Account Manager (TAM), Customer Success Manager, Implementation Lead, and Solutions / Pre-Sales Engineer roles (Pune Hybrid/On-site or Remote; immediate joiner, experienced across US and global time zones).</p>
+  <p><a href="/articles/">Read articles</a> · <a href="https://substack.com/@selfjournals" target="_blank" rel="noopener noreferrer">Subscribe on Substack</a></p>
   <p><a href="mailto:smj.engg@icloud.com">smj.engg@icloud.com</a> | <a href="https://www.linkedin.com/in/thesangha" target="_blank" rel="noopener noreferrer">LinkedIn: thesangha</a> | <a href="tel:+919404214958">+91-9404214958</a></p>
 </section>
