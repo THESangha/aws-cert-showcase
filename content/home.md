@@ -5,7 +5,6 @@ template = "home.html"
 +++
 
 <section class="executive-hero" id="overview" aria-labelledby="hero-title">
-  <svg class="section-motif motif-hero" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><circle cx="100" cy="100" r="72"/><circle cx="100" cy="100" r="54"/><path d="M100 18v22m0 120v22M18 100h22m120 0h22"/></svg>
   <div class="hero-grid">
     <div class="hero-copy-block">
       <p class="eyebrow">Sangharsh Jadhav</p>
@@ -59,6 +58,10 @@ template = "home.html"
 <section id="case-studies" aria-labelledby="cases-title">
   <h2 id="cases-title">Selected Operational Case Studies</h2>
   <article class="case-study"><h3>Scaling Multi-Site Enterprise Retail Rollouts</h3><p class="case-meta">Contextine Software Pvt. Ltd. · Solink SaaS · Nov 2024–Aug 2026</p><p><strong>Context:</strong> Enterprise retail deployments of cloud-connected edge devices required coordination across distributed store networks, firewall restrictions, VLAN isolation, and field/engineering handoffs.</p><p><strong>Execution:</strong></p><ol><li>Guided IT teams and field engineers through SaaS onboarding, firewall configuration, VLAN/NAS deployment, and server integration across 20+ pilot locations for Nike, Lululemon, Luxottica, and KFC.</li><li>Used <code>nmap</code>, <code>tcpdump</code>, and <code>ARP</code> for network troubleshooting; deployed and QA-validated 5 to 6 edge devices daily via Linux shell scripting.</li><li>Led a 9-person team; managed Five9, Intercom, Zendesk, HubSpot, Salesforce, QA, and PIPs while embedding Atlassian Rovo AI workflows into diagnostics and triage.</li></ol><p><strong>Outcome:</strong> Sustained 100% SLA adherence, lifted CSAT by 18%, reduced ticket closure time by 10%, and improved rollout consistency with structured Jira defect handovers.</p></article>
+</section>
+
+<section id="case-studies-follow-up" aria-labelledby="case-studies-follow-up-title">
+  <h2 id="case-studies-follow-up-title">More Operational Case Studies</h2>
   <article class="case-study"><h3>Zero-Downtime Infrastructure and Revenue Protection</h3><p class="case-meta">Diamonds International · Jamaica · 2018–2023</p><p><strong>Context:</strong> High-volume luxury retail stores relied on POS, VoIP, ERP/vault inventory sync, and continuous IP-camera surveillance with solo on-site IT support.</p><p><strong>Execution:</strong></p><ol><li>Supported luxury watch and diamond B2C sales while managing ~$500K/mo QuickBooks AR/AP and financial closes.</li><li>Owned LAN/WAN, VLAN segmentation, firewalls, CCTV NVR/VMS, RAID storage, and disaster recovery/business continuity (DR/BCP).</li><li>Maintained infrastructure through peak sales and store-floor operations.</li></ol><p><strong>Outcome:</strong> Delivered 100% solo IT uptime across two Jamaica locations.</p></article>
   <article class="case-study"><h3>Cross-Cultural Operations Leadership</h3><p class="case-meta">Isha Foundation · Sadhanapada</p><p><strong>Execution and Outcome:</strong> Coordinated the Seva Mela with a 20-member multinational volunteer team spanning 12+ countries and supported 100TB+ archival preservation without formal hierarchy.</p></article>
 </section>

@@ -44,7 +44,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 7.5rem; }
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
 body {
   min-height: 100vh;
   grid-template-columns: minmax(0, 1fr);
@@ -112,10 +112,10 @@ a:focus-visible, button:focus-visible {
   gap: var(--space-5);
   margin: 0 auto;
 }
-.nav-topline-inner { min-height: 3.125rem; }
+.nav-topline-inner { min-height: 2.75rem; }
 .nav-subline { background: var(--color-surface); }
 .nav-subline-inner {
-  min-height: 3.625rem;
+  min-height: 3rem;
   border-bottom: 1px solid var(--color-border);
 }
 #site-nav nav.site-nav-inner .nav-topline-inner > .site-brand {
@@ -137,7 +137,7 @@ a:focus-visible, button:focus-visible {
 #site-nav nav.site-nav-inner .nav-topline-inner > .site-brand:visited { color: #f5f5f7; }
 #site-nav nav.site-nav-inner > .nav-topline .nav-links {
   min-width: 0;
-  min-height: 3.125rem;
+  min-height: 2.75rem;
   display: flex;
   flex: 1 1 auto;
   flex-wrap: nowrap;
@@ -150,7 +150,7 @@ a:focus-visible, button:focus-visible {
 }
 #site-nav nav.site-nav-inner > .nav-topline .nav-links > li { flex: 0 0 auto; width: auto; }
 #site-nav nav.site-nav-inner > .nav-topline .nav-links a {
-  min-height: 3.125rem;
+  min-height: 2.75rem;
   display: inline-flex;
   align-items: center;
   color: #d2d2d7;
@@ -169,7 +169,7 @@ a:focus-visible, button:focus-visible {
 }
 .nav-actions { display: flex; align-items: center; gap: var(--space-5); }
 .nav-resume, .nav-linkedin {
-  min-height: 2.75rem;
+  min-height: 2.25rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -180,7 +180,7 @@ a:focus-visible, button:focus-visible {
   white-space: nowrap;
 }
 .nav-resume {
-  min-height: 2.5rem;
+  min-height: 2.25rem;
   padding: 0 1.1rem;
   border-radius: var(--radius-control);
   background: var(--color-text);
@@ -446,16 +446,16 @@ footer#site-footer a:hover { text-decoration: underline; text-underline-offset: 
     --text-hero: clamp(2.4rem, 10vw, 3.25rem);
     --text-metric: 1rem;
   }
-  html { scroll-padding-top: 7rem; }
+  html { scroll-padding-top: 6rem; }
   .nav-topline-inner, .nav-subline-inner {
     width: 100%;
     padding-right: 1rem;
     padding-left: 1rem;
   }
-  .nav-topline-inner { min-height: 3rem; gap: var(--space-4); }
+  .nav-topline-inner { min-height: 2.75rem; gap: var(--space-4); }
   #site-nav nav.site-nav-inner .nav-topline-inner > .site-brand { font-size: var(--text-caption); }
   #site-nav nav.site-nav-inner > .nav-topline .nav-links {
-    min-height: 3rem;
+    min-height: 2.75rem;
     flex: 1 1 0;
     gap: var(--space-5);
     overflow-x: auto;
@@ -465,8 +465,8 @@ footer#site-footer a:hover { text-decoration: underline; text-underline-offset: 
     -webkit-overflow-scrolling: touch;
   }
   #site-nav nav.site-nav-inner > .nav-topline .nav-links::-webkit-scrollbar { display: none; }
-  #site-nav nav.site-nav-inner > .nav-topline .nav-links a { min-height: 3rem; font-size: var(--text-caption); }
-  .nav-subline-inner { min-height: 3.25rem; }
+  #site-nav nav.site-nav-inner > .nav-topline .nav-links a { min-height: 2.75rem; font-size: var(--text-caption); }
+  .nav-subline-inner { min-height: 3rem; }
   .nav-context { font-size: var(--text-small); }
   .nav-actions { gap: var(--space-4); }
   .nav-linkedin { font-size: var(--text-caption); }
@@ -525,7 +525,7 @@ footer#site-footer a:hover { text-decoration: underline; text-underline-offset: 
   }
 }
 
-html { scroll-snap-type: y mandatory; scroll-padding-top: 7.5rem; }
+html { scroll-snap-type: y mandatory; scroll-padding-top: 6rem; }
 #main-content {
   display: flex;
   flex-direction: column;
@@ -578,7 +578,6 @@ section.executive-hero p.hero-role {
   opacity: .1;
   pointer-events: none;
 }
-.motif-hero { top: 8%; right: 8%; width: clamp(8rem, 17vw, 14rem); }
 .motif-path { top: 3rem; right: 3rem; width: 12rem; }
 .motif-lotus { top: 2rem; right: 3rem; width: 7rem; }
 .path-timeline {
@@ -733,7 +732,6 @@ footer#site-footer {
   .hero-portrait { align-self: center; }
   #about-me .about-grid { grid-template-columns: 1fr; gap: var(--space-5); }
   #about-me .about-photo { width: min(100%, 36rem); margin: 0 auto; }
-  .motif-hero { top: 1rem; right: 1rem; width: 7rem; }
   .motif-path, .motif-lotus { top: 1rem; right: 1.25rem; width: 5rem; }
   .path-timeline { grid-template-columns: 1fr; padding: 0 0 0 var(--space-6); }
   .path-timeline::before {
