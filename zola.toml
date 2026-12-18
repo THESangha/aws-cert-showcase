@@ -23,8 +23,8 @@ theme = "catppuccin-mocha"
 default_theme = false
 accent_color = "#1d1d1f"
 bundled_fonts = false
-styles = ["executive-portfolio.css"]
-scripts = ["site-navigation.js"]
+styles = ["executive-portfolio.css", "css/bw-system.css"]
+scripts = ["site-navigation.js", "design-lab.js"]
 site_name = "Sangharsh Jadhav"
 # Put all your custom variables hereme
 
@@ -39,6 +39,7 @@ show_feed = false
 show_repo = false
 links = [
     { name = "Profile", url = "/#overview" },
+    { name = "Learning", url = "/learning/" },
     { name = "Articles", url = "/articles/" },
     { name = "Reading & Ideas", url = "/reading/" },
     { name = "Case Studies", url = "/#case-studies" },

@@ -22,10 +22,20 @@
   {% if section.pages %}
   <div class="article-list">
     {% for page in section.pages %}
-    <article class="article-card">
-      {% if page.date %}<time datetime="{{ page.date | date(format='%Y-%m-%d') }}">{{ page.date | date(format='%B %d, %Y') }}</time>{% endif %}
-      <h2><a href="{{ page.permalink }}">{{ page.title }}</a></h2>
-      {% if page.description %}<p>{{ page.description }}</p>{% endif %}
+    <article class="article-card article-card--{{ page.extra.theme | default(value='learning') }}">
+      <div class="article-thumbnail" aria-hidden="true">
+        <span class="article-thumbnail-kicker">{{ page.extra.pillar | default(value='Field note') }}</span>
+        <span class="article-thumbnail-mark">SJ</span>
+      </div>
+      <div class="article-card-copy">
+        <div class="article-card-meta">
+          {% if page.extra.pillar %}<span>{{ page.extra.pillar }}</span>{% endif %}
+          {% if page.date %}<time datetime="{{ page.date | date(format='%Y-%m-%d') }}">{{ page.date | date(format='%B %d, %Y') }}</time>{% endif %}
+        </div>
+        <h2><a href="{{ page.permalink }}">{{ page.title }}</a></h2>
+        {% if page.description %}<p class="article-card-hook">{{ page.description }}</p>{% endif %}
+        <a class="article-card-link" href="{{ page.permalink }}">Read article <span aria-hidden="true">→</span></a>
+      </div>
     </article>
     {% endfor %}
   </div>

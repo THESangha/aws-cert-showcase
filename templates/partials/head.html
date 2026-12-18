@@ -154,4 +154,39 @@
 		<meta property="og:image" content="{% include 'partials/card.html' %}" />
 	{%- endif -%}
 	<meta property="og:locale" content="{{ macros_translate::translate(key='date_locale', default='en_US', language_strings=language_strings) }}" />
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "{% if page and page.date %}Article{% else %}Person{% endif %}",
+		{% if page and page.date %}
+		"headline": {{ page.title | json_encode() | safe }},
+		"description": {{ page.description | default(value=config.description) | json_encode() | safe }},
+		"datePublished": "{{ page.date | default(value='') }}",
+		"mainEntityOfPage": {{ page.permalink | json_encode() | safe }},
+		"author": {
+			"@type": "Person",
+			"name": "Sangharsh Jadhav",
+			"url": "{{ config.base_url }}"
+		},
+		"publisher": {
+			"@type": "Person",
+			"name": "Sangharsh Jadhav",
+			"url": "{{ config.base_url }}"
+		}
+		{% else %}
+		"name": "Sangharsh Jadhav",
+		"url": "{{ config.base_url }}",
+		"jobTitle": "Technical Account Manager and Implementation Lead",
+		"address": {
+			"@type": "PostalAddress",
+			"addressLocality": "Pune",
+			"addressCountry": "IN"
+		},
+		"sameAs": [
+			"https://www.linkedin.com/in/thesangha",
+			"https://substack.com/@selfjournals"
+		]
+		{% endif %}
+	}
+	</script>
 </head>

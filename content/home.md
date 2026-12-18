@@ -7,13 +7,13 @@ template = "home.html"
 <section class="executive-hero" id="overview" aria-labelledby="hero-title">
   <div class="hero-grid">
     <div class="hero-copy-block">
-      <p class="eyebrow">Sangharsh Jadhav</p>
-      <h1 class="hero-title" id="hero-title">It all starts with asking the right questions.</h1>
-      <p class="hero-role">Systems Thinking · Technical Account Management · Implementation &amp; Solutions</p>
+      <p class="eyebrow">Technical Account Management · Enterprise Implementation · AI Operations</p>
+      <h1 class="hero-title" id="hero-title">I turn complex implementations into clear, reliable outcomes.</h1>
+      <p class="hero-role">Systems thinking, customer trust, and practical technology leadership</p>
       <p class="location">Pune, India · Hybrid / Remote · US &amp; Global Time Zones</p>
-      <p class="hero-copy">Most careers pick one lane. Mine connects the systems between them: commercial sales and account management, financial reconciliations, security and surveillance infrastructure, and hands-on technical support. I bring that end-to-end perspective to enterprise deployments and implementation, cloud AI and RAG knowledge-retrieval workflows such as Atlassian Rovo, and global team leadership—turning complex customer problems into clear, reliable outcomes.</p>
+      <p class="hero-copy">I help technical teams, customers, and leaders align around the real problem, diagnose it across systems, and move from escalation to execution. My work connects enterprise implementations, support operations, AI-assisted knowledge, and account responsibility—with the judgment that comes from commercial, infrastructure, and hands-on technical experience.</p>
       <div class="hero-actions">
-        <a class="button primary" href="/articles/">Explore articles <span aria-hidden="true">→</span></a>
+        <a class="button primary" href="#case-studies">See selected work <span aria-hidden="true">→</span></a>
         <a class="button secondary" href="https://www.linkedin.com/in/thesangha" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
         <a class="button text-link" href="/Sangharsh_Jadhav_TAM_Resume.pdf">View resume <span aria-hidden="true">↓</span></a>
       </div>
@@ -22,28 +22,48 @@ template = "home.html"
   </div>
 </section>
 
-<section class="home-content-hub" id="ideas" aria-labelledby="ideas-title">
+<section class="platform-grid" id="explore" aria-labelledby="explore-title">
   <header>
-    <p class="eyebrow">Learn in public</p>
-    <h2 id="ideas-title">A professional profile—and a place for ideas.</h2>
-    <p>I write about what I’m learning across technology, customer work, career growth, and life. Expect practical notes, thoughtful reading, and useful signals from a fast-changing tech world—not a claim to have everything figured out.</p>
+    <p class="eyebrow">Explore</p>
+    <h2 id="explore-title">Practical systems for technical and customer work.</h2>
   </header>
-  <div class="hub-grid">
-    <article class="hub-card">
-      <h3>Field notes</h3>
-      <p>Lessons from enterprise implementations, troubleshooting, cloud, and AI-assisted workflows.</p>
-      <a href="/articles/">Explore articles <span aria-hidden="true">→</span></a>
-    </article>
-    <article class="hub-card">
-      <h3>Reading &amp; ideas</h3>
-      <p>Books, thoughtful people, and reliable sources that help me understand technology and grow.</p>
-      <a href="/reading/">Browse the reading list <span aria-hidden="true">→</span></a>
-    </article>
-    <article class="hub-card">
-      <h3>Follow along</h3>
-      <p>Want new writing in your Substack reader or inbox? Follow there. This website does not collect email addresses.</p>
-      <a href="https://substack.com/@selfjournals" target="_blank" rel="noopener noreferrer">Follow on Substack <span aria-hidden="true">↗</span></a>
-    </article>
+  <div class="platform-card-grid">
+    <a class="platform-card" href="/articles/">
+      <span class="platform-card-index">01</span>
+      <h3>Field Notes</h3>
+      <p>Practical lessons from implementation, support, troubleshooting, leadership, and career growth.</p>
+      <span class="platform-card-link">Read articles <span aria-hidden="true">→</span></span>
+    </a>
+    <a class="platform-card" href="/learning/networking/">
+      <span class="platform-card-index">02</span>
+      <h3>Networking</h3>
+      <p>Learn the foundations, tools, labs, and troubleshooting method behind reliable connectivity.</p>
+      <span class="platform-card-link">Open path <span aria-hidden="true">→</span></span>
+    </a>
+    <a class="platform-card" href="/learning/itsm/">
+      <span class="platform-card-index">03</span>
+      <h3>ITSM & Incidents</h3>
+      <p>Build predictable requests, incident response, change, knowledge, and continual improvement.</p>
+      <span class="platform-card-link">Open path <span aria-hidden="true">→</span></span>
+    </a>
+    <a class="platform-card" href="/learning/iso-27001/">
+      <span class="platform-card-index">04</span>
+      <h3>Information Security</h3>
+      <p>Understand risk, controls, evidence, audit, and ISO/IEC 27001 certification readiness.</p>
+      <span class="platform-card-link">Open path <span aria-hidden="true">→</span></span>
+    </a>
+    <a class="platform-card" href="/learning/">
+      <span class="platform-card-index">05</span>
+      <h3>Cloud & Tech</h3>
+      <p>Explore official cloud, DevOps, security, observability, data, and hands-on learning sources.</p>
+      <span class="platform-card-link">Browse learning <span aria-hidden="true">→</span></span>
+    </a>
+    <a class="platform-card" href="/reading/">
+      <span class="platform-card-index">06</span>
+      <h3>Reading & Ideas</h3>
+      <p>A living shelf of books, people, and technology sources for clearer thinking and growth.</p>
+      <span class="platform-card-link">Browse reading <span aria-hidden="true">→</span></span>
+    </a>
   </div>
 </section>
 

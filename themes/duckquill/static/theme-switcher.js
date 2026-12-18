@@ -58,7 +58,7 @@ function switchTheme(theme) {
 }
 
 function updateIconClass(theme) {
-	const iconElement = document.querySelector("#theme-switcher summary .icon");
+	const iconElement = document.querySelector("#theme-switcher .icon");
 	if (!iconElement) {
 		return;
 	}
@@ -88,7 +88,7 @@ function updateActiveButton(theme) {
 }
 
 function initializeThemeControls() {
-	document.querySelectorAll("#theme-switcher button").forEach(function (button) {
+	document.querySelectorAll("#theme-switcher button[id^='theme-']").forEach(function (button) {
 		button.addEventListener("click", function () {
 			switchTheme(button.id.replace("theme-", ""));
 		});

@@ -33,7 +33,7 @@ jobs:
         run: zola build
 
       - name: Verify homepage output
-        run: grep -q '<h1 class="hero-title" id="hero-title">It all starts with asking the right questions.</h1>' public/index.html
+        run: grep -qE '<h1 class="hero-title" id="hero-title">[^<]+</h1>' public/index.html
 
       - name: Configure AWS credentials via OIDC
         uses: aws-actions/configure-aws-credentials@v4

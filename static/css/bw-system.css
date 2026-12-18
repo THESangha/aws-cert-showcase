@@ -1,0 +1,811 @@
+/* ==========================================================================
+   BLACK & WHITE TYPE + COLOR SYSTEM  (Swiss-style, for Zola)
+   Put in: static/css/bw-system.css  and load AFTER your theme's stylesheet.
+
+   PRINCIPLES
+   1. Hierarchy comes from size, weight and value (gray level), never hue.
+   2. Four text levels only: heading, body, secondary, tertiary.
+   3. One typeface family. Flush-left, ragged-right. No justified text.
+   4. Modular scale (ratio 1.25). Spacing on a 4px grid.
+   5. Structure = rules (hairline 1px, strong 2px), not boxes or shadows.
+   6. Measure 60-70 characters. Body line-height 1.6, headings 1.05-1.3.
+   7. Every text/background pair meets WCAG AA (most meet AAA).
+   ========================================================================== */
+
+
+/* ---------- 1. COLOR TOKENS ---------- */
+/* Raw neutral ramp (pure gray: R=G=B, zero saturation) */
+:root {
+  --n-0:   #ffffff;
+  --n-50:  #f7f7f7;
+  --n-100: #efefef;
+  --n-200: #e0e0e0;
+  --n-300: #c7c7c7;
+  --n-400: #a3a3a3;
+  --n-500: #737373;
+  --n-600: #595959;
+  --n-700: #404040;
+  --n-800: #1a1a1a;
+  --n-900: #000000;
+}
+
+/* Semantic tokens: LIGHT (default).
+   Text contrast: heading 21:1 | body 17:1 | secondary 7:1 | tertiary 5.3:1 on
+   white (4.9:1 on surface-2). Tertiary text is NOT allowed on layer-3 fills. */
+:root {
+  color-scheme: light dark;
+
+  /* Solid surfaces (text sits on these) */
+  --bg:         #ffffff;
+  --surface-1:  #fafafa;
+  --surface-2:  #f5f5f5;
+  --surface-3:  #ededed;
+  --bg-subtle:  var(--surface-2);
+  --bg-inverse: #000000;
+  --text-inverse:#ffffff;
+
+  /* Text: four levels, solid values (alpha text would break contrast checks) */
+  --text-heading:  #000000;
+  --text-body:     #1a1a1a;
+  --text-secondary:#595959;
+  --text-tertiary: #6b6b6b;
+  --text-disabled: #a3a3a3;   /* disabled only */
+
+  /* Lines */
+  --rule-hairline: #e0e0e0;
+  --rule-soft:     rgb(0 0 0 / .08);   /* alpha line, adapts to what is beneath */
+  --rule-strong:   #000000;
+  --control-border:#8a8a8a;            /* 3:1 for inputs */
+  --focus:         #000000;
+
+  /* Translucent layers (fills only, never text). Subtle: 3 / 5 / 8 percent */
+  --layer-1: rgb(0 0 0 / .03);   /* hover */
+  --layer-2: rgb(0 0 0 / .05);   /* pressed, chips */
+  --layer-3: rgb(0 0 0 / .08);   /* selected */
+  --scrim:      rgb(0 0 0 / .32);
+  --edge-highlight: 0 0 0 0 transparent;   /* no top-edge light in light mode */
+}
+
+/* DARK: auto from OS, or force with <html data-theme="dark">.
+   No pure #000 or #fff: avoids halation. Elevation = lighter surface. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:#121212; --surface-1:#1a1a1a; --surface-2:#222222; --surface-3:#2c2c2c;
+    --bg-inverse:#f5f5f5; --text-inverse:#121212;
+    --text-heading:#f5f5f5; --text-body:#e0e0e0;
+    --text-secondary:#b0b0b0; --text-tertiary:#999999; --text-disabled:#5c5c5c;
+    --rule-hairline:#383838; --rule-soft:rgb(255 255 255 / .10);
+    --rule-strong:#f5f5f5; --control-border:#808080; --focus:#f5f5f5;
+    --layer-1:rgb(255 255 255 / .04); --layer-2:rgb(255 255 255 / .07); --layer-3:rgb(255 255 255 / .10); --scrim:rgb(0 0 0 / .56);
+    --edge-highlight: inset 0 1px 0 rgb(255 255 255 / .06);
+  }
+}
+:root[data-theme="dark"] {
+  --bg:#121212; --surface-1:#1a1a1a; --surface-2:#222222; --surface-3:#2c2c2c;
+  --bg-inverse:#f5f5f5; --text-inverse:#121212;
+  --text-heading:#f5f5f5; --text-body:#e0e0e0;
+  --text-secondary:#b0b0b0; --text-tertiary:#999999; --text-disabled:#5c5c5c;
+  --rule-hairline:#383838; --rule-soft:rgb(255 255 255 / .10);
+  --rule-strong:#f5f5f5; --control-border:#808080; --focus:#f5f5f5;
+  --layer-1:rgb(255 255 255 / .04); --layer-2:rgb(255 255 255 / .07); --layer-3:rgb(255 255 255 / .10); --scrim:rgb(0 0 0 / .56);
+  --edge-highlight: inset 0 1px 0 rgb(255 255 255 / .06);
+}
+
+
+/* ---------- 2. TYPE TOKENS ---------- */
+:root {
+  /* Helvetica Neue is the classic Swiss face. Inter is the web-safe
+     modern equivalent: self-host it in static/fonts/ if you want it. */
+  --font-sans: "Inter", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  /* Optional HBR-like editorial feel: set body to a serif instead.
+     --font-body: "Source Serif 4", Georgia, serif;  (then raise body
+     line-height to 1.65 and size to 1.125rem) */
+  --font-body: var(--font-sans);
+  --font-heading: var(--font-sans);
+
+  /* Scale: ratio 1.25 (major third), base 1rem.
+     Large steps are fluid between ~375px and ~1280px viewports. */
+  --step--2: 0.8rem;    /* meta, captions */
+  --step--1: 0.9rem;    /* small text, UI */
+  --step-0:  1rem;      /* body base */
+  --step-1:  1.25rem;   /* dek / lead, h4 */
+  --step-2:  clamp(1.375rem, 1.2rem + 0.8vw, 1.563rem);  /* h3 */
+  --step-3:  clamp(1.625rem, 1.3rem + 1.4vw, 1.953rem);  /* h2 */
+  --step-4:  clamp(2rem,     1.5rem + 2.4vw, 2.75rem);   /* h1 article */
+  --step-5:  clamp(2.5rem,   1.6rem + 4.2vw, 3.8rem);    /* h1 home/hero */
+
+  --lh-tight: 1.1;      /* display */
+  --lh-snug:  1.25;     /* h2-h4 */
+  --lh-body:  1.6;      /* paragraphs */
+
+  --w-regular: 400;
+  --w-medium:  500;
+  --w-semibold:600;
+  --w-bold:    700;
+
+  --measure: 66ch;      /* paragraph max width */
+
+  /* Spacing, 4px base */
+  --s-1: 0.25rem;  --s-2: 0.5rem;  --s-3: 0.75rem; --s-4: 1rem;
+  --s-6: 1.5rem;   --s-8: 2rem;    --s-12: 3rem;   --s-16: 4rem;
+  --s-24: 6rem;
+}
+
+
+/* ---------- 3. BASE ---------- */
+html {
+  font-size: 100%;                  /* respect user settings */
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: var(--s-12);
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text-body);
+  font-family: var(--font-body);
+  font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.125rem); /* 17-18px */
+  font-weight: var(--w-regular);
+  line-height: var(--lh-body);
+  text-align: left;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--bg-inverse); color: var(--text-inverse); }
+
+
+/* ---------- 4. HEADINGS ----------
+   Tighter tracking as size grows. Weight steps down as size steps down.
+   Spacing above > spacing below: a heading belongs to what follows. */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--text-heading);
+  margin: 0;
+  text-wrap: balance;
+}
+h1 {
+  font-size: var(--step-4);
+  font-weight: var(--w-bold);
+  line-height: var(--lh-tight);
+  letter-spacing: -0.03em;
+  margin-bottom: var(--s-6);
+}
+.h-hero { font-size: var(--step-5); letter-spacing: -0.035em; line-height: 1.05; }
+h2 {
+  font-size: var(--step-3);
+  font-weight: var(--w-semibold);
+  line-height: var(--lh-snug);
+  letter-spacing: -0.02em;
+  margin: var(--s-16) 0 var(--s-4);
+}
+h3 {
+  font-size: var(--step-2);
+  font-weight: var(--w-semibold);
+  line-height: var(--lh-snug);
+  letter-spacing: -0.012em;
+  margin: var(--s-12) 0 var(--s-3);
+}
+h4 {
+  font-size: var(--step-1);
+  font-weight: var(--w-semibold);
+  line-height: 1.35;
+  letter-spacing: -0.005em;
+  margin: var(--s-8) 0 var(--s-2);
+}
+/* h5/h6 stay body size: distinguished by weight and value, not size */
+h5 { font-size: var(--step-0); font-weight: var(--w-semibold); margin: var(--s-6) 0 var(--s-2); }
+h6 { font-size: var(--step-0); font-weight: var(--w-medium); color: var(--text-secondary); margin: var(--s-6) 0 var(--s-2); }
+
+
+/* ---------- 5. TEXT ROLES ---------- */
+p, ul, ol, dl, blockquote, pre, figure, table { margin: 0 0 var(--s-6); }
+p, li { max-width: var(--measure); }
+p { text-wrap: pretty; }
+
+/* Dek / intro paragraph under the title: larger + secondary gray */
+.dek, article > h1 + p {
+  font-size: var(--step-1);
+  line-height: 1.45;
+  color: var(--text-secondary);
+  letter-spacing: -0.005em;
+  margin-bottom: var(--s-8);
+}
+/* Byline, date, reading time */
+.meta {
+  font-size: var(--step--1);
+  line-height: 1.4;
+  color: var(--text-tertiary);
+  letter-spacing: 0.005em;
+}
+/* Figure captions, footnotes */
+figcaption, .caption, small {
+  font-size: var(--step--2);
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+.text-secondary { color: var(--text-secondary); }
+.text-tertiary  { color: var(--text-tertiary); }
+strong, b { font-weight: var(--w-semibold); color: var(--text-heading); }
+em, i { font-style: italic; }
+
+/* Tabular figures for dates, stats, tables */
+.meta, table, time { font-variant-numeric: tabular-nums; }
+
+
+/* ---------- 6. LINKS ----------
+   Black on white. Underline = link, always (no color cue is available). */
+a {
+  color: var(--text-heading);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: var(--text-tertiary);
+}
+a:hover {
+  text-decoration-thickness: 2px;
+  text-decoration-color: currentColor;
+}
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+/* Navigation and card titles: no underline until hover */
+nav a, .post-title a, .site-title {
+  text-decoration: none;
+  color: var(--text-secondary);
+}
+nav a:hover, nav a[aria-current], nav a.active,
+.post-title a:hover { color: var(--text-heading); text-decoration: underline; }
+
+
+/* ---------- 7. RULES (the Swiss structural device) ---------- */
+hr {
+  border: 0;
+  border-top: 1px solid var(--rule-hairline);
+  margin: var(--s-12) 0;
+}
+/* Strong 2px rule above an article or section opens it, newspaper-style */
+.rule-strong, article > header, .section-head {
+  border-top: 2px solid var(--rule-strong);
+  padding-top: var(--s-4);
+}
+/* List of posts: hairline between items */
+.post-list > * + * { border-top: 1px solid var(--rule-hairline); }
+.post-list > * { padding: var(--s-6) 0; }
+
+
+/* ---------- 8. LISTS, QUOTES, CODE, TABLES ---------- */
+ul, ol { padding-left: 1.25em; }
+li { margin-bottom: var(--s-2); }
+li::marker { color: var(--text-tertiary); }
+
+blockquote {
+  margin-left: 0;
+  padding-left: var(--s-6);
+  border-left: 2px solid var(--rule-strong);
+  font-size: var(--step-1);
+  line-height: 1.45;
+  color: var(--text-heading);
+}
+blockquote p:last-child { margin-bottom: 0; }
+blockquote cite, blockquote footer {
+  display: block; margin-top: var(--s-3);
+  font-size: var(--step--1); font-style: normal; color: var(--text-secondary);
+}
+
+code, kbd, pre { font-family: var(--font-mono); font-size: 0.875em; }
+:not(pre) > code {
+  background: var(--bg-subtle);
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+}
+pre {
+  background: var(--bg-subtle);
+  padding: var(--s-4) var(--s-6);
+  overflow-x: auto;
+  line-height: 1.5;
+  border-radius: 4px;
+}
+
+table { width: 100%; border-collapse: collapse; font-size: var(--step--1); }
+th, td { text-align: left; padding: var(--s-3) var(--s-4) var(--s-3) 0;
+         border-bottom: 1px solid var(--rule-hairline); }
+th { font-weight: var(--w-semibold); color: var(--text-heading);
+     border-bottom: 2px solid var(--rule-strong); }
+
+img, video { max-width: 100%; height: auto; display: block; }
+/* Images: keep full black & white site tone */
+.bw img, img.bw { filter: grayscale(1) contrast(1.05); }
+
+
+/* ---------- 9. UI ELEMENTS ---------- */
+.button, button {
+  font: inherit; font-size: var(--step--1); font-weight: var(--w-medium);
+  background: var(--bg-inverse); color: var(--text-inverse);
+  border: 1px solid var(--bg-inverse);
+  padding: var(--s-3) var(--s-6); border-radius: 2px; cursor: pointer;
+  text-decoration: none;
+}
+.button:hover, button:hover { background: transparent; color: var(--text-heading); }
+.button--secondary { background: transparent; color: var(--text-heading);
+                     border-color: var(--rule-strong); }
+.button--secondary:hover { background: var(--bg-inverse); color: var(--text-inverse); }
+input, textarea {
+  font: inherit; color: var(--text-body); background: var(--bg);
+  border: 1px solid var(--n-500); border-radius: 2px; padding: var(--s-3);
+}
+::placeholder { color: var(--text-tertiary); }
+
+
+/* ---------- 10. LAYOUT (Swiss grid) ---------- */
+.container { width: min(100% - 2rem, 72rem); margin-inline: auto; }
+.grid { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--s-6); }
+/* Article: text in a 66ch column, flush-left on the grid; wide media breaks out */
+.article { max-width: 72rem; }
+.article > * { max-width: var(--measure); }
+.article > figure, .article > .wide, .article > table, .article > pre { max-width: 100%; }
+section + section { margin-top: var(--s-24); }
+
+
+/* ---------- 11. SMALL SCREENS + MOTION ---------- */
+@media (max-width: 40rem) {
+  h2 { margin-top: var(--s-12); }
+  blockquote { padding-left: var(--s-4); }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+}
+@media print {
+  :root { --bg:#fff; --text-body:#000; --text-heading:#000; --text-secondary:#333; --text-tertiary:#555; }
+  a { text-decoration: underline; }
+}
+
+
+/* ---------- 12. DARK MODE VISIBILITY TWEAKS ---------- */
+/* Soften images on black so they don't glare against the page */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) img { filter: brightness(0.88) contrast(1.05); }
+  :root:not([data-theme="light"]) .bw img,
+  :root:not([data-theme="light"]) img.bw { filter: grayscale(1) brightness(0.88) contrast(1.05); }
+}
+:root[data-theme="dark"] img { filter: brightness(0.88) contrast(1.05); }
+:root[data-theme="dark"] .bw img,
+:root[data-theme="dark"] img.bw { filter: grayscale(1) brightness(0.88) contrast(1.05); }
+
+/* Theme toggle button: icon-style, no fill */
+.theme-toggle {
+  background: transparent; color: var(--text-secondary);
+  border: 1px solid var(--rule-hairline); padding: var(--s-2) var(--s-3);
+}
+.theme-toggle:hover { color: var(--text-heading); background: transparent;
+                      border-color: var(--rule-strong); }
+
+
+/* ==========================================================================
+   13. LINK + BUTTON COLOR SCHEMES
+   Tokens reference the semantic colors above, so they flip automatically
+   in light and dark mode. Black and white only: states are shown with
+   gray level, underline weight, and fill/outline inversion.
+   ========================================================================== */
+:root {
+  /* Links (inside body text) */
+  --link:          var(--text-heading);    /* default: strongest value */
+  --link-visited:  var(--text-secondary);  /* visited: one step quieter */
+  --link-hover:    var(--text-heading);
+  --link-underline:        var(--text-tertiary);
+  --link-underline-hover:  var(--text-heading);
+
+  /* Primary button: solid inverse */
+  --btn-bg:          var(--bg-inverse);
+  --btn-text:        var(--text-inverse);
+  --btn-border:      var(--bg-inverse);
+  --btn-bg-hover:    var(--bg);            /* flips to outline */
+  --btn-text-hover:  var(--text-heading);
+  --btn-bg-active:   var(--bg-subtle);
+
+  /* Secondary button: outline */
+  --btn2-bg:         transparent;
+  --btn2-text:       var(--text-heading);
+  --btn2-border:     var(--rule-strong);
+  --btn2-bg-hover:   var(--bg-inverse);    /* flips to solid */
+  --btn2-text-hover: var(--text-inverse);
+
+  /* Ghost / text button */
+  --btn3-text:       var(--text-secondary);
+  --btn3-text-hover: var(--text-heading);
+
+  /* Disabled (intentionally low contrast, never used for real content) */
+  --btn-disabled-bg:     var(--bg-subtle);
+  --btn-disabled-text:   var(--text-disabled);
+  --btn-disabled-border: var(--rule-hairline);
+}
+
+/* Links */
+a { color: var(--link); text-decoration-color: var(--link-underline); }
+article a:visited, .article a:visited { color: var(--link-visited); }
+a:hover { color: var(--link-hover); text-decoration-color: var(--link-underline-hover); }
+a:active { color: var(--text-secondary); }
+
+/* Primary button */
+.button, button {
+  background: var(--btn-bg); color: var(--btn-text); border-color: var(--btn-border);
+  transition: background-color .15s, color .15s;
+}
+.button:hover, button:hover { background: var(--btn-bg-hover); color: var(--btn-text-hover); }
+.button:active, button:active { background: var(--btn-bg-active); color: var(--btn-text-hover); }
+
+/* Secondary button */
+.button--secondary { background: var(--btn2-bg); color: var(--btn2-text); border-color: var(--btn2-border); }
+.button--secondary:hover { background: var(--btn2-bg-hover); color: var(--btn2-text-hover); }
+.button--secondary:active { background: var(--text-secondary); color: var(--text-inverse); }
+
+/* Ghost button (text only) */
+.button--ghost { background: transparent; border-color: transparent; color: var(--btn3-text);
+                 text-decoration: underline; text-underline-offset: .22em; }
+.button--ghost:hover { background: transparent; color: var(--btn3-text-hover); }
+
+/* Disabled */
+.button[disabled], button[disabled], .button[aria-disabled="true"] {
+  background: var(--btn-disabled-bg); color: var(--btn-disabled-text);
+  border-color: var(--btn-disabled-border); cursor: not-allowed; pointer-events: none;
+}
+
+/* Focus ring on filled buttons: inner gap so it shows on both fills */
+.button:focus-visible, button:focus-visible {
+  outline: 2px solid var(--focus); outline-offset: 3px;
+}
+
+
+/* ==========================================================================
+   14. SHAPE, DEPTH AND MOTION  (Apple-style softness, still black & white)
+   - Radius scale + concentric rule: inner radius = outer radius - padding
+   - Squircle corners via corner-shape, only where supported (progressive
+     enhancement: other browsers keep the plain border-radius)
+   - Soft layered shadows in light mode; lighter surfaces + hairline in dark
+   - Frosted sticky header, press feedback on buttons, one easing curve
+   ========================================================================== */
+:root {
+  --radius-xs: 4px;    /* inline code, tags */
+  --radius-sm: 8px;    /* small controls */
+  --radius-md: 12px;   /* inputs, code blocks, images */
+  --radius-lg: 20px;   /* cards, callouts */
+  --radius-xl: 28px;   /* hero panels, modals */
+  --radius-pill: 999px;/* primary buttons, search, toggles */
+
+  --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --dur-fast: 0.15s;
+  --dur: 0.25s;
+
+  /* Light mode: soft, low-opacity, two-layer shadows. Floating layers only. */
+  --shadow-1: 0 1px 2px rgb(0 0 0 / .06), 0 1px 1px rgb(0 0 0 / .04);
+  --shadow-2: 0 4px 14px rgb(0 0 0 / .08), 0 1px 3px rgb(0 0 0 / .06);
+  --shadow-3: 0 16px 40px rgb(0 0 0 / .14), 0 2px 8px rgb(0 0 0 / .08);
+}
+/* Dark mode: shadows vanish on dark. Use a hairline ring instead; elevation
+   comes from lighter surfaces (--surface-1..3 if you defined them). */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --shadow-1: 0 0 0 1px var(--rule-hairline);
+    --shadow-2: 0 0 0 1px var(--rule-hairline);
+    --shadow-3: 0 0 0 1px var(--rule-hairline), 0 12px 32px rgb(0 0 0 / .5);
+  }
+}
+:root[data-theme="dark"] {
+  --shadow-1: 0 0 0 1px var(--rule-hairline);
+  --shadow-2: 0 0 0 1px var(--rule-hairline);
+  --shadow-3: 0 0 0 1px var(--rule-hairline), 0 12px 32px rgb(0 0 0 / .5);
+}
+
+/* Buttons: pill, 44px tall (touch target), no caps, soft press */
+.button, button {
+  min-height: 2.75rem;
+  padding: 0.65em 1.5em;
+  border-radius: var(--radius-pill);
+  font-weight: var(--w-medium);
+  letter-spacing: -0.005em;
+  line-height: 1.2;
+  transition: background-color var(--dur-fast) var(--ease),
+              color var(--dur-fast) var(--ease),
+              border-color var(--dur-fast) var(--ease),
+              transform var(--dur-fast) var(--ease);
+}
+.button:active, button:active { transform: scale(0.97); }
+.button--rect { border-radius: var(--radius-md); }         /* squarer variant */
+.button--small { min-height: 2.25rem; padding: 0.4em 1.1em; font-size: var(--step--2); }
+
+/* Inputs: rounded to match, concentric with their wrappers */
+input, textarea, select {
+  border-radius: var(--radius-md);
+  padding: 0.7em 1em;
+  min-height: 2.75rem;
+  transition: border-color var(--dur-fast) var(--ease);
+}
+input[type="search"], .search { border-radius: var(--radius-pill); }
+input:focus-visible, textarea:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* Cards and callouts: large radius, hairline border, soft shadow (light only) */
+.card, .callout {
+  background: var(--bg);
+  border: 1px solid var(--rule-hairline);
+  border-radius: var(--radius-lg);
+  padding: var(--s-6);
+  box-shadow: var(--shadow-1);
+}
+.card > img:first-child { border-radius: calc(var(--radius-lg) - var(--s-6)); } /* concentric */
+.card--flush { padding: 0; overflow: hidden; }
+.card--flush > img:first-child { border-radius: 0; }
+
+/* Media and code */
+img, video, figure img { border-radius: var(--radius-md); }
+pre { border-radius: var(--radius-md); }
+:not(pre) > code { border-radius: var(--radius-xs); }
+blockquote { border-radius: 0; }   /* rule-style quote stays square */
+
+/* Floating layers: menus, popovers, dialogs */
+.menu, .popover { background: var(--bg); border-radius: var(--radius-lg);
+                  box-shadow: var(--shadow-3); padding: var(--s-2); }
+dialog { border: 0; border-radius: var(--radius-xl); background: var(--bg);
+         color: var(--text-body); box-shadow: var(--shadow-3); padding: var(--s-8); }
+dialog::backdrop { background: var(--scrim); }
+
+/* Sticky header: solid surface + hairline (no blur, no translucency) */
+.site-header, header[role="banner"] {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--bg);
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+/* Squircle upgrade: only browsers that support corner-shape. Everyone else
+   keeps the plain rounded corners above. */
+@supports (corner-shape: squircle) {
+  .card, .callout, .menu, .popover, dialog, .button--rect,
+  input:not([type="search"]), textarea, select, img, video, pre {
+    corner-shape: squircle;
+  }
+  /* Squircles read tighter, so nudge radii up slightly */
+  .card, .callout { border-radius: calc(var(--radius-lg) * 1.2); }
+  dialog { border-radius: calc(var(--radius-xl) * 1.2); }
+}
+
+/* Smooth theme switch (skipped for reduced-motion by the rule in section 11) */
+body, .card, .site-header { transition: background-color var(--dur) var(--ease),
+                                         color var(--dur) var(--ease),
+                                         border-color var(--dur) var(--ease); }
+
+
+/* ==========================================================================
+   15. TYPOGRAPHIC COMPOSITION: kerning, tracking, spacing, rhythm
+   Rules of thumb used here:
+   - Tracking tightens as size grows, loosens slightly as size shrinks.
+   - Spacing around a heading is proportional to the heading (em), so the
+     space always "belongs" to the heading's size.
+   - Paragraph gaps are a fraction of a line (lh), so rhythm follows the text.
+   - Headings sit closer to what follows than to what precedes.
+   ========================================================================== */
+
+/* 15.1 Font loading without layout shift.
+   Self-host Inter (variable) at static/fonts/InterVariable.woff2, then
+   uncomment the first block. The fallback face is metric-matched to Inter
+   (values are the commonly used Arial-to-Inter ones: verify in your browser). */
+/*
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/InterVariable.woff2") format("woff2");
+  font-weight: 100 900; font-style: normal; font-display: swap;
+}
+*/
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial");
+  size-adjust: 107.4%; ascent-override: 90.2%;
+  descent-override: 22.5%; line-gap-override: 0%;
+}
+:root { --font-sans: "Inter", "Inter Fallback", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif; }
+
+/* 15.2 Tracking, weight and line-height tokens by role */
+:root {
+  --track-display: -0.035em;  /* hero, h1 */
+  --track-h2:      -0.022em;
+  --track-h3:      -0.012em;
+  --track-h4:      -0.006em;
+  --track-body:     0em;
+  --track-small:    0.012em;  /* captions, meta: small text needs air */
+  --track-caps:     0.06em;   /* only for abbr / small caps if ever used */
+
+  --w-body: 400;
+
+  --lh-display: 1.05;
+  --lh-h1: 1.1;
+  --lh-h2: 1.2;
+  --lh-h3: 1.28;
+  --lh-h4: 1.35;
+  --lh-dek: 1.45;
+  --lh-small: 1.5;
+
+  --para-gap: 0.85lh;          /* space between paragraphs */
+  --section-gap: clamp(4rem, 3rem + 5vw, 8rem);
+}
+/* Dark mode: light-on-dark looks bolder and tighter, so lighten the weight
+   (works with a variable font; static fonts snap to 400) and open tracking. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --w-body: 380; --track-body: 0.008em; --track-small: 0.02em; }
+}
+:root[data-theme="dark"] { --w-body: 380; --track-body: 0.008em; --track-small: 0.02em; }
+
+/* 15.3 Global text engine: kerning, ligatures, numerals, wrapping */
+body {
+  font-weight: var(--w-body);
+  letter-spacing: var(--track-body);
+  font-kerning: normal;
+  font-optical-sizing: auto;                        /* variable fonts with an opsz axis */
+  font-variant-ligatures: common-ligatures contextual;
+  font-variant-numeric: lining-nums proportional-nums;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;  /* Inter-specific ones are ignored by other fonts */
+  hyphens: manual;                                  /* no surprise breaks in headings or UI */
+  overflow-wrap: break-word;
+  quotes: "\201C" "\201D" "\2018" "\2019";          /* curly quotes for <q> */
+  hanging-punctuation: first last;                  /* Safari only; harmless elsewhere */
+}
+article p, .article p { hyphens: auto; }            /* needs lang="en" on <html> */
+h1, h2, h3, h4, h5, h6, .dek, figcaption, button, .button { hyphens: manual; }
+.meta, table, time, .tabular { font-variant-numeric: tabular-nums lining-nums; }
+code, pre, kbd { font-variant-ligatures: none; font-feature-settings: "zero" 1, "calt" 0; letter-spacing: 0; }
+abbr[title] { text-decoration: none; font-variant-caps: all-small-caps;
+              letter-spacing: var(--track-caps); }
+sup, sub { font-variant-position: normal; }
+
+/* 15.4 Headings: tracking + line-height + proportional spacing */
+h1 { letter-spacing: var(--track-display); line-height: var(--lh-h1); margin: 0 0 0.5em; max-width: 22ch; }
+.h-hero { letter-spacing: var(--track-display); line-height: var(--lh-display); max-width: 18ch; }
+h2 { letter-spacing: var(--track-h2); line-height: var(--lh-h2); margin: 2em 0 0.55em; max-width: 30ch; }
+h3 { letter-spacing: var(--track-h3); line-height: var(--lh-h3); margin: 1.8em 0 0.45em; max-width: 36ch; }
+h4 { letter-spacing: var(--track-h4); line-height: var(--lh-h4); margin: 1.6em 0 0.35em; }
+h5, h6 { margin: 1.5em 0 0.3em; }
+/* Heading directly after heading: tighten, so stacked titles read as a unit */
+:is(h1, h2, h3, h4) + :is(h2, h3, h4) { margin-top: 0.7em; }
+:is(h1, h2, h3, h4):first-child { margin-top: 0; }
+/* Anchored headings land below the sticky header */
+:is(h1, h2, h3, h4)[id] { scroll-margin-top: 5rem; }
+
+/* 15.5 Body copy and text roles */
+p { margin: 0 0 var(--para-gap); }
+p + ul, p + ol { margin-top: calc(var(--para-gap) * -0.25); }   /* list belongs to its intro line */
+.dek, article > h1 + p {
+  line-height: var(--lh-dek); letter-spacing: -0.008em;
+  max-width: 44ch; margin-bottom: 1.6em;
+}
+.meta, figcaption, .caption, small {
+  letter-spacing: var(--track-small); line-height: var(--lh-small);
+}
+.meta { margin-bottom: 1.2em; }
+figcaption { margin-top: 0.75em; max-width: 50ch; }
+figure { margin: 2.5em 0; }
+li { margin-bottom: 0.4em; }
+li > ul, li > ol { margin: 0.4em 0 0; }
+blockquote { margin: 2em 0; line-height: var(--lh-dek); letter-spacing: -0.008em; }
+blockquote p { max-width: 38ch; }
+hr { margin: 3em 0; }
+strong, b { font-weight: 600; letter-spacing: 0; }
+
+/* 15.6 Page-level spacing between sections and around the article */
+section + section, .section + .section { margin-top: var(--section-gap); }
+.article { padding-block: var(--s-12) var(--section-gap); }
+.site-header + main, main { padding-top: var(--s-8); }
+
+/* 15.7 Measure: width follows the role of the text */
+.article > p, .article > ul, .article > ol { max-width: 66ch; }
+.article > h2, .article > h3 { max-width: 40ch; }
+@media (max-width: 40rem) {
+  :root { --para-gap: 0.8lh; }
+  h1 { max-width: none; }
+  h2 { margin-top: 1.7em; }
+}
+
+/* 15.8 Print: sane breaks */
+@media print {
+  p { orphans: 3; widows: 3; }
+  h1, h2, h3, h4 { break-after: avoid; }
+  figure, blockquote, pre { break-inside: avoid; }
+}
+
+
+/* ==========================================================================
+   16. LAYER SYSTEM: subtle depth from value, transparency and blur
+   DEPTH BUDGET (keep it subtle):
+   - 3 levels only: base (page), raised (cards), floating (menus, dialogs)
+   - NO glass / blur / backdrop-filter anywhere. Alpha is used only for hover,
+     pressed and selected fills, soft lines and the dialog scrim
+   - Shadow opacity never above .14; no shadow at all in dark mode
+   - Text sits on SOLID surfaces. Alpha is for fills, lines and scrims only.
+   - Tertiary text never goes on layer-3 fills (contrast would fail)
+   ========================================================================== */
+
+/* Level 1 -> raised: solid surface + soft shadow (light) / edge light (dark) */
+.card, .callout {
+  background: var(--surface-1);
+  border: 1px solid var(--rule-soft);
+  box-shadow: var(--shadow-1), var(--edge-highlight);
+}
+.card--inset { background: var(--surface-2); box-shadow: none; }
+
+/* Interactive fills use transparent layers so they work on any surface */
+a.card:hover, .post-list > a:hover, nav a:hover, .menu a:hover { background: var(--layer-1); }
+.card:active, .menu a:active { background: var(--layer-2); }
+[aria-selected="true"], [aria-current="page"].pill { background: var(--layer-3); }
+.tag, .chip {
+  background: var(--layer-2); color: var(--text-secondary);
+  border-radius: var(--radius-pill); padding: 0.15em 0.75em;
+  font-size: var(--step--2); letter-spacing: var(--track-small);
+}
+:not(pre) > code { background: var(--layer-2); }
+pre { background: var(--surface-1); border: 1px solid var(--rule-soft); }
+
+/* Level 3 -> floating: solid surface + larger soft shadow (light) / edge light (dark) */
+.menu, .popover { background: var(--surface-1); border: 1px solid var(--rule-soft);
+                  box-shadow: var(--shadow-3), var(--edge-highlight); }
+dialog { background: var(--surface-1); box-shadow: var(--shadow-3), var(--edge-highlight); }
+dialog::backdrop { background: var(--scrim); }
+
+/* Hairlines: soft alpha rules for in-content dividers, solid for structure */
+hr, .post-list > * + * { border-color: var(--rule-soft); }
+.post-list > * + * { border-top-color: var(--rule-soft); }
+
+/* Photos: keep the neutral tone and seat them into the layer */
+.bw img, img.bw { filter: grayscale(1) contrast(1.05); }
+img { box-shadow: 0 0 0 1px var(--rule-soft); }       /* hairline edge, no shadow */
+
+/* Accessibility overrides: respect OS settings */
+@media (prefers-contrast: more) {
+  :root { --rule-soft: var(--rule-hairline); --layer-1: transparent; }
+  .card, .callout, .menu, .popover, pre { border-color: var(--control-border); }
+}
+
+/* Project-owned compatibility: preserve the established page rhythm.
+   The generic section and heading rules remain available for standalone article
+   and learning templates, while the profile homepage stays compact and aligned. */
+#main-content > section + #main-content > section {
+  margin-top: var(--s-6);
+}
+#main-content > section h2 {
+  margin: 0 0 var(--s-5, 1.5rem);
+  max-width: 30ch;
+}
+#main-content > section h3 {
+  margin: 0 0 var(--s-3);
+  max-width: 36ch;
+}
+
+/* Apple-style button shape and mobile action layout */
+.button,
+button {
+  border-radius: var(--radius-md, 12px);
+}
+.hero-actions .button {
+  min-height: 2.75rem;
+  border-radius: var(--radius-md, 12px);
+}
+#site-nav .nav-toggle,
+#site-nav .theme-switcher-toggle,
+#site-nav .nav-tree-toggle {
+  border-radius: 8px;
+}
+@supports (corner-shape: squircle) {
+  .button,
+  button,
+  .hero-actions .button,
+  #site-nav .nav-toggle,
+  #site-nav .theme-switcher-toggle,
+  #site-nav .nav-tree-toggle {
+    corner-shape: squircle;
+  }
+}
+@media (max-width: 700px) {
+  #main-content .hero-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #main-content .hero-actions .button {
+    width: 100%;
+    min-height: 2.75rem;
+  }
+}

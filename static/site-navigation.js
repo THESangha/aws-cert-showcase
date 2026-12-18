@@ -1,6 +1,8 @@
 (() => {
   const toggle = document.querySelector(".nav-toggle");
   const menu = document.getElementById("primary-navigation");
+  const siteMapToggle = document.querySelector(".nav-tree-toggle");
+  const siteMapPanel = document.getElementById("site-map-panel");
   if (!(toggle instanceof HTMLButtonElement) || !(menu instanceof HTMLElement)) {
     throw new Error("Primary navigation controls are missing.");
   }
@@ -12,6 +14,46 @@
     menu.classList.toggle("is-open", isOpen);
   };
 
+  const setSiteMapOpen = (isOpen) => {
+    if (!(siteMapToggle instanceof HTMLButtonElement) || !(siteMapPanel instanceof HTMLElement)) return;
+    siteMapToggle.setAttribute("aria-expanded", String(isOpen));
+    siteMapPanel.hidden = !isOpen;
+  };
+
+  if (siteMapToggle instanceof HTMLButtonElement && siteMapPanel instanceof HTMLElement) {
+    siteMapPanel.hidden = true;
+    siteMapToggle.addEventListener("click", () => {
+      setSiteMapOpen(siteMapToggle.getAttribute("aria-expanded") !== "true");
+    });
+  }
+
+  const themeToggle = document.querySelector(".theme-switcher-toggle");
+  const updateThemeToggle = () => {
+    if (!(themeToggle instanceof HTMLButtonElement)) return;
+    const current =
+      document.documentElement.dataset.theme ||
+      (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    const next = current === "dark" ? "light" : "dark";
+    themeToggle.setAttribute("aria-label", `Switch to ${next} theme`);
+    themeToggle.setAttribute("title", `Switch to ${next} theme`);
+    themeToggle.setAttribute("aria-pressed", String(current === "dark"));
+  };
+  if (themeToggle instanceof HTMLButtonElement) {
+    updateThemeToggle();
+    themeToggle.addEventListener("click", () => {
+      const current =
+        document.documentElement.dataset.theme ||
+        (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      const next = current === "dark" ? "light" : "dark";
+      if (typeof window.switchTheme === "function") {
+        window.switchTheme(next);
+      } else {
+        document.documentElement.dataset.theme = next;
+      }
+      updateThemeToggle();
+    });
+  }
+
   toggle.addEventListener("click", () => {
     setMenuOpen(toggle.getAttribute("aria-expanded") !== "true");
   });
@@ -21,13 +63,20 @@
 
     const link = event.target.closest("a");
     if (!link) return;
-
-    const siteMap = link.closest(".nav-tree");
-    if (siteMap instanceof HTMLDetailsElement) siteMap.open = false;
+    setSiteMapOpen(false);
     setMenuOpen(false);
   });
 
   document.addEventListener("click", (event) => {
+    if (siteMapToggle instanceof HTMLButtonElement && siteMapPanel instanceof HTMLElement) {
+      if (
+        event.target instanceof Node &&
+        !siteMapToggle.contains(event.target) &&
+        !siteMapPanel.contains(event.target)
+      ) {
+        setSiteMapOpen(false);
+      }
+    }
     if (
       menu.classList.contains("is-open") &&
       event.target instanceof Node &&
@@ -40,15 +89,14 @@
 
   document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape") return;
-
-    const openDetails = Array.from(document.querySelectorAll("#site-nav details[open]"));
-    openDetails.forEach((detail) => { detail.open = false; });
+    const siteMapWasOpen = siteMapPanel instanceof HTMLElement && !siteMapPanel.hidden;
+    setSiteMapOpen(false);
 
     if (menu.classList.contains("is-open")) {
       setMenuOpen(false);
       toggle.focus();
-    } else if (openDetails.length > 0) {
-      openDetails[0].querySelector("summary").focus();
+    } else if (siteMapWasOpen) {
+      siteMapToggle?.focus();
     }
   });
 

@@ -46,6 +46,10 @@ The site-map overrides therefore explicitly set its `details` to `display: block
 
 ## Tool-use lessons
 
+- Footer navigation inherits theme and global `nav`/list styles: explicitly check computed grid alignment, link padding, list margins, hover, and foreground contrast rather than assuming a project grid resets them.
+- Wide Markdown tables can exceed the mobile page even when code blocks scroll correctly. Check the page width and verify that the table itself can scroll to its last column.
+- Long full-page browser captures can composite incorrectly; capture successive viewport-sized segments with instant scrolling and verify the actual viewport width and scroll position.
+- Before deploying newly added files, run `git diff --cached --check`; an unstaged diff check does not inspect staged or untracked content.
 - When browser automation reports that a target is visible but another element intercepts it, inspect the target and hit-tested element bounds. Do not use forced clicks to hide a real layout bug.
 - Do not parallelize actions on the same browser page. Keep one sequence of open, inspect, interact, and verify.
 - Keep a preview server alive until all browser checks are done, then stop only the specific server process.

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="learning-hub" aria-labelledby="learning-title">
+  <header>
+    <p class="eyebrow">Guided learning</p>
+    <h1 id="learning-title">{{ section.title }}</h1>
+    {% if section.description %}<p class="learning-description">{{ section.description }}</p>{% endif %}
+  </header>
+  <div class="learning-content">
+    {{ section.content | safe }}
+  </div>
+  {% if section.pages %}
+  <div class="learning-grid" aria-label="{{ section.title }} modules">
+    {% for page in section.pages %}
+    <article class="learning-card">
+      {% if page.extra.module %}<p class="learning-number">{{ page.extra.module }}</p>{% endif %}
+      <h2><a href="{{ page.permalink }}">{{ page.title }}</a></h2>
+      {% if page.description %}<p>{{ page.description }}</p>{% endif %}
+      <a class="learning-card-link" href="{{ page.permalink }}">Open lesson <span aria-hidden="true">→</span></a>
+    </article>
+    {% endfor %}
+  </div>
+  {% endif %}
+</section>
+{% endblock content %}
