@@ -11,14 +11,19 @@
 		{%- include "partials/csp.html" %}
 	{%- endif %}
 	<title>{% include "partials/title.html" %}</title>
-	<link rel="canonical" href="{{ current_url | default(value='/') | safe }}" />
+	<link rel="canonical" href="{% if current_path is defined and current_path == '/home/' %}{{ get_url(path='/') | safe }}{% else %}{{ current_url | default(value='/') | safe }}{% endif %}" />
 	{%- if page and page.translations | length > 1 %}
 		{% for translation in page.translations %}
 			{% set alternate_lang = translation.lang %}
 			{% if not alternate_lang %}{% set alternate_lang = config.default_language %}{% endif %}
-			<link rel="alternate" hreflang="{{ alternate_lang }}" href="{{ translation.permalink | safe }}" />
-			{% if alternate_lang == config.default_language %}
-				<link rel="alternate" hreflang="x-default" href="{{ translation.permalink | safe }}" />
+			{% if alternate_lang == config.default_language and current_path is defined and current_path == "/home/" %}
+				<link rel="alternate" hreflang="{{ alternate_lang }}" href="{{ get_url(path='/') | safe }}" />
+				<link rel="alternate" hreflang="x-default" href="{{ get_url(path='/') | safe }}" />
+			{% else %}
+				<link rel="alternate" hreflang="{{ alternate_lang }}" href="{{ translation.permalink | safe }}" />
+				{% if alternate_lang == config.default_language %}
+					<link rel="alternate" hreflang="x-default" href="{{ translation.permalink | safe }}" />
+				{% endif %}
 			{% endif %}
 		{% endfor %}
 	{%- elif section and current_path is defined and current_path == "/" %}
@@ -27,9 +32,11 @@
 			{% for translation in home_page.translations %}
 				{% set alternate_lang = translation.lang %}
 				{% if not alternate_lang %}{% set alternate_lang = config.default_language %}{% endif %}
-				<link rel="alternate" hreflang="{{ alternate_lang }}" href="{{ translation.permalink | safe }}" />
 				{% if alternate_lang == config.default_language %}
-					<link rel="alternate" hreflang="x-default" href="{{ translation.permalink | safe }}" />
+					<link rel="alternate" hreflang="{{ alternate_lang }}" href="{{ get_url(path='/') | safe }}" />
+					<link rel="alternate" hreflang="x-default" href="{{ get_url(path='/') | safe }}" />
+				{% else %}
+					<link rel="alternate" hreflang="{{ alternate_lang }}" href="{{ translation.permalink | safe }}" />
 				{% endif %}
 			{% endfor %}
 		{% endif %}

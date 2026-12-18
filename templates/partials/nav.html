@@ -1,13 +1,14 @@
 {% import "macros/translate.html" as macros_translate %}
 {% set site_strings = load_data(path="i18n/site_" ~ lang ~ ".toml", required=false) %}
-{% set localized_home = load_data(path="content/home." ~ lang ~ ".md", format="plain", required=false) %}
+{% set localized_profile = load_data(path="content/profile." ~ lang ~ ".md", format="plain", required=false) %}
 {% set localized_reading = load_data(path="content/reading." ~ lang ~ ".md", format="plain", required=false) %}
 {% set localized_articles = load_data(path="content/articles/_index." ~ lang ~ ".md", format="plain", required=false) %}
-{% if localized_home %}
-{% set home_url = get_url(path="@/home.md", lang=lang) %}
+{% if localized_profile %}
+{% set profile_url = get_url(path="@/profile.md", lang=lang) %}
 {% else %}
-{% set home_url = get_url(path="@/home.md") %}
+{% set profile_url = get_url(path="@/profile.md") %}
 {% endif %}
+{% set home_url = get_url(path="/") %}
 {% if localized_reading %}
 {% set reading_url = get_url(path="@/reading.md", lang=lang) %}
 {% else %}
@@ -22,7 +23,7 @@
 {% endif %}
 <header id="site-nav">
   <nav class="site-nav-inner" aria-label="{{ macros_translate::translate(key='primary_navigation', default='Primary navigation', language_strings=site_strings) }}">
-    <a href="{{ home_url }}#overview" class="site-brand" aria-label="Sangharsh Jadhav, home">
+    <a href="{{ home_url }}" class="site-brand" aria-label="Sangharsh Jadhav, home">
       <span class="brand-monogram" aria-hidden="true"><span>SJ</span></span>
       <span class="brand-name">Sangharsh Jadhav</span>
     </a>
@@ -32,7 +33,8 @@
     </button>
     <div class="nav-menu" id="primary-navigation">
       <ul class="nav-links">
-        <li><a href="{{ home_url }}#overview">{{ macros_translate::translate(key="profile", default="Profile", language_strings=site_strings) }}</a></li>
+        <li><a href="{{ home_url }}">{{ macros_translate::translate(key="home", default="Home", language_strings=site_strings) }}</a></li>
+        <li><a href="{{ profile_url }}#overview">{{ macros_translate::translate(key="profile", default="Profile", language_strings=site_strings) }}</a></li>
         <li><a href="{{ articles_url }}">{{ macros_translate::translate(key="articles", default="Articles", language_strings=site_strings) }}</a></li>
         <li><a href="{{ get_url(path='@/learning/_index.md') }}">Learning</a></li>
         <li><a href="{{ get_url(path='@/design-lab/_index.md') }}">Design Lab</a></li>
@@ -43,19 +45,23 @@
         <div class="nav-tree-panel" id="site-map-panel" hidden>
           <ul class="site-map-tree">
             <li>
-              <a href="{{ home_url }}#overview">{{ macros_translate::translate(key="home_profile", default="Home & profile", language_strings=site_strings) }}</a>
+              <a href="{{ home_url }}">{{ macros_translate::translate(key="home", default="Home", language_strings=site_strings) }}</a>
+              <ul><li><a href="{{ home_url }}#explore">{{ macros_translate::translate(key="explore", default="Explore", language_strings=site_strings) }}</a></li></ul>
+            </li>
+            <li>
+              <a href="{{ profile_url }}#overview">{{ macros_translate::translate(key="profile", default="Profile", language_strings=site_strings) }}</a>
               <ul>
-                <li><a href="{{ home_url }}#impact">{{ macros_translate::translate(key="impact", default="Impact", language_strings=site_strings) }}</a></li>
-                <li><a href="{{ home_url }}#my-path">{{ macros_translate::translate(key="my_path", default="My path", language_strings=site_strings) }}</a></li>
-                <li><a href="{{ home_url }}#how-i-operate">{{ macros_translate::translate(key="how_i_work", default="How I work", language_strings=site_strings) }}</a></li>
+                <li><a href="{{ profile_url }}#impact">{{ macros_translate::translate(key="impact", default="Impact", language_strings=site_strings) }}</a></li>
+                <li><a href="{{ profile_url }}#my-path">{{ macros_translate::translate(key="my_path", default="My path", language_strings=site_strings) }}</a></li>
+                <li><a href="{{ profile_url }}#how-i-operate">{{ macros_translate::translate(key="how_i_work", default="How I work", language_strings=site_strings) }}</a></li>
                 <li>
-                  <a href="{{ home_url }}#case-studies">{{ macros_translate::translate(key="case_studies", default="Case studies", language_strings=site_strings) }}</a>
-                  <ul><li><a href="{{ home_url }}#case-studies-follow-up">{{ macros_translate::translate(key="earlier_experience", default="Earlier experience", language_strings=site_strings) }}</a></li></ul>
+                  <a href="{{ profile_url }}#case-studies">{{ macros_translate::translate(key="case_studies", default="Case studies", language_strings=site_strings) }}</a>
+                  <ul><li><a href="{{ profile_url }}#case-studies-follow-up">{{ macros_translate::translate(key="earlier_experience", default="Earlier experience", language_strings=site_strings) }}</a></li></ul>
                 </li>
-                <li><a href="{{ home_url }}#what-changes">{{ macros_translate::translate(key="team_impact", default="Team impact", language_strings=site_strings) }}</a></li>
-                <li><a href="{{ home_url }}#stack">{{ macros_translate::translate(key="expertise_credentials", default="Expertise & credentials", language_strings=site_strings) }}</a></li>
-                <li><a href="{{ home_url }}#about-me">{{ macros_translate::translate(key="about", default="About", language_strings=site_strings) }}</a></li>
-                <li><a href="{{ home_url }}#contact">{{ macros_translate::translate(key="contact", default="Contact", language_strings=site_strings) }}</a></li>
+                <li><a href="{{ profile_url }}#what-changes">{{ macros_translate::translate(key="team_impact", default="Team impact", language_strings=site_strings) }}</a></li>
+                <li><a href="{{ profile_url }}#stack">{{ macros_translate::translate(key="expertise_credentials", default="Expertise & credentials", language_strings=site_strings) }}</a></li>
+                <li><a href="{{ profile_url }}#about-me">{{ macros_translate::translate(key="about", default="About", language_strings=site_strings) }}</a></li>
+                <li><a href="{{ profile_url }}#contact">{{ macros_translate::translate(key="contact", default="Contact", language_strings=site_strings) }}</a></li>
               </ul>
             </li>
             <li>
@@ -79,8 +85,8 @@
               </ul>
             </li>
             <li>
-              <a href="{{ home_url }}#contact">{{ macros_translate::translate(key="connect", default="Connect", language_strings=site_strings) }}</a>
-              <ul><li><a href="{{ home_url }}#contact">Email and professional profiles</a></li></ul>
+              <a href="{{ profile_url }}#contact">{{ macros_translate::translate(key="connect", default="Connect", language_strings=site_strings) }}</a>
+              <ul><li><a href="{{ profile_url }}#contact">Email and professional profiles</a></li></ul>
             </li>
           </ul>
         </div>

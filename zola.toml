@@ -38,12 +38,13 @@ show_theme_switcher = true
 show_feed = false
 show_repo = false
 links = [
-    { name = "Profile", url = "/#overview" },
+    { name = "Home", url = "/" },
+    { name = "Profile", url = "/profile/" },
     { name = "Learning", url = "/learning/" },
     { name = "Articles", url = "/articles/" },
     { name = "Reading & Ideas", url = "/reading/" },
-    { name = "Case Studies", url = "/#case-studies" },
-    { name = "About", url = "/#about-me" },
+    { name = "Case Studies", url = "/profile/#case-studies" },
+    { name = "About", url = "/profile/#about-me" },
 ]
 
 [languages.hi]

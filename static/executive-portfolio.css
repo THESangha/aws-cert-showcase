@@ -250,6 +250,12 @@ a:focus-visible, button:focus-visible {
   gap: clamp(var(--space-6), 6vw, var(--space-9));
 }
 .hero-copy-block { max-width: 46rem; }
+#main-content > section.executive-hero.home-hero {
+  min-height: 0;
+  align-items: stretch;
+  padding-block: clamp(4rem, 8vw, 7rem);
+}
+.home-hero .hero-title { max-width: 18ch; }
 .eyebrow, .step-label {
   display: block;
   margin: 0;

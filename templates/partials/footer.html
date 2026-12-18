@@ -1,13 +1,14 @@
 {% import "macros/translate.html" as macros_translate %}
 {% set site_strings = load_data(path="i18n/site_" ~ lang ~ ".toml", required=false) %}
-{% set localized_home = load_data(path="content/home." ~ lang ~ ".md", format="plain", required=false) %}
+{% set localized_profile = load_data(path="content/profile." ~ lang ~ ".md", format="plain", required=false) %}
 {% set localized_reading = load_data(path="content/reading." ~ lang ~ ".md", format="plain", required=false) %}
 {% set localized_articles = load_data(path="content/articles/_index." ~ lang ~ ".md", format="plain", required=false) %}
-{% if localized_home %}
-{% set home_url = get_url(path="@/home.md", lang=lang) %}
+{% if localized_profile %}
+{% set profile_url = get_url(path="@/profile.md", lang=lang) %}
 {% else %}
-{% set home_url = get_url(path="@/home.md") %}
+{% set profile_url = get_url(path="@/profile.md") %}
 {% endif %}
+{% set home_url = get_url(path="/") %}
 {% if localized_reading %}
 {% set reading_url = get_url(path="@/reading.md", lang=lang) %}
 {% else %}
@@ -23,7 +24,7 @@
     <div class="footer-feature">
       <div class="footer-brand">
         <p class="footer-index" aria-hidden="true">01 /</p>
-        <a class="footer-name" href="{{ home_url }}#overview">
+        <a class="footer-name" href="{{ home_url }}">
           <span class="brand-monogram footer-monogram" aria-hidden="true"><span>SJ</span></span>
           <span>Sangharsh Jadhav</span>
         </a>
@@ -47,10 +48,11 @@
       <div class="footer-link-group">
         <h2>{{ macros_translate::translate(key="explore", default="Explore", language_strings=site_strings) }}</h2>
         <ul>
-          <li><a href="{{ home_url }}#overview">{{ macros_translate::translate(key="profile", default="Profile", language_strings=site_strings) }}</a></li>
-          <li><a href="{{ home_url }}#case-studies">{{ macros_translate::translate(key="case_studies", default="Case studies", language_strings=site_strings) }}</a></li>
-          <li><a href="{{ home_url }}#stack">{{ macros_translate::translate(key="expertise", default="Expertise", language_strings=site_strings) }}</a></li>
-          <li><a href="{{ home_url }}#contact">{{ macros_translate::translate(key="contact", default="Contact", language_strings=site_strings) }}</a></li>
+          <li><a href="{{ home_url }}">{{ macros_translate::translate(key="home", default="Home", language_strings=site_strings) }}</a></li>
+          <li><a href="{{ profile_url }}#overview">{{ macros_translate::translate(key="profile", default="Profile", language_strings=site_strings) }}</a></li>
+          <li><a href="{{ profile_url }}#case-studies">{{ macros_translate::translate(key="case_studies", default="Case studies", language_strings=site_strings) }}</a></li>
+          <li><a href="{{ profile_url }}#stack">{{ macros_translate::translate(key="expertise", default="Expertise", language_strings=site_strings) }}</a></li>
+          <li><a href="{{ profile_url }}#contact">{{ macros_translate::translate(key="contact", default="Contact", language_strings=site_strings) }}</a></li>
         </ul>
       </div>
       <div class="footer-link-group">
@@ -73,6 +75,6 @@
   </div>
   <div class="footer-bottom">
     <p>&copy; 2026 Sangharsh Jadhav</p>
-    <a href="{{ home_url }}#overview">{{ macros_translate::translate(key="back_to_top", default="Back to top", language_strings=site_strings) }} ↑</a>
+    <a href="#site-nav">{{ macros_translate::translate(key="back_to_top", default="Back to top", language_strings=site_strings) }} ↑</a>
   </div>
 </footer>

@@ -1,4 +1,19 @@
 (() => {
+  const legacyProfileSections = new Set([
+    "#overview", "#impact", "#my-path", "#how-i-operate", "#case-studies",
+    "#case-studies-follow-up", "#what-changes", "#stack", "#about-me", "#contact",
+  ]);
+  const redirectLegacyProfileLink = () => {
+    if (
+      (window.location.pathname === "/" || window.location.pathname === "/home/") &&
+      legacyProfileSections.has(window.location.hash)
+    ) {
+      window.location.replace(`/profile/${window.location.hash}`);
+    }
+  };
+  redirectLegacyProfileLink();
+  window.addEventListener("hashchange", redirectLegacyProfileLink);
+
   const toggle = document.querySelector(".nav-toggle");
   const menu = document.getElementById("primary-navigation");
   const siteMapToggle = document.querySelector(".nav-tree-toggle");

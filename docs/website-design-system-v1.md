@@ -131,6 +131,7 @@ Performance is a core usability requirement. Prefer simple static delivery and a
 - Internal navigation uses text and internal destination semantics. External destinations may use a separate outward-arrow affordance.
 - Site map panels stay bounded to the viewport, use internal scrolling, and remain keyboard and Escape operable.
 - At mobile widths, put the Site map inside the menu and let it span the menu width. Keep the Appearance control compact and understandable.
-- Keep the navbar limited to primary destinations: Profile, Articles, Learning, and Reading & Ideas. Do not repeat external social or document actions in the navbar.
+- Keep the navbar limited to primary destinations: Home, Profile, Articles, Learning, Design Lab, and Reading & Ideas. Do not repeat external social or document actions in the navbar.
+- Home introduces the site's writing and learning paths; Profile holds the professional biography, experience, and case studies. Keep Explore on Home and link clearly between the two pages.
 - Do not show translation controls unless a real translated article or page exists. Keep language configuration out of navigation until there is production copy.
 - Use a 44 px icon-only Appearance control with a visible theme icon and text labels only in the open menu.
