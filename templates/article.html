@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
 {% block content %}
-<article class="editorial-page">
+<article class="editorial-page layout-editorial">
 	{%- if page.extra.banner -%}
 		<div id="banner-container">
 			<img id="banner" class="full-bleed{% if page.extra.banner_pixels %} pixels{% endif %}" src="{{ current_url ~ page.extra.banner }}" alt="{{ page.extra.banner_alt | default(value=page.title) }}" {% if config.markdown.lazy_async_image %}decoding="async" loading="lazy"{% endif %} />
@@ -19,8 +19,8 @@
 	<aside class="article-follow" aria-label="Continue with Sangharsh Jadhav">
 		<p>Continue the conversation</p>
 		<div class="hero-actions">
-			<a class="button primary" href="https://www.linkedin.com/in/thesangha" target="_blank" rel="noopener noreferrer">Follow on LinkedIn <span aria-hidden="true">↗</span></a>
-			<a class="button secondary" href="https://substack.com/@selfjournals" target="_blank" rel="noopener noreferrer">Read on Substack <span aria-hidden="true">↗</span></a>
+			<a class="button primary" href="https://www.linkedin.com/in/thesangha" target="_blank" rel="noopener noreferrer">Follow on LinkedIn</a>
+			<a class="button secondary" href="https://substack.com/@selfjournals" target="_blank" rel="noopener noreferrer">Read on Substack</a>
 		</div>
 	</aside>
 </article>
@@ -34,13 +34,13 @@
 	<nav id="post-nav">
 		{%- if page.higher -%}
 			<a class="post-nav-item post-nav-prev" href="{{ page.higher.permalink }}">
-				<div class="nav-arrow">Previous</div>
+				<div class="nav-arrow">Previous <span class="ui-icon ui-icon--arrow-left" aria-hidden="true"></span></div>
 				<span class="post-title">{{ page.higher.title }}</span>
 			</a>
 		{%- endif -%}
 		{%- if page.lower -%}
 			<a class="post-nav-item post-nav-next" href="{{ page.lower.permalink }}">
-				<div class="nav-arrow">Next</div>
+				<div class="nav-arrow">Next <span class="ui-icon" aria-hidden="true"></span></div>
 				<span class="post-title">{{ page.lower.title }}</span>
 			</a>
 		{%- endif -%}

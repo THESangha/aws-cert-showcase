@@ -3,6 +3,10 @@ title = "Using Knowledge Retrieval to Improve Support Triage"
 description = "An outline on preparing support knowledge and validating AI-assisted retrieval and triage workflows."
 date = 2026-12-17
 draft = true
+
+[extra]
+pillar = "AI & Support"
+theme = "security"
 +++
 
 ## Draft outline

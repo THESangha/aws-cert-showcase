@@ -3,6 +3,9 @@ title = "ISO/IEC 27001 Foundations"
 description = "Understand information-security management systems, risk treatment, controls, evidence, audit, and certification readiness."
 template = "learning.html"
 sort_by = "title"
+
+[extra]
+toc_sidebar = true
 +++
 
 ISO/IEC 27001 is an international standard for establishing, operating, maintaining, and continually improving an Information Security Management System (ISMS).

@@ -94,4 +94,4 @@ Removing the rule returns NETLAB to its previous configuration.
 - [Oracle VirtualBox networking documentation](https://docs.oracle.com/en/virtualization/virtualbox/7.2/user/networkingdetails.html) documents NAT Network port-forwarding rules.
 - [Request for Comments (RFC) 3022: Traditional IP Network Address Translator](https://www.rfc-editor.org/info/rfc3022/) describes basic NAT, port translation, and translation state.
 
-<p class="learning-source-note"><strong>Source and reuse:</strong> Adapted from <a href="https://github.com/mblackonline/networking-foundations-guide">Networking Foundations</a> by Matt Black under the MIT License.</p>
+<p class="learning-source-note"><strong>Source and reuse:</strong> Adapted from <a href="https://github.com/mblackonline/networking-foundations-guide" target="_blank" rel="noopener noreferrer">Networking Foundations</a> by Matt Black under the MIT License.</p>

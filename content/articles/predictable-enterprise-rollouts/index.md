@@ -3,6 +3,10 @@ title = "Making Multi-Site Enterprise Rollouts More Predictable"
 description = "An outline on coordinating customer IT, field teams, and engineering across distributed enterprise deployments."
 date = 2026-12-17
 draft = true
+
+[extra]
+pillar = "Implementation"
+theme = "itsm"
 +++
 
 ## Draft outline

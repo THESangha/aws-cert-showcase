@@ -3,6 +3,9 @@ title = "ITSM & Incident Operations"
 description = "Practical IT service management for reliable requests, incidents, problems, changes, service levels, knowledge, and improvement."
 template = "learning.html"
 sort_by = "title"
+
+[extra]
+toc_sidebar = true
 +++
 
 IT Service Management (ITSM) is the practice of designing, delivering, supporting, and improving technology services. Strong ITSM converts recurring work into visible ownership, evidence, and controlled improvement.

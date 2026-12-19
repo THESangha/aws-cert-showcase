@@ -9,14 +9,14 @@
 {% else %}
 {% set reading_url = get_url(path="@/reading.md") %}
 {% endif %}
-<section class="articles-hub" aria-labelledby="articles-title">
+<section class="articles-hub layout-editorial" aria-labelledby="articles-title">
   <header>
     <p class="eyebrow">{{ macros_translate::translate(key="practical_field_notes", default="Practical field notes", language_strings=site_strings) }}</p>
     <h1 id="articles-title">{{ section.title }}</h1>
     <p>{{ section.description }}</p>
     <div class="hero-actions">
-      <a class="button primary" href="https://substack.com/@selfjournals" target="_blank" rel="noopener noreferrer">{{ macros_translate::translate(key="follow_substack", default="Follow on Substack", language_strings=site_strings) }} <span aria-hidden="true">↗</span></a>
-      <a class="button text-link" href="{{ reading_url }}">{{ macros_translate::translate(key="browse_reading", default="Browse reading & ideas", language_strings=site_strings) }} <span aria-hidden="true">→</span></a>
+      <a class="button primary" href="https://substack.com/@selfjournals" target="_blank" rel="noopener noreferrer">{{ macros_translate::translate(key="follow_substack", default="Follow on Substack", language_strings=site_strings) }}</a>
+      <a class="button text-link" href="{{ reading_url }}">{{ macros_translate::translate(key="browse_reading", default="Browse reading & ideas", language_strings=site_strings) }}</a>
     </div>
   </header>
   {% if section.pages %}
@@ -34,7 +34,7 @@
         </div>
         <h2><a href="{{ page.permalink }}">{{ page.title }}</a></h2>
         {% if page.description %}<p class="article-card-hook">{{ page.description }}</p>{% endif %}
-        <a class="article-card-link" href="{{ page.permalink }}">Read article <span aria-hidden="true">→</span></a>
+        <a class="article-card-link" href="{{ page.permalink }}">Read article <span class="ui-icon" aria-hidden="true"></span></a>
       </div>
     </article>
     {% endfor %}

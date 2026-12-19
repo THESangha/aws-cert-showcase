@@ -74,4 +74,4 @@ The repeated client test verifies the original behavior, while the server check 
 - Listener state on the server provides a second piece of evidence.
 - Restoring a service is not enough; repeat the original client test afterward.
 
-<p class="learning-source-note"><strong>Source and reuse:</strong> Adapted from <a href="https://github.com/mblackonline/networking-foundations-guide">Networking Foundations</a> by Matt Black under the MIT License.</p>
+<p class="learning-source-note"><strong>Source and reuse:</strong> Adapted from <a href="https://github.com/mblackonline/networking-foundations-guide" target="_blank" rel="noopener noreferrer">Networking Foundations</a> by Matt Black under the MIT License.</p>

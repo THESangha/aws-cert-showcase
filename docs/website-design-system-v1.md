@@ -1,97 +1,90 @@
 # SangharshJadhav.com Design System v1
 
 **Version:** 1.0<br>
-**Updated:** 2026-12-17
+**Updated:** 2026-12-19
 **Status:** Canonical visual reference for the current site
 
 Use this document with [Project Master Prompt v1](./project-master-prompt-v1.md) and [Work Checkpoint v1](./work-checkpoint-v1.md). Preserve this system when adding pages or components. Treat palette changes as intentional design decisions: update the CSS tokens and this document together.
 
 ## Design intent
 
-The site is a calm, editorial home for a technical account management and implementation leader, as well as a readable home for essays and curated resources. It should feel thoughtful, precise, warm, and personal—not like a generic SaaS landing page or an AI-generated template.
+The site is a calm, editorial home for a technical account management and implementation leader, as well as a readable home for essays and curated resources. Use Apple's restrained visual language: clean system typography, translucent navigation, generous whitespace, clear links, and neutral full-width sections.
 
-Use Swiss-inspired composition: disciplined grids, visible alignment, strong type hierarchy, generous whitespace, numbered or indexed sections when useful, and thin rules instead of ornamental boxes. The portrait halo and personal motifs are the restrained expressive accents. Keep the interface recognizable across pages and screen sizes.
+Keep the interface thoughtful, precise, and personal. Preserve the site's content and routes. Home introduces Sangharsh's personal brand and highlights useful technical resources, including free Network Fundamentals; Profile is employer-focused and uses a responsive two-column hero, with its portrait beside the text on desktop and below it on mobile.
+
+## Design-reference principles
+
+Use the supplied copies of Jan Tschichold's *The Principles of the New Typography* and *Composition Templates* as local visual references. Apply their broad lessons through clear reading order, function-led hierarchy, purposeful asymmetry, and disciplined proportion; adapt these ideas to the site's content, accessibility, and responsive layouts rather than reproducing any page or diagram.
+
+On Home, keep the content hierarchy to two type sizes and use weight, color, alignment, and whitespace for emphasis. Keep the free Network Fundamentals resource easy to discover. Do not copy either PDF into the repository or publish it as a site asset; the local files are references, not site content.
 
 ## Color palette
 
-The CSS custom properties in `static/executive-portfolio.css` are the source of truth. Use semantic variables in component styles; do not introduce new one-off hex values for normal UI.
+The custom properties in [`sass/_tokens.scss`](../sass/_tokens.scss), compiled by Zola to `design-system.css`, are the source of truth. Use semantic variables in component styles; do not introduce one-off colors for normal UI. `zola.toml` loads the compiled stylesheet after Duckquill and the existing project styles.
 
 | Role | Light | Dark | Token |
 |---|---|---|---|
-| Page canvas | `#f5f5f7` | `#111214` | `--color-canvas` |
-| Main surface | `#ffffff` | `#191a1d` | `--color-surface` |
-| Raised surface | `#fbfbfd` | `#222327` | `--color-surface-raised` |
-| Primary text | `#1d1d1f` | `#f2f2f4` | `--color-text` |
-| Muted text | `#626267` | `#b7b8bd` | `--color-muted` |
-| Fine rules | `#dedee2` | `#393a3f` | `--color-border` |
-| Keyboard focus | `#0066cc` | `#8fc2ff` | `--color-focus` |
-| Footer base | `#202023` | `#0c0d0f` | `--color-footer` |
-| Footer border | `#45464a` | `#393a3f` | `--color-footer-border` |
-| Footer muted text | `#c4c4c8` | `#b7b8bd` | `--color-footer-muted` |
-
-## Editorial role colors
-
-Use role colors only for small labels, thumbnails, diagrams, or category markers. Do not use them as large background surfaces or text on low-contrast backgrounds.
-
-| Role | Light | Token |
-|---|---|---|
-| Learning / general field notes | `#3f5f72` | `--color-learning` |
-| Cloud and infrastructure | `#4c6887` | `--color-cloud` |
-| Security and compliance | `#7a4d57` | `--color-security` |
-| ITSM and operations | `#5d6f55` | `--color-itsm` |
-| Data and AI | `#6b5d7a` | `--color-data` |
-| Warm personal perspective | `#8a6a45` | `--color-warm` |
+| Page canvas | `#fff` | `#000` | `--surface-primary` |
+| Alternate section/footer | `#f5f5f7` | `#1d1d1f` | `--surface-secondary` |
+| Main text | `#1d1d1f` | `#f5f5f7` | `--ink-primary` |
+| Secondary text | `#424245` | `#a1a1a6` | `--ink-secondary` |
+| Fine rules | `#d2d2d7` | `#424245` | `--border-strong` |
+| Links | `#0066cc` | `#2997ff` | `--accent-link` |
+| Primary action | `#0071e3` | `#0071e3` | `--accent-btn` |
+| Primary action hover | `#0077ed` | `#0077ed` | `--accent-btn-hover` |
+| Cards | `#fff` | `#161617` | `--surface-elevated` |
+| Translucent navigation | `rgba(255,255,255,.8)` | `rgba(29,29,31,.8)` | `--surface-header` |
+| Contact section | `#000` | `#000` | `--surface-contact` |
 
 ## SJ monogram
 
-- Use one graphite square with a warm-paper `SJ` monogram in the header and footer.
-- Keep the monogram at 36–40 px in the header and 44–52 px in large identity treatments.
+- Use one neutral square with a contrasting `SJ` monogram in the header and footer.
+- Keep the monogram compact in the 52 px desktop / 48 px mobile navigation bar.
 - Never place the monogram in a decorative rounded app icon. Use a plain square or restrained 1 px editorial rule.
-- Article thumbnails may use the monogram with a role color and a short kicker.
-
-Supporting colors are also named tokens: the contrast band, on-dark text, interaction hover, dark-control hover/text, warm portrait glow, motif stroke, timeline marker, reflection text, and RGB ink/shadow colors used for translucent borders and shadows. Keep these values in the token block and use the variables throughout the CSS. The theme-level accent in `zola.toml` is graphite (`#1d1d1f`).
 
 Color guidance:
 
-- Keep the base interface monochrome and high contrast; use the warm portrait glow sparingly.
-- Use the focus color only for visible keyboard focus and other essential accessibility states.
+- Keep interface surfaces neutral; use only the primary and secondary text colors.
+- Use the accent for primary actions and visible keyboard focus.
 - Preserve equivalent readability in light and dark themes. Do not rely on color alone to communicate state.
-- If a new color is genuinely needed, define its semantic role, light and dark values, and update this table before using it.
+- The Duckquill link accents in `zola.toml` are `#0066cc` in light mode and `#2997ff` in dark mode.
 
 ## Typography
 
-- Use the system sans stack: `-apple-system`, `BlinkMacSystemFont`, and `Segoe UI`.
+- Use `-apple-system`, `BlinkMacSystemFont`, `"SF Pro Display"`, `"SF Pro Text"`, `"Helvetica Neue"`, Helvetica, Arial, and sans-serif fallbacks.
 - Use the system monospace stack for code.
 - Do not add a remote font dependency. `bundled_fonts = false` is intentional.
-- Keep headings compact, bold, and carefully tracked; body text should remain comfortable and easy to scan.
-- Use `font-kerning: normal`, a 1.55 body line-height, and a 65ch reading measure. Balance headings at 1.12 line-height (`h3` at 1.25) and keep their top margin larger than their bottom margin.
-- Use balanced headline wrapping and pretty paragraph/list wrapping; disable automatic hyphenation and keep text left-aligned.
-- On mobile, keep primary page titles near 28–30px, section headings near 22–24px, and compact labels/captions at 12px with about 1.33 line-height. Use Apple Newsroom as a sizing reference, not as a source for the site's font, colors, or layout.
-- Respect browser text zoom and user text-size settings: keep sizing relative, allow names and roles to wrap, avoid fixed-height text containers and truncation, and preserve the heading hierarchy. Apple’s [Typography HIG](https://developer.apple.com/design/human-interface-guidelines/typography) is guidance for legibility and reflow, not a requirement to copy native Dynamic Type styling.
-- Use the existing scale: caption `.75rem`, small `.875rem`, body `1rem`, lead `1.125rem`, card title `1.25rem`, responsive section and hero sizes.
+- Body copy is 17px with 1.47059 line-height and `-.022em` tracking. Small text is 13px; labels are 12px.
+- Use the tokenized Sass scale: hero h1 `clamp(44px, 4.5vw, 56px)` at 600 weight, h2 `clamp(28px, 3vw, 40px)` at 600, 12px eyebrows, 18–22px ledes, and 20–24px card titles.
+- Keep every heading at 600 weight or lighter. Do not use italic taglines. The lede uses `--text-2` and a 640px maximum measure.
+- Preserve balanced wrapping, allow text to reflow at browser zoom, and keep body/secondary text contrast at least 4.5:1.
 
 ## Layout, spacing, and shape
 
-- The content container is `1180px` (`--container`).
-- Use the existing `--space-*` scale and `--section-inset`; avoid arbitrary spacing when a token fits.
-- Prefer aligned columns, hairline dividers, and consistent page edges over floating, centered groups.
-- At mobile widths, left-align page and section text for comfortable scanning; preserve desktop alignment and composition.
-- Main content panels may use the established restrained radius and subtle shadow. Keep global navigation and the footer flat and editorial.
-- The footer uses an asymmetric identity/newsletter grid, then three aligned link groups. At 700 px and below, stack the groups into ruled rows with headings on the left and links on the right. Keep links left-aligned with at least 44 px of height.
+- The showcase content maximum is `980px` (`--container-wide`); editorial pages use `680px` (`--container-read`) with 22px side gutters.
+- Use full-width sections alternating `--surface-primary` and `--surface-secondary`; the contact section uses `--surface-contact` with light text.
+- Section padding is 80px vertically on desktop and 64px at widths up to 734px.
+- Cards use a tokenized 20px radius, `32px 24px` padding, a 280px minimum height, and an elevated neutral fill with a subtle light-theme shadow. On hover, scale to 1.015 over `.5s var(--ease)`; avoid heavy shadows.
+- Home uses a centered hero. Profile uses the existing employer-focused copy in a responsive side-by-side hero; stack the portrait below the text on mobile. Keep the hero to one primary action, with LinkedIn and Resume as text links. Preserve copy during visual changes unless the user asks for an edit.
+- Keep the navigation sticky at 52px on desktop and 48px on mobile, with a translucent background, backdrop blur, and a fine bottom rule.
+- The footer uses an asymmetric identity/newsletter grid, then three aligned link groups. At 734 px and below, stack the groups into ruled rows with headings on the left and links on the right. Keep links left-aligned with at least 44 px of height.
 - Stack the footer identity and newsletter at tablet widths when the identity no longer fits its column. Keep their copy aligned to the same edge and readable against the footer surface.
 - In editorial lessons, keep wide tables within the reading area and allow horizontal scrolling on narrower screens without clipping their columns.
 - The site map links to page/section destinations and the articles archive; do not list all article pages inside the header menu.
 - Treat the Substack privacy note as important reassurance: keep it readable, high-contrast, and aligned to the newsletter column without turning it into a large card.
-- Preserve the established responsive breakpoints and verify no horizontal overflow at narrow widths.
+- Use 734px and 1068px responsive breakpoints. Verify no horizontal overflow at 375px.
+- Include safe-area padding for notched devices and honor reduced-motion preferences.
 
 ## Zola and component implementation
 
 - Keep `theme = "duckquill"` as the base and make the site distinctive through project-owned templates, partials, content, and CSS.
 - Extend or override Zola templates under `templates/`; do not edit generated `public/` output or vendor theme files for site-specific design changes.
 - Use the local Apple Notes/Bedrock workflow and GitHub PR review for article approval, followed by the daily GitHub Actions release to the website and LinkedIn. This does not add scripts, APIs, or runtime work to visitor page loads. Keep Substack publication manual.
-- Keep global structure reusable in partials and presentation rules in `static/executive-portfolio.css`. Avoid duplicating header, footer, and language behavior across page templates.
+- Keep global structure reusable in partials. `static/executive-portfolio.css` and `static/css/bw-system.css` retain existing site behavior; the final project-owned token and component layer is modular Sass in `sass/`, compiled and loaded last through Duckquill's `extra.styles` hook. Do not edit files inside `themes/duckquill/`.
 - Use Markdown content for authored page/article content and the existing translation dictionaries/macros for interface labels.
 - Preserve canonical URLs, language metadata, translation fallbacks, navigation, and the theme switcher when modifying templates.
+- Use `.layout-showcase` for Home/Profile sections, `.layout-editorial` for Articles and Reading & Ideas, and `.layout-docs` for Learning/ITSM/ISO content. Section TOC sidebars are enabled with `extra.toc_sidebar = true` in their `_index.md` front matter.
+- Build reusable `metrics_bar`, `bento_card`, and `callout` components with Zola shortcodes under `templates/shortcodes/`; keep their visual rules in the Sass design system.
 
 ## Article archive
 
@@ -100,13 +93,18 @@ Color guidance:
 - Use Zola-native Markdown content and static archive navigation. Keep drafts out of public output until approved, and design any filtering or pagination to work without a per-visitor backend.
 - Apple Notes are source material only. Do not access or publish notes unless the user provides an export or selected content and approves the resulting articles.
 
-## Swiss neutral system
+## Apple visual layer
 
-- Load `static/css/bw-system.css` after the project stylesheet as a neutral, black-and-white final layer.
-- Hierarchy comes from the modular scale and text weight, not decorative hues.
-- Use one sans-serif family, flush-left text, 65-character article measure, 1.55 body line-height, hairline rules, and 4px spacing tokens.
-- Reserve role colors for category thumbnails, diagrams, and small status labels.
-- Keep article and learning cards rectangular, rule-based, and free of shadows.
+- Load `design-system.css` after the existing project styles as the final token and component layer.
+- Keep cards and page surfaces neutral; preserve semantic reading order and route-specific content.
+- Retain the current light/dark control and persist its choice through `data-theme="light|dark"` on `<html>`.
+- Use the 734px and 1068px breakpoints and disable transitions and smooth scrolling under reduced motion.
+
+## Interface icons
+
+- Use the shared icon tokens in `sass/_tokens.scss` and `.ui-icon` styles in `sass/_components.scss`; keep action glyphs simple and familiar.
+- Keep icons on one 24px grid with rounded 1.75px strokes, displayed at 16px for inline actions and 18px for the menu control. Theme, menu, directional, and external-link icons share this stroke style.
+- Use `aria-hidden="true"` for decorative glyph markup; keep the link or button text as its accessible name. Do not use Unicode arrows as interface icons. Decorative section artwork is not part of this icon set.
 
 ## Performance budget
 
@@ -134,8 +132,8 @@ Performance is a core usability requirement. Prefer simple static delivery and a
 - Open and close panels by content and border state only; do not add extra disclosure symbols to navbar controls.
 - Internal navigation uses text and internal destination semantics. External destinations may use a separate outward-arrow affordance.
 - Site map panels stay bounded to the viewport, use internal scrolling, and remain keyboard and Escape operable.
-- At mobile widths, put the Site map inside the menu and let it span the menu width. Keep the Appearance control compact and understandable.
-- Keep the navbar limited to primary destinations: Home, Profile, Articles, Learning, Design Lab, and Reading & Ideas. Do not repeat external social or document actions in the navbar.
+- At mobile widths, put the Site map inside the menu and let it span the menu width. Constrain the menu to the viewport and scroll it as one region; bring the map toggle into view when opened. Keep the Appearance control compact and understandable.
+- Keep the navbar limited to primary destinations: Home, Profile, Articles, Learning, and Reading & Ideas. Do not repeat external social or document actions in the navbar.
 - Home introduces the site's writing and learning paths; Profile holds the professional biography, experience, and case studies. Keep Explore on Home and link clearly between the two pages.
 - Do not show translation controls unless a real translated article or page exists. Keep language configuration out of navigation until there is production copy.
 - Use a 44 px icon-only Appearance control with a visible theme icon and text labels only in the open menu.

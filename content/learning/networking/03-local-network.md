@@ -151,4 +151,4 @@ Then compare the two entries in the cache. The gateway and LINUXBOX are both rea
 
 Continue to Module 4, where addressing determines whether a destination is inside your broadcast domain at all.
 
-<p class="learning-source-note"><strong>Source and reuse:</strong> Adapted from <a href="https://github.com/mblackonline/networking-foundations-guide">Networking Foundations</a> by Matt Black under the MIT License.</p>
+<p class="learning-source-note"><strong>Source and reuse:</strong> Adapted from <a href="https://github.com/mblackonline/networking-foundations-guide" target="_blank" rel="noopener noreferrer">Networking Foundations</a> by Matt Black under the MIT License.</p>

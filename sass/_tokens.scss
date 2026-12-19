@@ -1,0 +1,161 @@
+$breakpoint-mobile: 734px;
+$breakpoint-tablet: 1068px;
+
+:root {
+  color-scheme: light;
+
+  --surface-primary: #ffffff;
+  --surface-secondary: #f5f5f7;
+  --surface-elevated: #ffffff;
+  --surface-header: rgba(255, 255, 255, 0.8);
+  --surface-contact: #000000;
+  --ink-on-contact: #f5f5f7;
+  --ink-secondary-on-contact: #a1a1a6;
+  --link-on-contact: #2997ff;
+
+  --ink-primary: #1d1d1f;
+  --ink-secondary: #424245;
+  --ink-tertiary: #6e6e73;
+
+  --border-light: rgba(0, 0, 0, 0.12);
+  --border-strong: #d2d2d7;
+  --border-card: rgba(0, 0, 0, 0.04);
+  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.04);
+  --shadow-card-hover: 0 10px 28px rgba(0, 0, 0, 0.07);
+
+  --accent-btn: #0071e3;
+  --accent-btn-hover: #0077ed;
+  --ink-on-accent: #ffffff;
+  --accent-link: #0066cc;
+  --accent-code-bg: rgba(0, 0, 0, 0.05);
+  --accent-code-text: var(--ink-primary);
+  --accent-code-border: rgba(0, 0, 0, 0.07);
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 1.0625rem;
+  --text-lead: clamp(1.125rem, 1.8vw, 1.375rem);
+  --text-h3: clamp(1.25rem, 1.8vw, 1.5rem);
+  --text-h2: clamp(1.75rem, 3vw, 2.5rem);
+  --text-h1: clamp(2.75rem, 4.5vw, 3.5rem);
+  --text-code: 0.875em;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --line-height-body: 1.47059;
+  --line-height-editorial: 1.55;
+  --line-height-display: 1.0625;
+  --line-height-heading: 1.083;
+  --line-height-lead: 1.143;
+  --line-height-card: 1.143;
+  --line-height-small: 1.43;
+  --line-height-label: 1.33;
+  --tracking-body: -0.022em;
+  --tracking-display: -0.015em;
+  --tracking-heading: -0.003em;
+  --tracking-card: 0.007em;
+  --tracking-eyebrow: 0.011em;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 88px;
+
+  --container-wide: 980px;
+  --container-read: 680px;
+  --container-gutter: 22px;
+  --section-space: 80px;
+  --nav-height: 52px;
+  --nav-height-mobile: 48px;
+  --tap-target-min-height: 44px;
+  --card-min-height: 280px;
+  --card-min-width: 18rem;
+  --button-padding-inline: 22px;
+  --hairline-width: 1px;
+  --focus-outline-width: 2px;
+  --nav-backdrop-filter: saturate(180%) blur(20px);
+  --card-hover-scale: 1.015;
+  --duration-action: 0.3s;
+  --duration-card: 0.5s;
+  --inline-code-padding: 0.12em 0.38em;
+  --icon-size: 16px;
+  --icon-size-nav: 18px;
+  --icon-stroke-width: 1.75px;
+  --icon-arrow-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14m-6-6 6 6-6 6'/%3E%3C/svg%3E");
+  --icon-arrow-up-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 5h5v5M19 5l-9 9m8-1v6H5V6h6'/%3E%3C/svg%3E");
+  --icon-arrow-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11m-5-5 5 5 5-5M5 20h14'/%3E%3C/svg%3E");
+  --icon-arrow-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20V4m-7 7 7-7 7 7'/%3E%3C/svg%3E");
+  --icon-system: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5h16v13H4zM9 22h6m-3-4v4'/%3E%3C/svg%3E");
+  --icon-sun: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm0-5v2m0 14v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M3 12h2m14 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42'/%3E%3C/svg%3E");
+  --icon-moon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.2 15.1A8 8 0 0 1 8.9 3.8 8 8 0 1 0 20.2 15.1Z'/%3E%3C/svg%3E");
+  --space-zero: 0px;
+  --radius-sm: 6px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-pill: 980px;
+  --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --surface-primary: #000000;
+    --surface-secondary: #1d1d1f;
+    --surface-elevated: #161617;
+    --surface-header: rgba(29, 29, 31, 0.8);
+    --surface-contact: #000000;
+
+    --ink-primary: #f5f5f7;
+    --ink-secondary: #a1a1a6;
+    --ink-tertiary: #86868b;
+
+    --border-light: rgba(255, 255, 255, 0.12);
+    --border-strong: #424245;
+    --border-card: rgba(255, 255, 255, 0.08);
+    --shadow-card: none;
+    --shadow-card-hover: none;
+
+    --accent-link: #2997ff;
+    --accent-code-bg: rgba(255, 255, 255, 0.08);
+    --accent-code-border: rgba(255, 255, 255, 0.1);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --surface-primary: #000000;
+  --surface-secondary: #1d1d1f;
+  --surface-elevated: #161617;
+  --surface-header: rgba(29, 29, 31, 0.8);
+  --surface-contact: #000000;
+
+  --ink-primary: #f5f5f7;
+  --ink-secondary: #a1a1a6;
+  --ink-tertiary: #86868b;
+
+  --border-light: rgba(255, 255, 255, 0.12);
+  --border-strong: #424245;
+  --border-card: rgba(255, 255, 255, 0.08);
+  --shadow-card: none;
+  --shadow-card-hover: none;
+
+  --accent-link: #2997ff;
+  --accent-code-bg: rgba(255, 255, 255, 0.08);
+  --accent-code-border: rgba(255, 255, 255, 0.1);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}

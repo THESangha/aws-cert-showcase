@@ -1,0 +1,77 @@
+:root,
+:root[data-theme="dark"] {
+  --bg-color: var(--surface-primary);
+  --fg-color: var(--ink-primary);
+  --fg-muted-4: var(--ink-secondary);
+  --fg-muted-5: var(--ink-tertiary);
+  --accent-color: var(--accent-link);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-height) + env(safe-area-inset-top, var(--space-zero)));
+}
+
+body {
+  min-width: 0;
+  padding-top: env(safe-area-inset-top, var(--space-zero));
+  padding-bottom: env(safe-area-inset-bottom, var(--space-zero));
+  background: var(--surface-primary);
+  color: var(--ink-primary);
+}
+
+#main-content,
+#site-footer,
+#site-nav {
+  box-shadow: none;
+  text-shadow: none;
+}
+
+#main-content blockquote,
+#main-content .tag,
+#main-content .pagination a,
+#post-nav .post-nav-item,
+#sidebar a,
+#sidebar,
+#sidebar > div {
+  box-shadow: none;
+  text-shadow: none;
+}
+
+#main-content .tags a,
+#main-content .tag,
+#main-content .pagination a,
+#post-nav .post-nav-item {
+  border: var(--hairline-width) solid var(--border-light);
+  border-radius: var(--radius-pill);
+  background: var(--surface-secondary);
+  color: var(--ink-secondary);
+}
+
+#main-content .tags a:hover,
+#main-content .tag:hover,
+#main-content .pagination a:hover,
+#post-nav .post-nav-item:hover {
+  background: var(--surface-elevated);
+  color: var(--accent-link);
+}
+
+#sidebar {
+  border-inline-end: var(--hairline-width) solid var(--border-light);
+  background: var(--surface-secondary);
+  color: var(--ink-primary);
+}
+
+#sidebar a {
+  color: var(--ink-secondary);
+}
+
+#main-content blockquote {
+  background: var(--surface-secondary);
+  border: var(--hairline-width) solid var(--border-light);
+  border-radius: var(--radius-md);
+}
+
+hr {
+  box-shadow: none;
+}

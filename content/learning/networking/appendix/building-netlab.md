@@ -143,4 +143,4 @@ A ping from LINUXBOX to WINCLIENT may fail because Windows Firewall blocks incom
 - [Linux Mint Installation Guide](https://linuxmint-installation-guide.readthedocs.io/en/latest/) provides additional installation and troubleshooting details.
 - [Oracle VirtualBox User Guide](https://docs.oracle.com/en/virtualization/virtualbox/7.2/user/) documents virtual machine settings, networking modes, snapshots, and Guest Additions.
 
-<p class="learning-source-note"><strong>Source and reuse:</strong> Adapted from <a href="https://github.com/mblackonline/networking-foundations-guide">Networking Foundations</a> by Matt Black under the MIT License.</p>
+<p class="learning-source-note"><strong>Source and reuse:</strong> Adapted from <a href="https://github.com/mblackonline/networking-foundations-guide" target="_blank" rel="noopener noreferrer">Networking Foundations</a> by Matt Black under the MIT License.</p>

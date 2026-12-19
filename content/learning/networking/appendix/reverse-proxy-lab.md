@@ -120,4 +120,4 @@ TCP ports 8000 and 8080 should no longer appear.
 - [NGINX proxy module documentation](https://nginx.org/en/docs/http/ngx_http_proxy_module.html) documents the settings used by the lab.
 - [NGINX beginner's guide](https://nginx.org/en/docs/beginners_guide.html) explains configuration files and service control.
 
-<p class="learning-source-note"><strong>Source and reuse:</strong> Adapted from <a href="https://github.com/mblackonline/networking-foundations-guide">Networking Foundations</a> by Matt Black under the MIT License.</p>
+<p class="learning-source-note"><strong>Source and reuse:</strong> Adapted from <a href="https://github.com/mblackonline/networking-foundations-guide" target="_blank" rel="noopener noreferrer">Networking Foundations</a> by Matt Black under the MIT License.</p>

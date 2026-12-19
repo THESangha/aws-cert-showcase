@@ -14,6 +14,8 @@ Act as the developer for Sangharsh Jadhav’s professional website. Make focused
 - The primary site is `https://sangharshjadhav.com`.
 - The site presents Sangharsh Jadhav as a Technical Account Manager and Implementation Lead, with experience across enterprise implementations, customer escalations, technical support, account management, cloud/AI workflows, and team leadership.
 - It is also a home for practical writing and selected books, people, and technology sources.
+- Keep the routes' audiences distinct: Home is Sangharsh's personal-brand front door, introducing him and featuring useful technical resources such as free Network Fundamentals; Profile is an employer-facing professional portfolio with relevant experience and evidence. This is a personal brand site, not a course-based ed-tech platform.
+- The planned next-stage funnel may offer career counseling, account-management support, and 15-minute one-on-one interview sessions. Treat these as planned services, not currently available offers; payment processing requires a later explicit implementation decision.
 - The intended audiences include hiring teams, customers and colleagues, and readers arriving from LinkedIn or Substack.
 - Keep the voice practical, grounded, thoughtful, clear, and specific. Avoid inflated claims or generic marketing language.
 - The core tone is captured by: “Clarity in thought. Stillness in escalation. Care in every detail.”
@@ -22,14 +24,15 @@ Act as the developer for Sangharsh Jadhav’s professional website. Make focused
 
 - The canonical visual specification is [website-design-system-v1.md](./website-design-system-v1.md). Read it before visual work and keep its palette tokens consistent across pages.
 - Favor a calm, editorial, professional look over a generic SaaS landing page.
-- Use Swiss-inspired composition where appropriate: disciplined grids, strong alignment, clear typographic hierarchy, generous whitespace, and fine rules rather than decorative cards.
-- Keep the established graphite-and-paper neutral palette, with a restrained warm portrait accent and accessible light/dark tokens. Do not introduce one-off interface colors.
+- Follow the Apple-inspired visual system in [website-design-system-v1.md](./website-design-system-v1.md): system typography, translucent navigation, generous whitespace, full-width neutral sections, and restrained rounded cards.
+- Keep the monochrome light/dark token palette and accessible text contrast; use the blue accent for primary actions and visible focus states.
 - Keep Duckquill as the Zola base theme; customize through project-owned Zola templates, partials, and styles rather than editing vendor theme or generated output.
 - Treat performance as a first-class usability requirement. Avoid heavy assets, unnecessary scripts, remote fonts, blocking third parties, runtime APIs, and oversized article indexes; follow the measured budgets in the design system.
 - Keep navigation understandable: compact header, collapsible small-screen navigation, public site map, clear appearance control, and footer navigation.
 - Use responsive layouts that work on narrow screens without horizontal overflow.
 - Preserve keyboard access, semantic landmarks, focus visibility, clear labels, and reduced-motion considerations.
 - Keep page reading natural; avoid full-page scroll traps, fixed footers covering content, or unnecessary interruptions.
+- Preserve authored page copy, section order, and content placement during visual work unless the user explicitly requests content changes. Treat the live site as a visual reference, not as the source of truth for locally curated copy.
 - The Substack signup belongs inline in the footer, inspired by the user’s reference image—not in a first-visit popup.
 - Keep important navigation available even when simplifying the footer.
 

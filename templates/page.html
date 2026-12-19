@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
 {% block content %}
-<article class="editorial-page">
+<article class="editorial-page{% if current_path is starting_with('/learning/') %} layout-docs{% else %} layout-editorial{% endif %}">
 	{% include "partials/editorial-header.html" %}
 	{%- include "partials/statements.html" -%}
 	{%- if page.extra.toc and not page.extra.toc_sidebar -%}

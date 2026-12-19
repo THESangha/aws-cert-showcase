@@ -153,4 +153,4 @@ Keep captures short, store them securely, and review them before sharing. If a c
 - [Wireshark User's Guide: following protocol streams](https://www.wireshark.org/docs/wsug_html_chunked/ChAdvFollowStreamSection.html) covers TCP and other supported stream types.
 - [Wireshark Display Filter Reference](https://www.wireshark.org/docs/dfref/) lists fields available to display filters.
 
-<p class="learning-source-note"><strong>Source and reuse:</strong> Adapted from <a href="https://github.com/mblackonline/networking-foundations-guide">Networking Foundations</a> by Matt Black under the MIT License.</p>
+<p class="learning-source-note"><strong>Source and reuse:</strong> Adapted from <a href="https://github.com/mblackonline/networking-foundations-guide" target="_blank" rel="noopener noreferrer">Networking Foundations</a> by Matt Black under the MIT License.</p>

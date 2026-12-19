@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
 {% block content %}
-<section class="learning-hub" aria-labelledby="learning-title">
+<section class="learning-hub layout-docs" aria-labelledby="learning-title">
   <header>
     <p class="eyebrow">Guided learning</p>
     <h1 id="learning-title">{{ section.title }}</h1>
@@ -17,7 +17,7 @@
       {% if page.extra.module %}<p class="learning-number">{{ page.extra.module }}</p>{% endif %}
       <h2><a href="{{ page.permalink }}">{{ page.title }}</a></h2>
       {% if page.description %}<p>{{ page.description }}</p>{% endif %}
-      <a class="learning-card-link" href="{{ page.permalink }}">Open lesson <span aria-hidden="true">→</span></a>
+      <a class="learning-card-link" href="{{ page.permalink }}">Open lesson <span class="ui-icon" aria-hidden="true"></span></a>
     </article>
     {% endfor %}
   </div>

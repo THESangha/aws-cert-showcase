@@ -98,4 +98,4 @@ If the earlier comparisons do not locate the delay:
 - Comparing the gateway, a remote destination, and the actual application helps locate where performance changes begin.
 - Compare an affected client with a working client instead of drawing conclusions from one isolated result.
 
-<p class="learning-source-note"><strong>Source and reuse:</strong> Adapted from <a href="https://github.com/mblackonline/networking-foundations-guide">Networking Foundations</a> by Matt Black under the MIT License.</p>
+<p class="learning-source-note"><strong>Source and reuse:</strong> Adapted from <a href="https://github.com/mblackonline/networking-foundations-guide" target="_blank" rel="noopener noreferrer">Networking Foundations</a> by Matt Black under the MIT License.</p>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{% set home_alias = get_url(path="home/", trailing_slash=true) %}
+{% for entry in entries %}
+  {% if entry.permalink != home_alias %}
+  <url>
+    <loc>{{ entry.permalink }}</loc>
+    {% if entry.updated %}<lastmod>{{ entry.updated | date(format="%+") }}</lastmod>{% endif %}
+  </url>
+  {% endif %}
+{% endfor %}
+</urlset>

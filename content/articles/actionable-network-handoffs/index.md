@@ -3,6 +3,10 @@ title = "From Network Symptom to Actionable Engineering Handoff"
 description = "An outline for making network troubleshooting findings useful to customer teams, field engineers, and engineering."
 date = 2026-12-17
 draft = true
+
+[extra]
+pillar = "Networking"
+theme = "cloud"
 +++
 
 ## Draft outline

@@ -132,4 +132,4 @@ Do not create a firewall rule or port forward merely because a service appears i
 - [Microsoft Windows service port requirements](https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/service-overview-and-network-port-requirements) lists ports used by Windows Server roles and services.
 - [Microsoft Remote Desktop Services port documentation](https://learn.microsoft.com/en-us/troubleshoot/windows-server/remote/ports-used-by-rds) documents RDP's use of TCP and UDP port 3389.
 
-<p class="learning-source-note"><strong>Source and reuse:</strong> Adapted from <a href="https://github.com/mblackonline/networking-foundations-guide">Networking Foundations</a> by Matt Black under the MIT License.</p>
+<p class="learning-source-note"><strong>Source and reuse:</strong> Adapted from <a href="https://github.com/mblackonline/networking-foundations-guide" target="_blank" rel="noopener noreferrer">Networking Foundations</a> by Matt Black under the MIT License.</p>

@@ -1,0 +1,112 @@
+@use "tokens" as *;
+
+#main-content {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+#main-content > .layout-showcase,
+#main-content > section.layout-showcase {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: var(--section-space) var(--container-gutter);
+  background: var(--surface-primary);
+}
+
+#main-content > section.layout-showcase:nth-of-type(even) {
+  background: var(--surface-secondary);
+}
+
+#main-content > .layout-showcase > *,
+#main-content > section.layout-showcase > *,
+.section-inner {
+  width: 100%;
+  max-width: var(--container-wide);
+  margin-inline: auto;
+}
+
+.section-inner {
+  padding-inline: var(--container-gutter);
+}
+
+.layout-editorial,
+.editorial-page,
+.articles-hub,
+.reading-hub {
+  width: 100%;
+  max-width: var(--container-read);
+  margin-inline: auto;
+}
+
+.editorial-page {
+  padding-inline: var(--container-gutter);
+}
+
+.editorial-content {
+  font-size: var(--text-base);
+  line-height: var(--line-height-editorial);
+}
+
+.layout-docs,
+.learning-hub {
+  width: 100%;
+  max-width: var(--container-wide);
+  margin-inline: auto;
+}
+
+.layout-docs table,
+.learning-hub table,
+.editorial-content table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.layout-docs th,
+.learning-hub th,
+.editorial-content th {
+  background: var(--surface-secondary);
+  font-weight: var(--weight-semibold);
+  text-align: left;
+}
+
+.layout-docs th,
+.layout-docs td,
+.learning-hub th,
+.learning-hub td,
+.editorial-content th,
+.editorial-content td {
+  padding: var(--space-3) var(--space-4);
+  border: 0;
+  border-bottom: var(--hairline-width) solid var(--border-light);
+}
+
+#about-me .about-grid {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: var(--space-7);
+}
+
+@media (max-width: $breakpoint-tablet) {
+  #main-content > .layout-showcase,
+  #main-content > section.layout-showcase {
+    padding-block: var(--section-space);
+  }
+}
+
+@media (max-width: $breakpoint-mobile) {
+  #main-content > .layout-showcase,
+  #main-content > section.layout-showcase {
+    padding-block: var(--space-8);
+  }
+
+  .section-inner {
+    padding-inline: var(--container-gutter);
+  }
+
+  #about-me .about-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+}

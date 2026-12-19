@@ -23,7 +23,7 @@
 {% endif %}
 <header id="site-nav">
   <nav class="site-nav-inner" aria-label="{{ macros_translate::translate(key='primary_navigation', default='Primary navigation', language_strings=site_strings) }}">
-    <a href="{{ home_url }}" class="site-brand" aria-label="Sangharsh Jadhav, home">
+    <a href="{{ home_url }}" class="site-brand" aria-label="SJ — Sangharsh Jadhav, home">
       <span class="brand-monogram" aria-hidden="true"><span>SJ</span></span>
       <span class="brand-name">Sangharsh Jadhav</span>
     </a>
@@ -37,11 +37,10 @@
         <li><a href="{{ profile_url }}#overview">{{ macros_translate::translate(key="profile", default="Profile", language_strings=site_strings) }}</a></li>
         <li><a href="{{ articles_url }}">{{ macros_translate::translate(key="articles", default="Articles", language_strings=site_strings) }}</a></li>
         <li><a href="{{ get_url(path='@/learning/_index.md') }}">Learning</a></li>
-        <li><a href="{{ get_url(path='@/design-lab/_index.md') }}">Design Lab</a></li>
         <li><a href="{{ reading_url }}">{{ macros_translate::translate(key="reading_ideas", default="Reading & Ideas", language_strings=site_strings) }}</a></li>
       </ul>
       <div class="nav-tree">
-        <button class="nav-tree-toggle" type="button" aria-expanded="false" aria-controls="site-map-panel">{{ macros_translate::translate(key="site_map", default="Site map", language_strings=site_strings) }}</button>
+        <button class="nav-tree-toggle" type="button" aria-expanded="false" aria-controls="site-map-panel">{{ macros_translate::translate(key="site_map", default="Site map", language_strings=site_strings) }} <span class="ui-icon ui-icon--arrow-down" aria-hidden="true"></span></button>
         <div class="nav-tree-panel" id="site-map-panel" hidden>
           <ul class="site-map-tree">
             <li>

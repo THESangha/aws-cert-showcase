@@ -254,4 +254,4 @@ The route is not persistent, but delete it when finished rather than waiting for
 
 Continue to [Module 7: Network Address Translation (NAT)](/learning/networking/07-nat/) to see how translation changes addresses as packets cross a network boundary.
 
-<p class="learning-source-note"><strong>Source and reuse:</strong> Adapted from <a href="https://github.com/mblackonline/networking-foundations-guide">Networking Foundations</a> by Matt Black under the MIT License.</p>
+<p class="learning-source-note"><strong>Source and reuse:</strong> Adapted from <a href="https://github.com/mblackonline/networking-foundations-guide" target="_blank" rel="noopener noreferrer">Networking Foundations</a> by Matt Black under the MIT License.</p>

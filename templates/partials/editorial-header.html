@@ -4,6 +4,9 @@
 
 <header class="editorial-header">
 	<div class="editorial-meta">
+		{%- if page.extra.pillar -%}
+			<span>{{ page.extra.pillar }}</span>
+		{%- endif -%}
 		{%- if page.date -%}
 			<time datetime="{{ page.date | date(format=' %+') }}">{{ page.date | date(format=date_format, locale=date_locale) }}</time>
 		{%- else -%}

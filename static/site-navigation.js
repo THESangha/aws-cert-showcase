@@ -38,7 +38,11 @@
   if (siteMapToggle instanceof HTMLButtonElement && siteMapPanel instanceof HTMLElement) {
     siteMapPanel.hidden = true;
     siteMapToggle.addEventListener("click", () => {
-      setSiteMapOpen(siteMapToggle.getAttribute("aria-expanded") !== "true");
+      const isOpen = siteMapToggle.getAttribute("aria-expanded") !== "true";
+      setSiteMapOpen(isOpen);
+      if (isOpen && window.matchMedia("(max-width: 1000px)").matches) {
+        menu.scrollTop += siteMapToggle.getBoundingClientRect().top - menu.getBoundingClientRect().top - menu.clientTop;
+      }
     });
   }
 
@@ -116,7 +120,7 @@
   });
 
   window.addEventListener("resize", () => {
-    if (window.matchMedia("(min-width: 981px)").matches) {
+    if (window.matchMedia("(min-width: 1001px)").matches) {
       setMenuOpen(false);
     }
   });

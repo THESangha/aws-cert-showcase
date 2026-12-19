@@ -45,6 +45,9 @@ Duckquill applies dropdown rules to all `ul` elements inside open `details`, inc
 The site-map overrides therefore explicitly set its `details` to `display: block` and its tree lists to `position: static`, `transform: none`, `animation: none`, and full opacity. Keep these resets when changing the map's markup or styles, and retest after theme/CSS changes.
 
 ## Tool-use lessons
+- When restoring an existing section, align route regressions with the preservation requirement: assert that its generated pages and required assets exist instead of retaining a test that asserts the section is absent.
+- Parse generated sitemap XML with an XML parser rather than matching raw `<loc>` strings; escaped URL slashes can make every route appear to be `/`.
+- If a local preview serves stale CSS after a rebuild, compare its cache-busted stylesheet URL with the generated asset hash and restart only the known preview process before capturing.
 
 - Footer navigation inherits theme and global `nav`/list styles: explicitly check computed grid alignment, link padding, list margins, hover, and foreground contrast rather than assuming a project grid resets them.
 - Wide Markdown tables can exceed the mobile page even when code blocks scroll correctly. Check the page width and verify that the table itself can scroll to its last column.

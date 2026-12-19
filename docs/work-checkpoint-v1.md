@@ -47,6 +47,8 @@
 - The generated interface labels render ampersands correctly (for example `Read &amp; learn` in HTML, rather than a literal `&amp;` in the visible text).
 - Browser checks at 1280, 700, 390, and 320 px confirmed the footer grid adapts and introduces no horizontal overflow; the Substack form remains visible at narrow widths.
 - The temporary localized test page was removed, and local Zola preview servers were stopped after visual checks.
+- Latest Home/About review applies a two-size Home hierarchy and purposeful asymmetry informed by the supplied local design references; the PDFs remain local references and were not copied into the site. The About grid keeps its portrait beside the copy on desktop and stacks cleanly on mobile.
+- All 50 XML-parsed sitemap routes loaded successfully and were captured as full-page desktop/mobile screenshots in both themes (200 images, including the portrait and lazy-loaded About photo). Across those routes, 300 light/dark checks at 375, 768, and 1440 px found no horizontal overflow. Lighthouse accessibility scored 100 on local Home and Profile, matching the live Home baseline of 100. `zola check`, `zola build`, all 13 route tests, and staged/unstaged whitespace checks passed; route tests preserve the Design Lab pages and required script.
 
 ## Known follow-up items
 

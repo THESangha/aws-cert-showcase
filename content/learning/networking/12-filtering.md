@@ -240,4 +240,4 @@ The final ping behavior returns to whatever WINCLIENT's original firewall policy
 
 Continue to [Module 13: Proxies and Load Balancers](/learning/networking/13-proxies-load-balancers/) if your work involves application delivery or cloud services. It is optional; otherwise, go directly to [Module 14: Troubleshooting Method](/learning/networking/14-troubleshooting/).
 
-<p class="learning-source-note"><strong>Source and reuse:</strong> Adapted from <a href="https://github.com/mblackonline/networking-foundations-guide">Networking Foundations</a> by Matt Black under the MIT License.</p>
+<p class="learning-source-note"><strong>Source and reuse:</strong> Adapted from <a href="https://github.com/mblackonline/networking-foundations-guide" target="_blank" rel="noopener noreferrer">Networking Foundations</a> by Matt Black under the MIT License.</p>
