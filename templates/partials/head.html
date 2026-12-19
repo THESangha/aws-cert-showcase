@@ -94,7 +94,11 @@
 
 	{%- if not config.extra.debug.no_styles %}
 		{%- for style in styles %}
+			{% if style == "executive-portfolio.css" %}
+			<link type="text/css" rel="stylesheet" href="{{ get_url(path=style, cachebust=true) | safe }}" />
+			{% else %}
 			<link type="text/css" rel="stylesheet" href="{{ get_url(path=style) | safe }}" />
+			{% endif %}
 		{%- endfor %}
 
 		{%- if config.markdown.highlight_code and config.markdown.highlight_theme == "css" %}
