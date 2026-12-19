@@ -303,9 +303,19 @@ section.executive-hero h2.hero-role {
 .hero-actions .text-link {
   min-height: 2.75rem;
   padding: var(--space-3) var(--space-2);
+  border-color: transparent;
+  background: transparent;
+  color: var(--color-text);
   font-size: var(--text-small);
   font-weight: 650;
 }
+.hero-actions .text-link:visited,
+.hero-actions .text-link:hover,
+.hero-actions .text-link:active {
+  background: transparent;
+  color: var(--color-text);
+}
+.hero-actions .text-link:hover { text-decoration: underline; text-underline-offset: .2em; }
 .hero-portrait {
   position: relative;
   z-index: 0;
@@ -349,16 +359,14 @@ section.executive-hero h2.hero-role {
   border-radius: 0;
 }
 #main-content > section { scroll-margin: 0; }
-#main-content > section:target {
-  color: var(--color-text);
+:target:not(#main-content) {
+  color: inherit;
   text-shadow: none;
   transition: none;
-  scroll-margin-block-start: 0;
-  animation: section-arrival 900ms cubic-bezier(.2, .7, .2, 1) both;
 }
-@keyframes section-arrival {
-  from { box-shadow: 0 0 0 3px rgb(var(--color-ink-rgb) / .08), var(--shadow-card); }
-  to { box-shadow: var(--shadow-card); }
+#main-content > section:target {
+  color: var(--color-text);
+  scroll-margin-block-start: 0;
 }
 section h2 {
   max-width: 48rem;
