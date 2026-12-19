@@ -32,7 +32,13 @@ function decodeXml(value) {
 }
 
 function pageName(pathname) {
-  const slug = pathname === "/" ? "home" : pathname.replace(/^\/|\/$/g, "").replaceAll("/", "-");
+  if (pathname === "/") {
+    return "home";
+  }
+  if (pathname === "/home/") {
+    return "home-alias";
+  }
+  const slug = pathname.replace(/^\/|\/$/g, "").replaceAll("/", "--");
   return slug.replace(/[^a-zA-Z0-9_-]/g, "-");
 }
 
@@ -235,6 +241,10 @@ async function auditPage(page) {
 
 await mkdir(outputDirectory, { recursive: true });
 const routes = await getRoutes();
+const screenshotNames = routes.map((route) => pageName(new URL(route, baseURL).pathname));
+if (new Set(screenshotNames).size !== screenshotNames.length) {
+  throw new Error("Sitemap routes produce duplicate screenshot names.");
+}
 const browser = await chromium.launch({ headless: true });
 let checks = 0;
 let failures = 0;

@@ -59,3 +59,4 @@ The site-map overrides therefore explicitly set its `details` to `display: block
 - In PowerShell, avoid assigning to reserved automatic variables such as `$HOME`; use descriptive alternatives such as `$homeHtml`.
 - For accessibility typography checks, inspect the final matching responsive CSS rule and verify narrow-page overflow at enlarged text sizes; later media-query overrides can mask earlier changes.
 - A `ch` reading measure can resolve to a fractional CSS pixel and shift downstream grid geometry. Round the shared measure to the baseline grid, then check computed bounds at tablet and desktop widths rather than weakening the geometry assertion.
+- Build screenshot filenames from the full route path with an unambiguous segment delimiter, and fail before capture if sanitized names collide; nested routes can otherwise silently overwrite evidence.
