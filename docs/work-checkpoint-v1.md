@@ -1,6 +1,6 @@
 # Work Checkpoint v1
 
-**Updated:** 2026-12-19
+**Updated:** 2026-12-20
 **Related context:** [Project Master Prompt v1](./project-master-prompt-v1.md)
 
 ## Project baseline
@@ -82,3 +82,11 @@
 ## Continuation guidance
 
 Start with the Mac Mini handoff above. Re-run `git diff --check`, `zola check`, and `zola build` after code changes. Do not add an email database, custom email service, or signup popup without a new explicit decision.
+
+## Sitewide spacing, grid, and segment verification
+
+- The sitewide spacing and segment update was deployed from commit `df8c5c0`; Deploy Site run `50525060730` completed successfully, including the CloudFront invalidation. Production Home, Profile, Reading & Ideas, and the versioned design-system stylesheet all returned HTTP 200.
+- Verification passed: `zola build`, `zola check`, all 16 route/content tests, and `git diff --cached --check`; the representative Playwright audit passed all 48 cases across Home, Profile, Articles, an article, Learning, and Reading at 390/768/1024/1440px in light and dark themes. The sitemap screenshot audit passed all 300 cases across 50 routes at 390/768/1440px in both themes with zero failures.
+- Full-page screenshots remain in the local `screenshots/` directory and are not part of the deployment commit. Representative Reading, Articles, and Profile captures were visually checked; Lighthouse was not rerun for this update.
+- Duckquill's actual 720px and 1200px breakpoints remain in use. The editorial reading measure is rounded to the 4px baseline at 696px; the original Profile portrait and authored page content remain intact.
+- Unrelated publisher and editorial-calendar changes remain unstaged and were excluded from the deployment commit.

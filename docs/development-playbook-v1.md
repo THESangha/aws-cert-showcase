@@ -1,7 +1,7 @@
 # SangharshJadhav.com Development Playbook v1
 
 **Version:** 1.0
-**Updated:** 2026-12-17
+**Updated:** 2026-12-20
 
 Use this playbook with the [Project Master Prompt](./project-master-prompt-v1.md), [Website Design System](./website-design-system-v1.md), and [Work Checkpoint](./work-checkpoint-v1.md). It captures the repeatable workflow and the site-map failure discovered during browser verification.
 
@@ -58,3 +58,4 @@ The site-map overrides therefore explicitly set its `details` to `display: block
 - Keep a preview server alive until all browser checks are done, then stop only the specific server process.
 - In PowerShell, avoid assigning to reserved automatic variables such as `$HOME`; use descriptive alternatives such as `$homeHtml`.
 - For accessibility typography checks, inspect the final matching responsive CSS rule and verify narrow-page overflow at enlarged text sizes; later media-query overrides can mask earlier changes.
+- A `ch` reading measure can resolve to a fractional CSS pixel and shift downstream grid geometry. Round the shared measure to the baseline grid, then check computed bounds at tablet and desktop widths rather than weakening the geometry assertion.
