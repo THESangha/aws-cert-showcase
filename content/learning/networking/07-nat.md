@@ -1,6 +1,7 @@
 +++
 title = "Module 7: Network Address Translation (NAT)"
 description = "Network address translation, port forwarding, and why inbound is the hard direction."
+[extra]
 module = "07"
 +++
 

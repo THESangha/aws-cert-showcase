@@ -1,6 +1,7 @@
 +++
 title = "Module 12: Firewalls and Filtering"
 description = "Understand firewall rules, stateful filtering, traffic direction, and common failure symptoms."
+[extra]
 module = "12"
 +++
 

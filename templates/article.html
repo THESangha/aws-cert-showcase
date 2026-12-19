@@ -1,6 +1,8 @@
 {% extends "base.html" %}
+{% import "partials/segment.html" as segment %}
 
 {% block content %}
+{{ segment::open(section_id="article-content", heading_id="page-title", segment_class="editorial-segment") | safe }}
 <article class="editorial-page layout-editorial">
 	{%- if page.extra.banner -%}
 		<div id="banner-container">
@@ -13,7 +15,7 @@
 	{%- if page.extra.toc and not page.extra.toc_sidebar -%}
 		{%- include "partials/toc.html" -%}
 	{%- endif -%}
-	<div class="editorial-content">
+	<div class="editorial-content prose">
 		{{ page.content | safe }}
 	</div>
 	<aside class="article-follow" aria-label="Continue with Sangharsh Jadhav">
@@ -24,6 +26,7 @@
 		</div>
 	</aside>
 </article>
+{{ segment::close() | safe }}
 
 {%- if page.extra.comments.id -%}
 	{%- include "partials/comments.html" -%}

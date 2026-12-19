@@ -1,6 +1,7 @@
 +++
 title = "Module 6: Routing"
 description = "Reading a routing table, longest prefix match, next hop, and the default route."
+[extra]
 module = "06"
 +++
 

@@ -1,0 +1,4 @@
+{% import "partials/segment.html" as segment %}
+{{ segment::open(section_id=section_id, heading_id=heading_id, segment_class=segment_class) | safe }}
+{{ body | markdown | safe }}
+{{ segment::close() | safe }}

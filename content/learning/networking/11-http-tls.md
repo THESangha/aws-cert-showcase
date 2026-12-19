@@ -1,6 +1,7 @@
 +++
 title = "Module 11: HTTP and TLS"
 description = "Understand web requests, responses, status codes, protected connections, and certificate trust."
+[extra]
 module = "11"
 +++
 

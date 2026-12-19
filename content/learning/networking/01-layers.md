@@ -1,6 +1,7 @@
 +++
 title = "Module 1: How Networks Are Layered"
 description = "How networking layers organize communication and carry data between applications."
+[extra]
 module = "01"
 +++
 

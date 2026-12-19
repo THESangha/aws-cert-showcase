@@ -1,4 +1,4 @@
 <aside class="apple-callout" role="note">
   {% if title %}<p class="apple-callout-title">{{ title }}</p>{% endif %}
-  {{ body | markdown | safe }}
+  <div class="prose">{{ body | markdown | safe }}</div>
 </aside>

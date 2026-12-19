@@ -7,3 +7,4 @@
 @use "layout";
 @use "header-footer";
 @use "components";
+@include tokens.normalize;

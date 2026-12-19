@@ -5,7 +5,6 @@ template = "learning.html"
 sort_by = "title"
 
 [extra]
-toc_sidebar = true
 +++
 
 Learn the networking fundamentals used to support systems and troubleshoot common connectivity problems. This path is written for IT support, systems, implementation, cloud, and infrastructure work.

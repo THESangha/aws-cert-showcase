@@ -1,6 +1,7 @@
 +++
 title = "Module 5: Understanding IPv4 Subnetting"
 description = "How prefixes divide IPv4 address space into network, broadcast, and usable host ranges."
+[extra]
 module = "05"
 +++
 

@@ -1,6 +1,7 @@
 +++
 title = "Module 3: The Local Network"
 description = "How Ethernet frames, hardware addresses, switches, and broadcasts move local traffic."
+[extra]
 module = "03"
 +++
 

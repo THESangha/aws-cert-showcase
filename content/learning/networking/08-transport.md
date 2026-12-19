@@ -1,6 +1,7 @@
 +++
 title = "Module 8: Transport, Ports, and Sockets"
 description = "How ports identify network services, how TCP establishes reliable connections, and how UDP sends independent messages."
+[extra]
 module = "08"
 +++
 

@@ -1,26 +1,33 @@
 {% extends "base.html" %}
+{% import "partials/segment.html" as segment %}
 
 {% block content %}
-<section class="learning-hub layout-docs" aria-labelledby="learning-title">
+{{ segment::open(section_id="learning-hub", heading_id="learning-title", segment_class="learning-hub layout-docs") | safe }}
   <header>
     <p class="eyebrow">Guided learning</p>
     <h1 id="learning-title">{{ section.title }}</h1>
     {% if section.description %}<p class="learning-description">{{ section.description }}</p>{% endif %}
   </header>
-  <div class="learning-content">
+  <div class="learning-content prose">
     {{ section.content | safe }}
   </div>
   {% if section.pages %}
   <div class="learning-grid" aria-label="{{ section.title }} modules">
     {% for page in section.pages %}
     <article class="learning-card">
-      {% if page.extra.module %}<p class="learning-number">{{ page.extra.module }}</p>{% endif %}
-      <h2><a href="{{ page.permalink }}">{{ page.title }}</a></h2>
+      {% if page.extra.module %}
+      <p class="learning-number">Module {{ page.extra.module }}{% if page.extra.module_optional %} (Optional){% endif %}</p>
+      {% set title_parts = page.title | split(pat=": ") %}
+      {% set card_title = title_parts | last %}
+      {% else %}
+      {% set card_title = page.title %}
+      {% endif %}
+      <h2><a href="{{ page.permalink }}">{{ card_title }}</a></h2>
       {% if page.description %}<p>{{ page.description }}</p>{% endif %}
       <a class="learning-card-link" href="{{ page.permalink }}">Open lesson <span class="ui-icon" aria-hidden="true"></span></a>
     </article>
     {% endfor %}
   </div>
   {% endif %}
-</section>
+{{ segment::close() | safe }}
 {% endblock content %}

@@ -3,5 +3,5 @@
   {% if title %}
   <h2>{% if href %}<a href="{{ href }}">{% endif %}{{ title }}{% if href %}</a>{% endif %}</h2>
   {% endif %}
-  {{ body | markdown | safe }}
+  <div class="prose">{{ body | markdown | safe }}</div>
 </article>

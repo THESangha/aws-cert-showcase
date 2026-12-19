@@ -1,7 +1,7 @@
 # SangharshJadhav.com Design System v1
 
 **Version:** 1.0<br>
-**Updated:** 2026-12-19
+**Updated:** 2026-12-20
 **Status:** Canonical visual reference for the current site
 
 Use this document with [Project Master Prompt v1](./project-master-prompt-v1.md) and [Work Checkpoint v1](./work-checkpoint-v1.md). Preserve this system when adding pages or components. Treat palette changes as intentional design decisions: update the CSS tokens and this document together.
@@ -56,25 +56,24 @@ Color guidance:
 - Use `-apple-system`, `BlinkMacSystemFont`, `"SF Pro Display"`, `"SF Pro Text"`, `"Helvetica Neue"`, Helvetica, Arial, and sans-serif fallbacks.
 - Use the system monospace stack for code.
 - Do not add a remote font dependency. `bundled_fonts = false` is intentional.
-- Body copy is 17px with 1.47059 line-height and `-.022em` tracking. Small text is 13px; labels are 12px.
-- Use the tokenized Sass scale: hero h1 `clamp(44px, 4.5vw, 56px)` at 600 weight, h2 `clamp(28px, 3vw, 40px)` at 600, 12px eyebrows, 18–22px ledes, and 20–24px card titles.
+- Body copy is 17px/24px with `-.022em` tracking. Small text is 14px/20px; captions and labels are 12px/16px.
+- Use the responsive tokenized Sass scale (mobile / tablet / desktop): h1 32px/36px → 40px/44px → 48px/52px; h2 24px/28px → 28px/32px → 32px/36px; h3 21px/24px → 24px/28px → 28px/32px; h4 21px/24px → 21px/24px → 24px/28px. Keep headings at 600 weight or lighter.
 - Keep every heading at 600 weight or lighter. Do not use italic taglines. The lede uses `--text-2` and a 640px maximum measure.
 - Preserve balanced wrapping, allow text to reflow at browser zoom, and keep body/secondary text contrast at least 4.5:1.
 
 ## Layout, spacing, and shape
 
-- The showcase content maximum is `980px` (`--container-wide`); editorial pages use `680px` (`--container-read`) with 22px side gutters.
-- Use full-width sections alternating `--surface-primary` and `--surface-secondary`; the contact section uses `--surface-contact` with light text.
-- Section padding is 80px vertically on desktop and 64px at widths up to 734px.
-- Cards use a tokenized 20px radius, `32px 24px` padding, a 280px minimum height, and an elevated neutral fill with a subtle light-theme shadow. On hover, scale to 1.015 over `.5s var(--ease)`; avoid heavy shadows.
+- Use a 4/8/12-column grid for mobile/tablet/desktop, with 16px mobile and 24px tablet/desktop gutters. Side margins are 32px/48px/76px; content is capped at 1280px. Editorial prose uses the shared 696px measure (the current 68ch measure rounded to the 4px baseline).
+- Use full-width segments alternating `--surface-primary` and `--surface-secondary`; the contact segment uses `--surface-contact` with `--ink-on-contact` and the contact-specific secondary/link tokens. A 1px inset divider separates segments.
+- Segment padding is 64px mobile, 80px tablet, and 96px desktop; heading-to-content spacing is 32px until desktop, then 48px. Cards use a 24px radius, equal padding of 24px mobile and 32px tablet/desktop, and 16px/24px grid gaps. Cards have no fixed height or heavy shadow.
 - Home uses a centered hero. Profile uses the existing employer-focused copy in a responsive side-by-side hero; stack the portrait below the text on mobile. Keep the hero to one primary action, with LinkedIn and Resume as text links. Preserve copy during visual changes unless the user asks for an edit.
 - Keep the navigation sticky at 52px on desktop and 48px on mobile, with a translucent background, backdrop blur, and a fine bottom rule.
-- The footer uses an asymmetric identity/newsletter grid, then three aligned link groups. At 734 px and below, stack the groups into ruled rows with headings on the left and links on the right. Keep links left-aligned with at least 44 px of height.
+- The footer uses an asymmetric identity/newsletter grid, then three aligned link groups. At 720 px and below, stack the groups into ruled rows with headings on the left and links on the right. Keep links left-aligned with at least 44 px of height.
 - Stack the footer identity and newsletter at tablet widths when the identity no longer fits its column. Keep their copy aligned to the same edge and readable against the footer surface.
 - In editorial lessons, keep wide tables within the reading area and allow horizontal scrolling on narrower screens without clipping their columns.
 - The site map links to page/section destinations and the articles archive; do not list all article pages inside the header menu.
 - Treat the Substack privacy note as important reassurance: keep it readable, high-contrast, and aligned to the newsletter column without turning it into a large card.
-- Use 734px and 1068px responsive breakpoints. Verify no horizontal overflow at 375px.
+- Duckquill's 720px and 1200px breakpoints are retained where they differ from the provisional 734px and 1068px values. Verify no horizontal overflow at 390px.
 - Include safe-area padding for notched devices and honor reduced-motion preferences.
 
 ## Zola and component implementation
@@ -86,6 +85,7 @@ Color guidance:
 - Use Markdown content for authored page/article content and the existing translation dictionaries/macros for interface labels.
 - Preserve canonical URLs, language metadata, translation fallbacks, navigation, and the theme switcher when modifying templates.
 - Use `.layout-showcase` for Home/Profile sections, `.layout-editorial` for Articles and Reading & Ideas, and `.layout-docs` for Learning/ITSM/ISO content. Section TOC sidebars are enabled with `extra.toc_sidebar = true` in their `_index.md` front matter.
+- Networking module cards and lesson headers show the module number as a separate uppercase label above the clean title. Store module numbers in `[extra]`, retain the original page title for document metadata, and keep Module 13 marked optional.
 - Build reusable `metrics_bar`, `bento_card`, and `callout` components with Zola shortcodes under `templates/shortcodes/`; keep their visual rules in the Sass design system.
 
 ## Article archive
@@ -100,7 +100,7 @@ Color guidance:
 - Load `design-system.css` after the existing project styles as the final token and component layer.
 - Keep cards and page surfaces neutral; preserve semantic reading order and route-specific content.
 - Retain the current light/dark control and persist its choice through `data-theme="light|dark"` on `<html>`.
-- Use the 734px and 1068px breakpoints and disable transitions and smooth scrolling under reduced motion.
+- Use Duckquill's 720px and 1200px breakpoints and disable transitions and smooth scrolling under reduced motion.
 
 ## Interface icons
 

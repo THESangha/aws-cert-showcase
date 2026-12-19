@@ -1,6 +1,7 @@
 +++
 title = "Module 4: IPv4 Addressing"
 description = "IPv4 addresses, prefixes, subnet masks, private ranges, and the local-or-remote decision."
+[extra]
 module = "04"
 +++
 

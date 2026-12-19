@@ -76,11 +76,16 @@ a.external::after {
   text-align: left;
 }
 
-#main-content > section.home-hero .hero-title,
-#main-content > section.platform-grid > header h2 {
-  font-size: clamp(43px, 5vw, 56px) !important;
+#main-content > section.home-hero .hero-title {
+  font-size: var(--text-h1) !important;
   line-height: var(--line-height-display);
   letter-spacing: var(--tracking-display);
+}
+
+#main-content > section.platform-grid > header h2 {
+  font-size: var(--text-h2) !important;
+  line-height: var(--line-height-heading);
+  letter-spacing: var(--tracking-heading);
 }
 
 #main-content > section.home-hero .eyebrow,
@@ -114,10 +119,10 @@ a.external::after {
 }
 
 #main-content > section.platform-grid .platform-card h3 {
-  font-size: var(--text-base) !important;
+  font-size: var(--text-h3) !important;
   font-weight: var(--weight-semibold) !important;
-  line-height: var(--line-height-body);
-  letter-spacing: var(--tracking-body);
+  line-height: var(--line-height-card);
+  letter-spacing: var(--tracking-card);
 }
 
 #main-content > section.platform-grid .platform-card p {
@@ -159,15 +164,36 @@ a.external::after {
 .hub-card,
 .resource-card,
 .article-card,
-.case-study,
-.metric-grid > article {
-  min-height: var(--card-min-height);
-  padding: var(--space-6) var(--space-5);
+.learning-path-feature {
+  min-height: 0;
+  padding: var(--card-pad);
   border: var(--hairline-width) solid var(--border-card);
-  border-radius: var(--radius-lg);
+  border-radius: var(--card-radius);
   background: var(--surface-elevated);
   box-shadow: var(--shadow-card);
   transition: transform var(--duration-card) var(--ease), box-shadow var(--duration-card) var(--ease);
+}
+
+.bento-card,
+.learning-card,
+.platform-card,
+.hub-card,
+.resource-card,
+.learning-path-feature {
+  display: flex;
+  flex-direction: column;
+}
+
+.article-card {
+  min-height: 0;
+}
+
+.bento-card :is(a:last-child),
+.learning-card-link,
+.platform-card-link,
+.article-card-link {
+  margin-block-start: auto;
+  padding-block-start: var(--space-5);
 }
 
 #main-content .learning-hub :is(.learning-card, .learning-path-feature) {
@@ -178,6 +204,7 @@ a.external::after {
 
 .bento-card:hover,
 .learning-card:hover,
+.learning-path-feature:hover,
 .platform-card:hover,
 .hub-card:hover,
 .resource-card:hover,
@@ -221,7 +248,7 @@ a.external::after {
   color: var(--ink-primary);
   font-size: var(--text-h3);
   font-weight: var(--weight-semibold);
-  line-height: 1.143;
+  line-height: var(--line-height-card);
 }
 
 .metrics-bar-label,
@@ -287,7 +314,8 @@ a.external::after {
 .learning-hub .learning-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--card-min-width)), 1fr));
-  gap: var(--space-5);
+  gap: var(--card-gap);
+  align-items: stretch;
 }
 
 @media (max-width: $breakpoint-tablet) {
@@ -322,17 +350,6 @@ a.external::after {
   .metrics-bar > :nth-child(even),
   .hero-stats > li:nth-child(even) {
     border-right: 0;
-  }
-
-  .bento-card,
-  .learning-card,
-  .platform-card,
-  .hub-card,
-  .resource-card,
-  .article-card,
-  .case-study,
-  .metric-grid > article {
-    min-height: 0;
   }
 
   .layout-docs table,

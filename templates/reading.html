@@ -1,14 +1,17 @@
 {% extends "base.html" %}
 {% import "macros/translate.html" as macros_translate %}
+{% import "partials/segment.html" as segment %}
 
 {% block content %}
 {% set site_strings = load_data(path="i18n/site_" ~ lang ~ ".toml", required=false) %}
-<section class="reading-hub layout-editorial" aria-labelledby="reading-title">
-  <header>
+<div class="reading-hub layout-editorial prose">
+  {{ segment::open(section_id="reading-intro", heading_id="reading-title", segment_class="reading-intro") | safe }}
+  <header class="reading-page-header">
     <p class="eyebrow">{{ macros_translate::translate(key="reading_eyebrow", default="A living collection", language_strings=site_strings) }}</p>
     <h1 id="reading-title">{{ page.title }}</h1>
     <p>{{ page.description }}</p>
   </header>
+  {{ segment::close() | safe }}
   {{ page.content | safe }}
-</section>
+</div>
 {% endblock content %}

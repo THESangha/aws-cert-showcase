@@ -1,6 +1,7 @@
 +++
 title = "Module 2: Your Networking Toolkit"
 description = "Verify the networking tools already on your computer and optionally use Wireshark to observe a first exchange."
+[extra]
 module = "02"
 +++
 

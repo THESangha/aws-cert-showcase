@@ -1,0 +1,9 @@
+{% macro open(section_id, heading_id, segment_class="") %}
+<section class="segment{% if segment_class %} {{ segment_class }}{% endif %}"{% if section_id %} id="{{ section_id }}"{% endif %} aria-labelledby="{{ heading_id }}">
+  <div class="segment__inner">
+{% endmacro %}
+
+{% macro close() %}
+  </div>
+</section>
+{% endmacro %}

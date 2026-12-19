@@ -4,7 +4,7 @@ description = "Field notes, free technical fundamentals, and practical ideas for
 template = "home.html"
 +++
 
-<section class="layout-showcase executive-hero home-hero" id="home" aria-labelledby="hero-title">
+{% segment(section_id="home", heading_id="hero-title", segment_class="layout-showcase executive-hero home-hero") %}
   <div class="hero-copy-block">
     <p class="eyebrow">Field Notes · Technical Resources · Ideas</p>
     <h1 class="hero-title" id="hero-title">Practical knowledge for complex work.</h1>
@@ -14,9 +14,9 @@ template = "home.html"
       <a class="button secondary" href="/profile/">Meet Sangharsh</a>
     </div>
   </div>
-</section>
+{% end %}
 
-<section class="layout-showcase platform-grid" id="explore" aria-labelledby="explore-title">
+{% segment(section_id="explore", heading_id="explore-title", segment_class="layout-showcase platform-grid") %}
   <header>
     <p class="eyebrow">Explore</p>
     <h2 id="explore-title">Practical systems for technical and customer work.</h2>
@@ -60,4 +60,4 @@ template = "home.html"
       <span class="platform-card-link">Browse reading <span class="ui-icon" aria-hidden="true"></span></span>
     </a>
   </div>
-</section>
+{% end %}

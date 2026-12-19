@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% import "macros/translate.html" as macros_translate %}
+{% import "partials/segment.html" as segment %}
 
 {% block content %}
 {% set site_strings = load_data(path="i18n/site_" ~ lang ~ ".toml", required=false) %}
@@ -12,10 +13,10 @@
 {% set home_page = get_page(path="home.md", lang=lang) %}
 {{ home_page.content | safe }}
 {% else %}
-<section class="translation-status" aria-labelledby="translation-status-title">
+{{ segment::open(section_id="translation-status", heading_id="translation-status-title", segment_class="translation-status") | safe }}
   <h1 id="translation-status-title">{{ macros_translate::translate(key="translation_unavailable", default="This page is not available in this language yet.", language_strings=site_strings) }}</h1>
   <p><a href="{{ get_url(path='@/home.md') }}">{{ macros_translate::translate(key="view_english", default="View the English version", language_strings=site_strings) }}</a></p>
-</section>
+{{ segment::close() | safe }}
 {% endif %}
 {% endif %}
 {% endblock content %}

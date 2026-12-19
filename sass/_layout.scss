@@ -12,7 +12,8 @@
   width: 100%;
   max-width: none;
   margin: 0;
-  padding: var(--section-space) var(--container-gutter);
+  padding-block: var(--section-space);
+  padding-inline: 0;
   background: var(--surface-primary);
 }
 
@@ -35,9 +36,11 @@
 .layout-editorial,
 .editorial-page,
 .articles-hub,
-.reading-hub {
+.reading-hub,
+.layout-docs,
+.learning-hub {
   width: 100%;
-  max-width: var(--container-read);
+  max-width: var(--container-wide);
   margin-inline: auto;
 }
 
@@ -48,13 +51,6 @@
 .editorial-content {
   font-size: var(--text-base);
   line-height: var(--line-height-editorial);
-}
-
-.layout-docs,
-.learning-hub {
-  width: 100%;
-  max-width: var(--container-wide);
-  margin-inline: auto;
 }
 
 .layout-docs table,

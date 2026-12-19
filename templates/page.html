@@ -1,14 +1,17 @@
 {% extends "base.html" %}
+{% import "partials/segment.html" as segment %}
 
 {% block content %}
+{{ segment::open(section_id="page-content", heading_id="page-title", segment_class="editorial-segment") | safe }}
 <article class="editorial-page{% if current_path is starting_with('/learning/') %} layout-docs{% else %} layout-editorial{% endif %}">
 	{% include "partials/editorial-header.html" %}
 	{%- include "partials/statements.html" -%}
 	{%- if page.extra.toc and not page.extra.toc_sidebar -%}
 		{%- include "partials/toc.html" -%}
 	{%- endif -%}
-	<div class="editorial-content">
+	<div class="editorial-content prose">
 		{{ page.content | safe }}
 	</div>
 </article>
+{{ segment::close() | safe }}
 {% endblock content %}

@@ -1,5 +1,11 @@
 {% extends "base.html" %}
+{% import "partials/segment.html" as segment %}
 
 {% block content %}
-{{ section.content | safe }}
+{{ segment::open(section_id="section-content", heading_id="section-title", segment_class="editorial-segment") | safe }}
+<div class="prose">
+  <h1 id="section-title">{{ section.title }}</h1>
+  {{ section.content | safe }}
+</div>
+{{ segment::close() | safe }}
 {% endblock content %}

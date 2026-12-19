@@ -1,0 +1,9 @@
+{
+  "scripts": {
+    "check:layout": "node scripts/check.mjs",
+    "shots": "node scripts/shots.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  }
+}

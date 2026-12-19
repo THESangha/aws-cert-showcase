@@ -50,6 +50,12 @@ h6,
   letter-spacing: var(--tracking-card);
 }
 
+#main-content h4 {
+  font-size: var(--text-h4) !important;
+  line-height: var(--line-height-h4);
+  letter-spacing: var(--tracking-card);
+}
+
 p,
 li,
 dd,
@@ -70,6 +76,7 @@ small,
 
 .eyebrow,
 .learning-number,
+.module-number,
 .step-label,
 .article-thumbnail-kicker {
   color: var(--ink-secondary);

@@ -1,6 +1,7 @@
 +++
 title = "Module 10: Domain Name System (DNS)"
 description = "How DNS turns names into useful records, where answers come from, and how to troubleshoot common failures."
+[extra]
 module = "10"
 +++
 

@@ -148,6 +148,10 @@
 		{%- set scripts = scripts | concat(with=["theme-switcher.js"]) %}
 	{%- endif %}
 
+	{%- if config.base_url is starting_with("http://127.0.0.1") or config.base_url is starting_with("http://localhost") %}
+		{%- set scripts = scripts | concat(with=["dev-grid-overlay.js"]) %}
+	{%- endif %}
+
 	{%- if page.extra.comments.id %}
 		{%- set scripts = scripts | concat(with=["comments.js"]) %}
 	{%- endif %}

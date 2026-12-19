@@ -1,6 +1,7 @@
 +++
 title = "Module 9: Dynamic Host Configuration Protocol (DHCP)"
 description = "How devices receive IPv4 settings automatically, what can provide DHCP, and what common failures look like."
+[extra]
 module = "09"
 +++
 

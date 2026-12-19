@@ -22,6 +22,8 @@ class PageParser(HTMLParser):
         self.canonical = None
         self.meta = {}
         self.headings = []
+        self.heading_ids = set()
+        self.sections = []
         self.images = []
         self.structured_data = []
         self._json_ld = None
@@ -50,6 +52,10 @@ class PageParser(HTMLParser):
                 self.meta.setdefault(key, []).append(attrs.get("content", ""))
         if tag in {"h1", "h2", "h3", "h4", "h5", "h6"}:
             self.headings.append(int(tag[1]))
+            if "id" in attrs:
+                self.heading_ids.add(attrs["id"])
+        if tag == "section":
+            self.sections.append(attrs)
         if tag == "img":
             self.images.append(attrs)
 
@@ -98,8 +104,8 @@ class SiteRouteTests(unittest.TestCase):
         self.assertIn(roles, self.profile.meta["og:title"][0])
         self.assertIn(roles, self.profile.meta["og:description"][0])
         html = (self.site_dir / "profile" / "index.html").read_text(encoding="utf-8")
-        hero_html = html.split('<section class="layout-showcase impact"', 1)[0]
-        self.assertIn('<section class="layout-showcase executive-hero profile-hero" id="overview"', hero_html)
+        hero_html = html.split('<section class="segment layout-showcase impact"', 1)[0]
+        self.assertIn('<section class="segment layout-showcase executive-hero profile-hero" id="overview"', hero_html)
         self.assertIn('<div class="hero-grid">', hero_html)
         self.assertIn(
             '<h1 class="hero-title" id="hero-title">Sangharsh Jadhav</h1>',
@@ -134,7 +140,7 @@ class SiteRouteTests(unittest.TestCase):
         self.assertEqual(hero_html.count('class="button primary"'), 1)
         self.assertIn('href="/profile/#case-studies"', hero_html)
         self.assertIn('href="/Sangharsh_Jadhav_TAM_Resume.pdf"', hero_html)
-        about_html = html.split('<section class="layout-showcase" id="about-me"', 1)[1].split("</section>", 1)[0]
+        about_html = html.split('<section class="segment layout-showcase" id="about-me"', 1)[1].split("</section>", 1)[0]
         self.assertIn("Outside work, I try to live as a spiritually grounded citizen of the world", about_html)
         self.assertNotIn(career_summary, about_html)
         home_html = (self.site_dir / "index.html").read_text(encoding="utf-8")
@@ -161,7 +167,7 @@ class SiteRouteTests(unittest.TestCase):
         ):
             self.assertIn(
                 metric,
-                html.split('<section class="layout-showcase impact"', 1)[1].split("</section>", 1)[0],
+                html.split('<section class="segment layout-showcase impact"', 1)[1].split("</section>", 1)[0],
             )
         for section in ("impact", "my-path", "case-studies", "stack"):
             self.assertIn(section, self.profile.ids)
@@ -214,18 +220,94 @@ class SiteRouteTests(unittest.TestCase):
             r"#about-me \.about-grid\s*\{\s*grid-template-columns:\s*minmax\(0,\s*\.9fr\)\s+minmax\(0,\s*1\.1fr\)",
         )
 
-    def test_docs_sections_render_sidebar_toc_layout(self):
+    def test_learning_sections_omit_empty_sidebar_toc_layout(self):
         for route in (
             "learning",
-            "learning/networking",
             "learning/networking/appendix",
             "learning/itsm",
             "learning/iso-27001",
         ):
             with self.subTest(route=route):
                 html = (self.site_dir / route / "index.html").read_text(encoding="utf-8")
-                self.assertIn('class="learning-hub layout-docs"', html)
-                self.assertIn('id="sidebar"', html)
+                self.assertIn('class="segment learning-hub layout-docs"', html)
+                self.assertNotIn('id="sidebar"', html)
+
+    def test_networking_listing_omits_empty_sidebar_and_preserves_credit(self):
+        html = (self.site_dir / "learning" / "networking" / "index.html").read_text(
+            encoding="utf-8"
+        )
+        self.assertNotIn('id="sidebar"', html)
+        self.assertIn("This learning path adapts", html)
+        self.assertIn("third-party-notices.txt", html)
+
+    def test_spacing_and_type_tokens_are_shared_across_breakpoints(self):
+        compiled = "".join(
+            (self.site_dir / "design-system.css").read_text(encoding="utf-8").split()
+        )
+        for token in (
+            "--space-9:96px",
+            "--flow-tight:0.4em",
+            "--flow:0.8em",
+            "--flow-loose:1.6em",
+            "--text-base:17px",
+            "--text-xs:12px",
+            "--text-sm:14px",
+            "--text-h1:32px",
+            "--text-h1:40px",
+            "--text-h1:48px",
+        ):
+            with self.subTest(token=token):
+                self.assertIn(token, compiled)
+        for rule in (
+            "padding:var(--card-pad)!important",
+            "min-height:0!important",
+            "border-radius:var(--card-radius)!important",
+            "learning-number+h2{margin-block-start:var(--space-2)!important}",
+            ":where(h1,h2,h3,h4,h5,h6)a{font-weight:inherit!important}",
+        ):
+            with self.subTest(rule=rule):
+                self.assertIn(rule, compiled)
+        module = (self.site_dir / "learning" / "networking" / "01-layers" / "index.html").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn('class="editorial-content prose"', module)
+
+    def test_networking_module_numbers_and_titles_render_separately(self):
+        listing = (self.site_dir / "learning" / "networking" / "index.html").read_text(
+            encoding="utf-8"
+        )
+        self.assertRegex(
+            listing,
+            r'<p class="learning-number">Module 01</p>\s*'
+            r'<h2><a [^>]+>How Networks Are Layered</a></h2>',
+        )
+        self.assertIn(
+            '<p class="learning-number">Module 13 (Optional)</p>',
+            listing,
+        )
+
+        first_module = (
+            self.site_dir
+            / "learning"
+            / "networking"
+            / "01-layers"
+            / "index.html"
+        ).read_text(encoding="utf-8")
+        self.assertIn('<span class="module-number">Module 01</span>', first_module)
+        self.assertIn('<h1 id="page-title">How Networks Are Layered</h1>', first_module)
+        self.assertNotIn("<span>Project</span>", first_module)
+
+        optional_module = (
+            self.site_dir
+            / "learning"
+            / "networking"
+            / "13-proxies-load-balancers"
+            / "index.html"
+        ).read_text(encoding="utf-8")
+        self.assertIn(
+            '<span class="module-number">Module 13 (Optional)</span>',
+            optional_module,
+        )
 
     def test_interface_icons_use_shared_line_tokens(self):
         compiled = (self.site_dir / "design-system.css").read_text(encoding="utf-8")
@@ -347,6 +429,11 @@ class SiteRouteTests(unittest.TestCase):
                 self.assertEqual(page.headings.count(1), 1)
                 self.assertTrue(all(b <= a + 1 for a, b in zip(page.headings, page.headings[1:])))
                 self.assertTrue(all(image.get("alt", "").strip() for image in page.images))
+                for section in page.sections:
+                    self.assertIn("segment", set(section.get("class", "").split()))
+                    labelled_by = section.get("aria-labelledby")
+                    self.assertTrue(labelled_by)
+                    self.assertIn(labelled_by, page.heading_ids)
         self.assertNotEqual(self.home.meta["description"], self.profile.meta["description"])
         self.assertEqual(self.home.meta["description"], self.home_alias.meta["description"])
 

@@ -4,7 +4,7 @@
   position: sticky;
   z-index: 100;
   top: env(safe-area-inset-top, var(--space-zero));
-  min-height: calc(var(--nav-height) - var(--hairline-width));
+  min-height: var(--nav-height);
   border-bottom: var(--hairline-width) solid var(--border-light);
   background: var(--surface-header);
   backdrop-filter: var(--nav-backdrop-filter);
@@ -15,7 +15,7 @@
 #site-nav nav.site-nav-inner {
   width: 100%;
   max-width: var(--container-wide);
-  min-height: calc(var(--nav-height) - var(--hairline-width));
+  min-height: var(--nav-height);
   margin-inline: auto;
   padding-inline: var(--container-gutter);
   background: transparent;
@@ -106,8 +106,9 @@ footer#site-footer {
 
 body footer#site-footer .footer-inner,
 body footer#site-footer .footer-bottom {
-  width: min(var(--container-wide), calc(100% - var(--container-gutter) * 2));
+  width: min(var(--container-wide), 100%);
   margin-inline: auto;
+  padding-inline: var(--container-gutter);
 }
 
 body footer#site-footer .footer-name,
@@ -184,10 +185,12 @@ body footer#site-footer .footer-newsletter-link:hover {
 @media (max-width: $breakpoint-mobile) {
   #site-nav,
   #site-nav nav.site-nav-inner {
-    min-height: calc(var(--nav-height-mobile) - var(--hairline-width));
+    min-height: var(--nav-height-mobile);
+    top: env(safe-area-inset-top, var(--space-zero));
   }
 
   #site-nav nav.site-nav-inner {
     padding-inline: var(--container-gutter);
+    min-height: var(--nav-height-mobile);
   }
 }

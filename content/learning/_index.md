@@ -4,8 +4,7 @@ description = "Practical learning paths for cloud, networking, support, and tech
 template = "learning.html"
 sort_by = "title"
 
-[extra]
-toc_sidebar = true
+
 +++
 
 Build from fundamentals, use one repeatable troubleshooting method, and connect each technical idea to a real operational decision.

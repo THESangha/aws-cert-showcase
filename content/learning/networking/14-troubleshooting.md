@@ -1,6 +1,7 @@
 +++
 title = "Module 14: Troubleshooting Method"
 description = "Use a short, repeatable process to identify where a network connection is failing."
+[extra]
 module = "14"
 +++
 

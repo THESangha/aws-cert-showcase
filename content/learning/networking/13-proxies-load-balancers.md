@@ -1,7 +1,9 @@
 +++
 title = "Module 13 (Optional): Proxies and Load Balancers"
 description = "Understand forward proxies, reverse proxies, load balancing, health checks, and client addressing."
+[extra]
 module = "13"
+module_optional = true
 +++
 
 <aside class="learning-callout learning-callout-note">

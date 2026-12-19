@@ -4,13 +4,17 @@
 
 <header class="editorial-header">
 	<div class="editorial-meta">
-		{%- if page.extra.pillar -%}
-			<span>{{ page.extra.pillar }}</span>
-		{%- endif -%}
-		{%- if page.date -%}
-			<time datetime="{{ page.date | date(format=' %+') }}">{{ page.date | date(format=date_format, locale=date_locale) }}</time>
+		{%- if page.extra.module -%}
+			<span class="module-number">Module {{ page.extra.module }}{% if page.extra.module_optional %} (Optional){% endif %}</span>
 		{%- else -%}
-			<span>{{ macros_translate::translate(key="project", default="Project", language_strings=site_strings) }}</span>
+			{%- if page.extra.pillar -%}
+				<span>{{ page.extra.pillar }}</span>
+			{%- endif -%}
+			{%- if page.date -%}
+				<time datetime="{{ page.date | date(format=' %+') }}">{{ page.date | date(format=date_format, locale=date_locale) }}</time>
+			{%- else -%}
+				<span>{{ macros_translate::translate(key="project", default="Project", language_strings=site_strings) }}</span>
+			{%- endif -%}
 		{%- endif -%}
 		{%- if page.taxonomies.tags -%}
 			<span aria-hidden="true">·</span>
@@ -19,7 +23,12 @@
 			{%- endfor -%}
 		{%- endif -%}
 	</div>
-	<h1>{{ page.title }}</h1>
+	{%- if page.extra.module -%}
+		{% set title_parts = page.title | split(pat=": ") %}
+		<h1 id="page-title">{{ title_parts | last }}</h1>
+	{%- else -%}
+		<h1 id="page-title">{{ page.title }}</h1>
+	{%- endif -%}
 	{%- if page.description -%}
 		<p class="editorial-subtitle">{{ page.description }}</p>
 	{%- endif -%}

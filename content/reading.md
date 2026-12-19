@@ -10,7 +10,7 @@ template = "reading.html"
   <a href="#signals">Tech signals</a>
 </nav>
 
-<section class="resource-section" id="books" aria-labelledby="books-title">
+{% segment(section_id="books", heading_id="books-title", segment_class="resource-section") %}
   <h2 id="books-title">Books for work and life</h2>
   <p>A few approachable starting points across career craft, technical practice, and personal growth.</p>
   <div class="resource-grid">
@@ -30,9 +30,9 @@ template = "reading.html"
       <p>James Clear · A useful framework for making small, repeatable changes easier to sustain.</p>
     </article>
   </div>
-</section>
+{% end %}
 
-<section class="resource-section" id="people" aria-labelledby="people-title">
+{% segment(section_id="people", heading_id="people-title", segment_class="resource-section") %}
   <h2 id="people-title">People to learn from</h2>
   <p>Writers and practitioners whose work offers clear perspectives on software, AI, and putting technology to use.</p>
   <div class="resource-grid">
@@ -57,9 +57,9 @@ template = "reading.html"
       <p>Long-running essays on architecture, refactoring, and practices for building useful software.</p>
     </article>
   </div>
-</section>
+{% end %}
 
-<section class="resource-section" id="signals" aria-labelledby="signals-title">
+{% segment(section_id="signals", heading_id="signals-title", segment_class="resource-section") %}
   <h2 id="signals-title">Tech signals worth following</h2>
   <p>Useful sources to check for product changes, architecture ideas, and developments in AI.</p>
   <div class="resource-grid">
@@ -79,6 +79,6 @@ template = "reading.html"
       <p>Weekly coverage and explainers on AI research, products, and industry developments.</p>
     </article>
   </div>
-</section>
+{% end %}
 
 <p class="reading-note">This is a living list, not a definitive syllabus. I’ll add my own notes and takeaways as I read, test ideas, and learn. For new writing, follow <a href="https://substack.com/@selfjournals" target="_blank" rel="noopener noreferrer">Self Journals on Substack</a>; this site does not collect email addresses.</p>
