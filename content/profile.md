@@ -1,17 +1,24 @@
 +++
 title = "Profile"
-description = "Technical account management, enterprise implementation, and practical notes on technology, career growth, and ideas worth exploring."
+description = "Sangharsh Jadhav | Technical Account Manager | Customer Success Manager | Implementation Lead. Proactive account ownership, technical problem-solving, and customer success."
 template = "home.html"
 +++
 
 <section class="executive-hero" id="overview" aria-labelledby="hero-title">
   <div class="hero-grid">
     <div class="hero-copy-block">
-      <p class="eyebrow">Technical Account Management · Enterprise Implementation · AI Operations</p>
-      <h1 class="hero-title" id="hero-title">I turn complex implementations into clear, reliable outcomes.</h1>
-      <p class="hero-role">Systems thinking, customer trust, and practical technology leadership</p>
-      <p class="location">Pune, India · Hybrid / Remote · US &amp; Global Time Zones</p>
-      <p class="hero-copy">I help technical teams, customers, and leaders align around the real problem, diagnose it across systems, and move from escalation to execution. My work connects enterprise implementations, support operations, AI-assisted knowledge, and account responsibility—with the judgment that comes from commercial, infrastructure, and hands-on technical experience.</p>
+      <h1 class="hero-title" id="hero-title">Sangharsh Jadhav</h1>
+      <p class="hero-role"><span>Technical Account Manager</span><span>Customer Success Manager</span><span>Implementation Lead</span></p>
+      <p class="location">Pune, India · Hybrid / On-Site &amp; Remote · US &amp; Global Time Zones</p>
+      <p class="hero-tagline"><strong>It all starts with asking the right questions.</strong><span>Systems thinking, customer trust, and practical technology leadership.</span></p>
+      <p class="hero-copy">I'm a technical account manager with six years in customer-facing technical roles. Most recently I led a 9-person team at Contextine, supporting Solink's enterprise clients, owning escalations, network troubleshooting, and client relationships. I've spent years fixing problems after they happen. Now I want to own the account, spot risk early, and protect renewals. Earlier, I closed high-ticket luxury sales and reconciled about $500K a month in AR/AP, so I'm comfortable with commercial conversations. I can talk credibly with IT and security buyers about networks, cloud, and firewalls.</p>
+      <ul class="hero-stats" aria-label="Career highlights">
+        <li><strong>100%</strong>SLA adherence</li>
+        <li><strong>+18%</strong>CSAT</li>
+        <li><strong>-10%</strong>Ticket closure time</li>
+        <li><strong>20+</strong>Store rollouts</li>
+        <li><strong>9</strong>Person global team</li>
+      </ul>
       <div class="hero-actions">
         <a class="button primary" href="#case-studies">See selected work <span aria-hidden="true">→</span></a>
         <a class="button secondary" href="https://www.linkedin.com/in/thesangha" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
@@ -100,7 +107,7 @@ template = "home.html"
 
 <section class="contact" id="contact" aria-labelledby="contact-title">
   <h2 id="contact-title">Contact</h2>
-  <p>Currently open to Technical Account Manager (TAM), Customer Success Manager, Implementation Lead, and Solutions / Pre-Sales Engineer roles (Pune Hybrid/On-site or Remote; immediate joiner, experienced across US and global time zones).</p>
+  <p>Currently interviewing for Technical Account Manager (TAM), Customer Success Manager, and Implementation Lead roles (Pune Hybrid/On-Site or Remote; immediate joiner, experienced across US and global time zones).</p>
   <p><a href="/articles/">Read articles</a> · <a href="https://substack.com/@selfjournals" target="_blank" rel="noopener noreferrer">Follow on Substack</a></p>
   <p><a href="mailto:smj.engg@icloud.com">smj.engg@icloud.com</a> | <a href="https://www.linkedin.com/in/thesangha" target="_blank" rel="noopener noreferrer">LinkedIn: thesangha</a></p>
 </section>

@@ -1,7 +1,7 @@
 # The URL the site will be built for
 base_url = "https://sangharshjadhav.com"
-title = "Sangharsh Jadhav | Technical Account Manager & Implementation Lead"
-description = "Technical account management, enterprise implementation, and practical writing on cloud, AI, career growth, and ideas worth exploring."
+title = "Sangharsh Jadhav | Technical Account Manager | Customer Success Manager | Implementation Lead"
+description = "Sangharsh Jadhav | Technical Account Manager | Customer Success Manager | Implementation Lead. Experience in technical accounts, implementations, and support operations."
 theme = "duckquill"
 default_language = "en"
 

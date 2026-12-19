@@ -1,7 +1,7 @@
 <head>
 	<!-- {{ now() | date(format='%F %a %R') }} -->
 	<meta charset="UTF-8" />
-	<meta name="description" content="{{ config.description }}" />
+	<meta name="description" content="{% if current_path is defined and current_path == '/home/' %}{{ config.description }}{% else %}{% include 'partials/description.html' %}{% endif %}" />
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
 	<meta name="theme-color" content="{{ config.extra.accent_color | default(value='#9a9996') | safe }}" />
 	{%- if config.extra.accent_color_dark %}
@@ -11,7 +11,12 @@
 		{%- include "partials/csp.html" %}
 	{%- endif %}
 	<title>{% include "partials/title.html" %}</title>
-	<link rel="canonical" href="{% if current_path is defined and current_path == '/home/' %}{{ get_url(path='/') | safe }}{% else %}{{ current_url | default(value='/') | safe }}{% endif %}" />
+	{%- if current_path is defined and current_path == '/home/' %}
+		{%- set canonical_url = config.base_url ~ "/" %}
+	{%- else %}
+		{%- set canonical_url = current_url | default(value=config.base_url ~ "/") %}
+	{%- endif %}
+	<link rel="canonical" href="{{ canonical_url }}" />
 	{%- if page and page.translations | length > 1 %}
 		{% for translation in page.translations %}
 			{% set alternate_lang = translation.lang %}
@@ -159,45 +164,64 @@
 
 	<meta property="og:site_name" content="{{ config.title }}" />
 	<meta property="og:title" content="{% include 'partials/title.html' %}" />
-	<meta property="og:url" content="{{ current_url | default(value='/') | safe }}" />
-	<meta property="og:description" content="{% include 'partials/description.html' %}" />
+	<meta property="og:type" content="{% if page and page.date %}article{% else %}website{% endif %}" />
+	<meta property="og:url" content="{{ canonical_url }}" />
+	<meta property="og:description" content="{% if current_path is defined and current_path == '/home/' %}{{ config.description }}{% else %}{% include 'partials/description.html' %}{% endif %}" />
 	{%- if config.extra.card is not defined or config.extra.card != false -%}
 		<meta property="og:image" content="{% include 'partials/card.html' %}" />
+		<meta name="twitter:card" content="summary" />
+		<meta name="twitter:image" content="{% include 'partials/card.html' %}" />
 	{%- endif -%}
+	<meta name="twitter:title" content="{% include 'partials/title.html' %}" />
+	<meta name="twitter:description" content="{% if current_path is defined and current_path == '/home/' %}{{ config.description }}{% else %}{% include 'partials/description.html' %}{% endif %}" />
 	<meta property="og:locale" content="{{ macros_translate::translate(key='date_locale', default='en_US', language_strings=language_strings) }}" />
+	{% set person_url = config.base_url ~ "/" %}
 	<script type="application/ld+json">
 	{
 		"@context": "https://schema.org",
-		"@type": "{% if page and page.date %}Article{% else %}Person{% endif %}",
-		{% if page and page.date %}
-		"headline": {{ page.title | json_encode() | safe }},
-		"description": {{ page.description | default(value=config.description) | json_encode() | safe }},
-		"datePublished": "{{ page.date | default(value='') }}",
-		"mainEntityOfPage": {{ page.permalink | json_encode() | safe }},
-		"author": {
-			"@type": "Person",
-			"name": "Sangharsh Jadhav",
-			"url": "{{ config.base_url }}"
-		},
-		"publisher": {
-			"@type": "Person",
-			"name": "Sangharsh Jadhav",
-			"url": "{{ config.base_url }}"
-		}
-		{% else %}
+		"@type": "Person",
 		"name": "Sangharsh Jadhav",
-		"url": "{{ config.base_url }}",
-		"jobTitle": "Technical Account Manager and Implementation Lead",
-		"address": {
-			"@type": "PostalAddress",
-			"addressLocality": "Pune",
-			"addressCountry": "IN"
+		"url": {{ person_url | json_encode() | safe }},
+		"jobTitle": "Technical Account Manager, Customer Success Manager, and Implementation Lead",
+		"homeLocation": {
+			"@type": "Place",
+			"address": {
+				"@type": "PostalAddress",
+				"addressLocality": "Pune",
+				"addressCountry": "IN"
+			}
 		},
+		"knowsAbout": ["Technical account management", "Enterprise implementation", "AWS cloud", "AI", "Support operations"],
+		"hasCredential": [
+			{"@type": "EducationalOccupationalCredential", "name": "AWS Certified AI Practitioner"},
+			{"@type": "EducationalOccupationalCredential", "name": "AWS Certified Cloud Practitioner"}
+		],
 		"sameAs": [
 			"https://www.linkedin.com/in/thesangha",
 			"https://substack.com/@selfjournals"
 		]
-		{% endif %}
 	}
 	</script>
+	{% if page and page.date %}
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "Article",
+		"headline": {{ page.title | json_encode() | safe }},
+		"description": {{ page.description | default(value=config.description) | json_encode() | safe }},
+		"datePublished": {{ page.date | json_encode() | safe }},
+		"mainEntityOfPage": {{ page.permalink | json_encode() | safe }},
+		"author": {
+			"@type": "Person",
+			"name": "Sangharsh Jadhav",
+			"url": {{ person_url | json_encode() | safe }}
+		},
+		"publisher": {
+			"@type": "Person",
+			"name": "Sangharsh Jadhav",
+			"url": {{ person_url | json_encode() | safe }}
+		}
+	}
+	</script>
+	{% endif %}
 </head>

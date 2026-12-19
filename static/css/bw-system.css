@@ -115,16 +115,16 @@
   --step-4:  clamp(2rem,     1.5rem + 2.4vw, 2.75rem);   /* h1 article */
   --step-5:  clamp(2.5rem,   1.6rem + 4.2vw, 3.8rem);    /* h1 home/hero */
 
-  --lh-tight: 1.1;      /* display */
+  --lh-tight: 1.12;     /* display */
   --lh-snug:  1.25;     /* h2-h4 */
-  --lh-body:  1.6;      /* paragraphs */
+  --lh-body:  1.55;     /* paragraphs */
 
   --w-regular: 400;
   --w-medium:  500;
   --w-semibold:600;
   --w-bold:    700;
 
-  --measure: 66ch;      /* paragraph max width */
+  --measure: 65ch;      /* paragraph max width */
 
   /* Spacing, 4px base */
   --s-1: 0.25rem;  --s-2: 0.5rem;  --s-3: 0.75rem; --s-4: 1rem;
@@ -171,7 +171,7 @@ h1 {
   letter-spacing: -0.03em;
   margin-bottom: var(--s-6);
 }
-.h-hero { font-size: var(--step-5); letter-spacing: -0.035em; line-height: 1.05; }
+.h-hero { font-size: var(--step-5); letter-spacing: var(--track-display); line-height: var(--lh-display); }
 h2 {
   font-size: var(--step-3);
   font-weight: var(--w-semibold);
@@ -200,8 +200,13 @@ h6 { font-size: var(--step-0); font-weight: var(--w-medium); color: var(--text-s
 
 /* ---------- 5. TEXT ROLES ---------- */
 p, ul, ol, dl, blockquote, pre, figure, table { margin: 0 0 var(--s-6); }
-p, li { max-width: var(--measure); }
-p { text-wrap: pretty; }
+p, li {
+  max-width: var(--measure);
+  line-height: 1.55;
+  text-align: left;
+  text-wrap: pretty;
+  hyphens: none;
+}
 
 /* Dek / intro paragraph under the title: larger + secondary gray */
 .dek, article > h1 + p {
@@ -605,8 +610,8 @@ body, .card, .site-header { transition: background-color var(--dur) var(--ease),
 
 /* 15.2 Tracking, weight and line-height tokens by role */
 :root {
-  --track-display: -0.035em;  /* hero, h1 */
-  --track-h2:      -0.022em;
+  --track-display: -0.02em;   /* hero, h1 */
+  --track-h2:      -0.02em;
   --track-h3:      -0.012em;
   --track-h4:      -0.006em;
   --track-body:     0em;
@@ -615,10 +620,10 @@ body, .card, .site-header { transition: background-color var(--dur) var(--ease),
 
   --w-body: 400;
 
-  --lh-display: 1.05;
-  --lh-h1: 1.1;
-  --lh-h2: 1.2;
-  --lh-h3: 1.28;
+  --lh-display: 1.12;
+  --lh-h1: 1.12;
+  --lh-h2: 1.12;
+  --lh-h3: 1.25;
   --lh-h4: 1.35;
   --lh-dek: 1.45;
   --lh-small: 1.5;
@@ -642,13 +647,13 @@ body {
   font-variant-ligatures: common-ligatures contextual;
   font-variant-numeric: lining-nums proportional-nums;
   font-feature-settings: "kern" 1, "liga" 1, "calt" 1;  /* Inter-specific ones are ignored by other fonts */
-  hyphens: manual;                                  /* no surprise breaks in headings or UI */
+  hyphens: none;
   overflow-wrap: break-word;
   quotes: "\201C" "\201D" "\2018" "\2019";          /* curly quotes for <q> */
   hanging-punctuation: first last;                  /* Safari only; harmless elsewhere */
 }
-article p, .article p { hyphens: auto; }            /* needs lang="en" on <html> */
-h1, h2, h3, h4, h5, h6, .dek, figcaption, button, .button { hyphens: manual; }
+article p, .article p { hyphens: none; }
+h1, h2, h3, h4, h5, h6, .dek, figcaption, button, .button { hyphens: none; }
 .meta, table, time, .tabular { font-variant-numeric: tabular-nums lining-nums; }
 code, pre, kbd { font-variant-ligatures: none; font-feature-settings: "zero" 1, "calt" 0; letter-spacing: 0; }
 abbr[title] { text-decoration: none; font-variant-caps: all-small-caps;
@@ -656,14 +661,14 @@ abbr[title] { text-decoration: none; font-variant-caps: all-small-caps;
 sup, sub { font-variant-position: normal; }
 
 /* 15.4 Headings: tracking + line-height + proportional spacing */
-h1 { letter-spacing: var(--track-display); line-height: var(--lh-h1); margin: 0 0 0.5em; max-width: 22ch; }
+h1 { letter-spacing: var(--track-display); line-height: var(--lh-h1); margin: 0 0 var(--s-4); max-width: 22ch; }
 .h-hero { letter-spacing: var(--track-display); line-height: var(--lh-display); max-width: 18ch; }
-h2 { letter-spacing: var(--track-h2); line-height: var(--lh-h2); margin: 2em 0 0.55em; max-width: 30ch; }
-h3 { letter-spacing: var(--track-h3); line-height: var(--lh-h3); margin: 1.8em 0 0.45em; max-width: 36ch; }
-h4 { letter-spacing: var(--track-h4); line-height: var(--lh-h4); margin: 1.6em 0 0.35em; }
-h5, h6 { margin: 1.5em 0 0.3em; }
+h2 { letter-spacing: var(--track-h2); line-height: var(--lh-h2); margin: var(--s-8) 0 var(--s-2); max-width: 30ch; }
+h3 { letter-spacing: var(--track-h3); line-height: var(--lh-h3); margin: var(--s-6) 0 var(--s-2); max-width: 36ch; }
+h4 { letter-spacing: var(--track-h4); line-height: var(--lh-h4); margin: var(--s-4) 0 var(--s-2); }
+h5, h6 { margin: var(--s-4) 0 var(--s-2); }
 /* Heading directly after heading: tighten, so stacked titles read as a unit */
-:is(h1, h2, h3, h4) + :is(h2, h3, h4) { margin-top: 0.7em; }
+:is(h1, h2, h3, h4) + :is(h2, h3, h4) { margin-top: var(--s-2); }
 :is(h1, h2, h3, h4):first-child { margin-top: 0; }
 /* Anchored headings land below the sticky header */
 :is(h1, h2, h3, h4)[id] { scroll-margin-top: 5rem; }
@@ -694,7 +699,7 @@ section + section, .section + .section { margin-top: var(--section-gap); }
 .site-header + main, main { padding-top: var(--s-8); }
 
 /* 15.7 Measure: width follows the role of the text */
-.article > p, .article > ul, .article > ol { max-width: 66ch; }
+.article > p, .article > ul, .article > ol { max-width: 65ch; }
 .article > h2, .article > h3 { max-width: 40ch; }
 @media (max-width: 40rem) {
   :root { --para-gap: 0.8lh; }
@@ -767,12 +772,12 @@ img { box-shadow: 0 0 0 1px var(--rule-soft); }       /* hairline edge, no shado
 #main-content > section + #main-content > section {
   margin-top: var(--s-6);
 }
-#main-content > section h2 {
-  margin: 0 0 var(--s-5, 1.5rem);
+#main-content > section > h2 {
+  margin: var(--s-4) 0 var(--s-2);
   max-width: 30ch;
 }
-#main-content > section h3 {
-  margin: 0 0 var(--s-3);
+#main-content > section > h3 {
+  margin: var(--s-4) 0 var(--s-2);
   max-width: 36ch;
 }
 
@@ -809,3 +814,66 @@ button {
     min-height: 2.75rem;
   }
 }
+
+h1, h2, h3 {
+  text-wrap: balance;
+  hyphens: none;
+}
+h1 {
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+}
+h2 {
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+}
+h3 { line-height: 1.25; }
+
+.eyebrow,
+.step-label,
+.nav-context {
+  letter-spacing: 0.08em;
+}
+
+.hero-title,
+section h2,
+.articles-hub h1,
+.reading-hub > header h1,
+.learning-hub > header h1,
+#site-footer .footer-newsletter h2 {
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+}
+
+.hero-copy,
+.metric-grid p,
+.path-progress p:last-child,
+.three-column p,
+.case-study p,
+.case-study li,
+#main-content .about-copy,
+.learning-description,
+.learning-content,
+.resource-section > p {
+  line-height: 1.55;
+}
+
+.hero-copy,
+.path-progress p:last-child,
+.case-study p,
+.case-study li,
+.contact p,
+.resource-section > p {
+  max-width: 65ch;
+}
+
+.path-progress h3,
+.three-column h3,
+.case-study h3,
+.hub-card h3,
+.resource-card h3,
+#stack h3 {
+  line-height: 1.25;
+}
+
+.article-card h2 { line-height: 1.12; }
