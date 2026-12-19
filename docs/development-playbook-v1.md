@@ -54,3 +54,4 @@ The site-map overrides therefore explicitly set its `details` to `display: block
 - Do not parallelize actions on the same browser page. Keep one sequence of open, inspect, interact, and verify.
 - Keep a preview server alive until all browser checks are done, then stop only the specific server process.
 - In PowerShell, avoid assigning to reserved automatic variables such as `$HOME`; use descriptive alternatives such as `$homeHtml`.
+- For accessibility typography checks, inspect the final matching responsive CSS rule and verify narrow-page overflow at enlarged text sizes; later media-query overrides can mask earlier changes.

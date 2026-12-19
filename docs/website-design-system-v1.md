@@ -64,6 +64,10 @@ Color guidance:
 - Use the system monospace stack for code.
 - Do not add a remote font dependency. `bundled_fonts = false` is intentional.
 - Keep headings compact, bold, and carefully tracked; body text should remain comfortable and easy to scan.
+- Use `font-kerning: normal`, a 1.55 body line-height, and a 65ch reading measure. Balance headings at 1.12 line-height (`h3` at 1.25) and keep their top margin larger than their bottom margin.
+- Use balanced headline wrapping and pretty paragraph/list wrapping; disable automatic hyphenation and keep text left-aligned.
+- On mobile, keep primary page titles near 28–30px, section headings near 22–24px, and compact labels/captions at 12px with about 1.33 line-height. Use Apple Newsroom as a sizing reference, not as a source for the site's font, colors, or layout.
+- Respect browser text zoom and user text-size settings: keep sizing relative, allow names and roles to wrap, avoid fixed-height text containers and truncation, and preserve the heading hierarchy. Apple’s [Typography HIG](https://developer.apple.com/design/human-interface-guidelines/typography) is guidance for legibility and reflow, not a requirement to copy native Dynamic Type styling.
 - Use the existing scale: caption `.75rem`, small `.875rem`, body `1rem`, lead `1.125rem`, card title `1.25rem`, responsive section and hero sizes.
 
 ## Layout, spacing, and shape
@@ -100,7 +104,7 @@ Color guidance:
 
 - Load `static/css/bw-system.css` after the project stylesheet as a neutral, black-and-white final layer.
 - Hierarchy comes from the modular scale and text weight, not decorative hues.
-- Use one sans-serif family, flush-left text, 66-character article measure, 1.6 body line-height, hairline rules, and 4px spacing tokens.
+- Use one sans-serif family, flush-left text, 65-character article measure, 1.55 body line-height, hairline rules, and 4px spacing tokens.
 - Reserve role colors for category thumbnails, diagrams, and small status labels.
 - Keep article and learning cards rectangular, rule-based, and free of shadows.
 
