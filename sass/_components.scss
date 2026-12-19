@@ -170,6 +170,12 @@ a.external::after {
   transition: transform var(--duration-card) var(--ease), box-shadow var(--duration-card) var(--ease);
 }
 
+#main-content .learning-hub :is(.learning-card, .learning-path-feature) {
+  border: var(--hairline-width) solid var(--border-light);
+  background: var(--surface-secondary);
+  box-shadow: var(--shadow-card);
+}
+
 .bento-card:hover,
 .learning-card:hover,
 .platform-card:hover,

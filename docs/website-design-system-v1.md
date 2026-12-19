@@ -36,6 +36,8 @@ The custom properties in [`sass/_tokens.scss`](../sass/_tokens.scss), compiled b
 | Translucent navigation | `rgba(255,255,255,.8)` | `rgba(29,29,31,.8)` | `--surface-header` |
 | Contact section | `#000` | `#000` | `--surface-contact` |
 
+On Learning hub pages, `.learning-card` and `.learning-path-feature` use `--surface-secondary` with a fine `--border-light` edge and restrained shadow so the cards remain distinct from the page canvas.
+
 ## SJ monogram
 
 - Use one neutral square with a contrasting `SJ` monogram in the header and footer.
