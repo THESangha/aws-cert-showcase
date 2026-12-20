@@ -82,6 +82,7 @@
   }
 
   #main-content > .reading-hub > .reading-note {
+    max-width: var(--container-read);
     font-size: var(--text-base);
     line-height: var(--line-height-body);
   }

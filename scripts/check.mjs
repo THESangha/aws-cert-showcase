@@ -209,22 +209,38 @@ async function audit(page, width) {
           failures.push(`home uses an unexpected text size: ${size}px on ${element.tagName.toLowerCase()}`);
         }
       }
-      if (homeSections.length) {
-        const intro = document.querySelector(".home-intro");
-        const copy = intro.querySelector(".hero-copy-block").getBoundingClientRect();
-        const portrait = intro.querySelector(".home-portrait");
-        const image = portrait.querySelector("img");
-        const imageBounds = portrait.getBoundingClientRect();
-        if (!image.complete || !image.naturalWidth) failures.push("home portrait did not load");
-        if (viewportWidth <= 720 ? imageBounds.top < copy.bottom : imageBounds.left < copy.right) {
-          failures.push("home portrait is not beside desktop copy or below mobile copy");
-        }
-        const explore = document.querySelector("#explore");
-        if (Math.abs(explore.querySelector("header").getBoundingClientRect().left -
-            explore.querySelector(".home-paths").getBoundingClientRect().left) > 0.5) {
-          failures.push("home introduction to paths is not aligned with the paths");
-        }
+    }
+    if (homeSections.length) {
+      const intro = document.querySelector(".home-intro");
+      const copy = intro.querySelector(".hero-copy-block").getBoundingClientRect();
+      const portrait = intro.querySelector(".home-portrait");
+      const image = portrait.querySelector("img");
+      const imageBounds = portrait.getBoundingClientRect();
+      if (!image.complete || !image.naturalWidth) failures.push("home portrait did not load");
+      if (viewportWidth <= 720 ? imageBounds.top < copy.bottom : imageBounds.left < copy.right) {
+        failures.push("home portrait is not beside desktop copy or below mobile copy");
       }
+      const explore = document.querySelector("#explore");
+      if (Math.abs(explore.querySelector("header").getBoundingClientRect().left -
+          explore.querySelector(".home-paths").getBoundingClientRect().left) > 0.5) {
+        failures.push("home introduction to paths is not aligned with the paths");
+      }
+    }
+    const readingNote = document.querySelector(".reading-hub > .reading-note");
+    if (readingNote) {
+      const previousFont = readingNote.style.getPropertyValue("font-family");
+      const previousPriority = readingNote.style.getPropertyPriority("font-family");
+      readingNote.style.setProperty("font-family", "Arial, sans-serif", "important");
+      const noteStyle = getComputedStyle(readingNote);
+      const expectedWidth = Math.min(
+        Number.parseFloat(noteStyle.getPropertyValue("--container-read")),
+        viewportWidth - 2 * Number.parseFloat(noteStyle.getPropertyValue("--container-gutter")),
+      );
+      if (Math.abs(readingNote.getBoundingClientRect().width - expectedWidth) > 0.5) {
+        failures.push("reading note width changes with fallback font metrics");
+      }
+      if (previousFont) readingNote.style.setProperty("font-family", previousFont, previousPriority);
+      else readingNote.style.removeProperty("font-family");
     }
 
     for (const code of document.querySelectorAll("#main-content code, #main-content pre code span")) {

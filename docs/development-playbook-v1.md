@@ -47,6 +47,7 @@ The site-map overrides therefore explicitly set its `details` to `display: block
 
 ## Tool-use lessons
 
+- A `ch`-based inherited `max-width` can override a pixel-based width differently on macOS and Linux because font metrics differ. Explicitly apply the shared reading-width token to the Reading note and exercise a fallback font in the browser audit.
 - In a centered grid, an odd difference between sibling heights can place text or images on half pixels. Where the design requires integral geometry, use shared start alignment and token-based spacing; test the rendered bounds at intermediate widths.
 - When changing Home's composition, update generated-route and icon assertions to follow the new semantic links rather than obsolete card classes, while still checking every destination and the shared icon markup.
 - Global heading margins can add unintended space above card titles and section-leading headings. Check computed first-child margins and rendered offsets against the shared padding; Zola may wrap decorative SVGs in a paragraph before the heading.
