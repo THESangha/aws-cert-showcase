@@ -73,7 +73,7 @@
     </nav>
   </div>
   <div class="footer-bottom">
-    <p>&copy; 2026 Sangharsh Jadhav</p>
+    <p>{{ config.extra.footer.copyright | safe }}</p>
     <a href="#site-nav">{{ macros_translate::translate(key="back_to_top", default="Back to top", language_strings=site_strings) }} <span class="ui-icon ui-icon--arrow-up" aria-hidden="true"></span></a>
   </div>
 </footer>

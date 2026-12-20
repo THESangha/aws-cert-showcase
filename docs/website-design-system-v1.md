@@ -68,7 +68,8 @@ Color guidance:
 - Segment padding is 64px mobile, 80px tablet, and 96px desktop; heading-to-content spacing is 32px until desktop, then 48px. Cards use a 24px radius, equal padding of 24px mobile and 32px tablet/desktop, and 16px/24px grid gaps. Cards have no fixed height or heavy shadow.
 - Home uses a centered hero. Profile uses the existing employer-focused copy in a responsive side-by-side hero; stack the portrait below the text on mobile. Keep the hero to one primary action, with LinkedIn and Resume as text links. Preserve copy during visual changes unless the user asks for an edit.
 - Keep the navigation sticky at 52px on desktop and 48px on mobile, with a translucent background, backdrop blur, and a fine bottom rule.
-- The footer uses an asymmetric identity/newsletter grid, then three aligned link groups. At 720 px and below, stack the groups into ruled rows with headings on the left and links on the right. Keep links left-aligned with at least 44 px of height.
+- The footer uses an asymmetric identity/newsletter grid, then three aligned link groups. At 720 px and below, stack the groups into ruled rows with headings on the left and links on the right, vertically centered with their first link. Keep links left-aligned with at least 44 px of height.
+- The footer copyright and Back to top action share the caption size and sit on one aligned row; align Back to top to the right at every viewport width.
 - Stack the footer identity and newsletter at tablet widths when the identity no longer fits its column. Keep their copy aligned to the same edge and readable against the footer surface.
 - In editorial lessons, keep wide tables within the reading area and allow horizontal scrolling on narrower screens without clipping their columns.
 - The site map links to page/section destinations and the articles archive; do not list all article pages inside the header menu.

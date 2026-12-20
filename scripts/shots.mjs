@@ -3,9 +3,13 @@ import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
 
 const baseURL = new URL(process.env.SITE_URL ?? "http://127.0.0.1:1111");
-const widths = [390, 768, 1440];
+const widths = process.env.SHOT_WIDTH ? [Number(process.env.SHOT_WIDTH)] : [390, 768, 1440];
 const modes = ["light", "dark"];
-const outputDirectory = join(process.cwd(), "screenshots");
+const outputDirectory = process.env.SHOT_DIR ?? join(process.cwd(), "screenshots");
+const captureTiles = process.env.CAPTURE_TILES === "1";
+if (widths.some((width) => !Number.isInteger(width) || width < 1)) {
+  throw new Error("SHOT_WIDTH must be a positive integer.");
+}
 const cardSelector = [
   ".bento-card",
   ".learning-card",
@@ -40,6 +44,37 @@ function pageName(pathname) {
   }
   const slug = pathname.replace(/^\/|\/$/g, "").replaceAll("/", "--");
   return slug.replace(/[^a-zA-Z0-9_-]/g, "-");
+}
+
+async function capturePage(page, name, width, mode) {
+  const basename = `${name}-${width}-${mode}`;
+  if (!captureTiles) {
+    await page.screenshot({
+      path: join(outputDirectory, `${basename}.png`),
+      fullPage: true,
+      animations: "disabled",
+    });
+    return;
+  }
+
+  const directory = join(outputDirectory, basename);
+  await mkdir(directory, { recursive: true });
+  let previousOffset = -1;
+  for (let index = 0; ; index += 1) {
+    const offset = await page.evaluate((position) => {
+      window.scrollTo({ top: position, behavior: "instant" });
+      return window.scrollY;
+    }, index * 800);
+    if (offset === previousOffset) break;
+    previousOffset = offset;
+    await page.evaluate(() => new Promise((resolve) => {
+      requestAnimationFrame(() => requestAnimationFrame(resolve));
+    }));
+    await page.screenshot({
+      path: join(directory, `${String(index + 1).padStart(3, "0")}.png`),
+      animations: "disabled",
+    });
+  }
 }
 
 async function getRoutes() {
@@ -183,12 +218,22 @@ async function auditPage(page) {
       }
       const segment = card.closest(".segment");
       const inner = card.closest(".segment__inner");
+      const cardBounds = card.getBoundingClientRect();
+      const contentLeft = cardBounds.left + Number.parseFloat(style.borderLeftWidth) + padding[3];
+      const contentRight = cardBounds.right - Number.parseFloat(style.borderRightWidth) - padding[1];
+      for (const heading of card.querySelectorAll("h2, h3, h4")) {
+        const range = document.createRange();
+        range.selectNodeContents(heading);
+        if ([...range.getClientRects()].some((rect) =>
+          rect.left < contentLeft - 0.5 || rect.right > contentRight + 0.5)) {
+          failures.push(`card ${index + 1} heading overflows its padded content: ${heading.textContent.trim()}`);
+        }
+      }
       if (!segment || !inner) {
         failures.push(`card ${index + 1} is not inside a segment container`);
       } else {
-        const bounds = card.getBoundingClientRect();
         const innerBounds = inner.getBoundingClientRect();
-        if (bounds.left < innerBounds.left - 1 || bounds.right > innerBounds.right + 1) {
+        if (cardBounds.left < innerBounds.left - 1 || cardBounds.right > innerBounds.right + 1) {
           failures.push(`card ${index + 1} touches or exceeds the segment inner bounds`);
         }
       }
@@ -284,8 +329,7 @@ try {
         await page.waitForTimeout(50);
         const report = await auditPage(page);
         const name = pageName(url.pathname);
-        const screenshotPath = join(outputDirectory, `${name}-${width}-${mode}.png`);
-        await page.screenshot({ path: screenshotPath, fullPage: true, animations: "disabled" });
+        await capturePage(page, name, width, mode);
 
         checks += 1;
         failures += report.failures.length > 0 ? 1 : 0;

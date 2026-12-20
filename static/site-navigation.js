@@ -27,6 +27,7 @@
   const setMenuOpen = (isOpen) => {
     toggle.setAttribute("aria-expanded", String(isOpen));
     menu.classList.toggle("is-open", isOpen);
+    if (!isOpen) setSiteMapOpen(false);
   };
 
   const setSiteMapOpen = (isOpen) => {
@@ -40,7 +41,7 @@
     siteMapToggle.addEventListener("click", () => {
       const isOpen = siteMapToggle.getAttribute("aria-expanded") !== "true";
       setSiteMapOpen(isOpen);
-      if (isOpen && window.matchMedia("(max-width: 1000px)").matches) {
+      if (isOpen && window.matchMedia("(max-width: 1068px)").matches) {
         menu.scrollTop += siteMapToggle.getBoundingClientRect().top - menu.getBoundingClientRect().top - menu.clientTop;
       }
     });
@@ -120,7 +121,7 @@
   });
 
   window.addEventListener("resize", () => {
-    if (window.matchMedia("(min-width: 1001px)").matches) {
+    if (window.matchMedia("(min-width: 1069px)").matches) {
       setMenuOpen(false);
     }
   });

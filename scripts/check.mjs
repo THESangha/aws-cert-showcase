@@ -8,6 +8,7 @@ const routes = [
   { name: "profile", path: "/profile/" },
   { name: "articles", path: "/articles/" },
   { name: "article", path: "/learning/networking/01-layers/" },
+  { name: "learning", path: "/learning/" },
   { name: "cards", path: "/learning/networking/" },
   { name: "reading", path: "/reading/" },
 ];
@@ -240,8 +241,8 @@ async function audit(page, width) {
         failures.push(`card ${index + 1} padding differs: ${padding.join("/")}`);
       }
       const cta = card.querySelector(".learning-card-link,.platform-card-link,.article-card-link,a:last-child");
-      const description = card.querySelector(".article-card-hook,p");
-      if (cta && description) {
+      const description = cta?.previousElementSibling;
+      if (description?.matches("p,.article-card-hook")) {
         const ctaStyle = getComputedStyle(cta);
         const gap = cta.getBoundingClientRect().top +
           Number.parseFloat(ctaStyle.paddingTop) -
@@ -250,6 +251,111 @@ async function audit(page, width) {
       }
     }
     details.push({ kind: "cards", count: cards.length });
+
+    const spacingPairs = [
+      [".hero-copy-block > .hero-copy + .hero-actions", "--space-5"],
+      [".learning-content > p + .learning-path-feature", "--space-5"],
+      [".learning-path-feature + .learning-grid", "--grid-gutter"],
+      [".learning-content > p + .learning-grid", "--section-heading-gap"],
+      [".resource-section .segment__inner > p + .resource-grid", "--section-heading-gap"],
+    ];
+    for (const [selector, token] of spacingPairs) {
+      for (const element of document.querySelectorAll(selector)) {
+        const previous = element.previousElementSibling;
+        const gap = element.getBoundingClientRect().top - previous.getBoundingClientRect().bottom;
+        const expected = Number.parseFloat(getComputedStyle(element).getPropertyValue(token));
+        if (gap < expected - 0.5) {
+          failures.push(`${selector} gap ${gap.toFixed(2)}px is below ${token} (${expected}px)`);
+        }
+      }
+    }
+
+    for (const card of document.querySelectorAll(".learning-card")) {
+      const bounds = card.getBoundingClientRect();
+      const style = getComputedStyle(card);
+      const left = bounds.left + Number.parseFloat(style.borderLeftWidth) + Number.parseFloat(style.paddingLeft);
+      const right = bounds.right - Number.parseFloat(style.borderRightWidth) - Number.parseFloat(style.paddingRight);
+      for (const heading of card.querySelectorAll("h2, h3")) {
+        const range = document.createRange();
+        range.selectNodeContents(heading);
+        for (const rect of range.getClientRects()) {
+          if (rect.left < left - 0.5 || rect.right > right + 0.5) {
+            failures.push(`learning card heading extends beyond padded content: ${heading.textContent.trim()}`);
+            break;
+          }
+        }
+      }
+    }
+
+    const footer = document.querySelector("#site-footer");
+    const footerFeature = footer.querySelector(".footer-feature").getBoundingClientRect();
+    const footerBrand = footer.querySelector(".footer-brand").getBoundingClientRect();
+    const footerNewsletter = footer.querySelector(".footer-newsletter").getBoundingClientRect();
+    const footerBottom = footer.querySelector(".footer-bottom").getBoundingClientRect();
+    const backToTopLink = footer.querySelector(".footer-bottom > :last-child");
+    const backToTop = backToTopLink.getBoundingClientRect();
+    const copyright = footer.querySelector(".footer-bottom p");
+    if (viewportWidth > 720) {
+      if (Math.abs(footerBrand.left - footerFeature.left) > 0.5 ||
+          Math.abs(footerNewsletter.right - footerFeature.right) > 0.5 ||
+          Math.abs(footerBrand.top - footerNewsletter.top) > 0.5) {
+        failures.push("footer feature columns do not fill the shared grid");
+      }
+    }
+    if (Math.abs(backToTop.right - footerBottom.right) > 0.5) {
+      failures.push("footer back-to-top link is not aligned with the right grid edge");
+    }
+    if (getComputedStyle(copyright).fontSize !== getComputedStyle(backToTopLink).fontSize) {
+      failures.push("footer copyright and back-to-top link font sizes differ");
+    }
+    const copyrightText = document.createRange();
+    copyrightText.selectNodeContents(copyright);
+    const backToTopText = document.createRange();
+    backToTopText.selectNodeContents(backToTopLink.firstChild);
+    const copyrightTextBounds = copyrightText.getBoundingClientRect();
+    const backToTopTextBounds = backToTopText.getBoundingClientRect();
+    if (Math.abs(
+      copyrightTextBounds.top + copyrightTextBounds.height / 2 -
+      backToTopTextBounds.top - backToTopTextBounds.height / 2,
+    ) > 1 || copyright.getBoundingClientRect().right > backToTop.left + 0.5) {
+      failures.push("footer copyright and back-to-top link are not aligned on the same row");
+    }
+    for (const group of footer.querySelectorAll(".footer-link-group")) {
+      const heading = group.querySelector("h2");
+      const links = [...group.querySelectorAll("a")];
+      const headingText = document.createRange();
+      headingText.selectNodeContents(heading);
+      const firstLinkText = document.createRange();
+      firstLinkText.selectNodeContents(links[0]);
+      const headingBounds = headingText.getBoundingClientRect();
+      const firstLinkBounds = firstLinkText.getBoundingClientRect();
+      if (viewportWidth <= 720) {
+        const headingCenter = headingBounds.top + headingBounds.height / 2;
+        const linkCenter = firstLinkBounds.top + firstLinkBounds.height / 2;
+        if (Math.abs(headingCenter - linkCenter) > 1 || headingBounds.right > firstLinkBounds.left) {
+          failures.push(`footer group heading and first link are misaligned: ${heading.textContent.trim()}`);
+        }
+      } else if (Math.abs(headingBounds.left - firstLinkBounds.left) > 0.5) {
+        failures.push(`footer group heading and links have different left edges: ${heading.textContent.trim()}`);
+      }
+      for (const link of links) {
+        if (Math.abs(link.getBoundingClientRect().left - links[0].getBoundingClientRect().left) > 0.5) {
+          failures.push(`footer group links have different left edges: ${heading.textContent.trim()}`);
+        }
+      }
+    }
+    for (const link of footer.querySelectorAll("a")) {
+      const bounds = link.getBoundingClientRect();
+      if (bounds.width < 44 || bounds.height < 44) {
+        failures.push(`footer link touch target below 44px: ${link.textContent.trim()}`);
+      }
+    }
+    const footerBackground = parseColor(getComputedStyle(footer).backgroundColor);
+    for (const element of footer.querySelectorAll("p, h2, a")) {
+      if (!element.getClientRects().length) continue;
+      const ratio = contrast(parseColor(getComputedStyle(element).color), footerBackground);
+      if (ratio < 4.5) failures.push(`footer contrast ${ratio.toFixed(2)}:1: ${element.textContent.trim()}`);
+    }
 
     const textSelector = "h1,h2,h3,h4,h5,h6,p,li,a,span,small,blockquote,code,td,th,button,figcaption";
     let minContrast = Number.POSITIVE_INFINITY;
