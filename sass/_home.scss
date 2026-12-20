@@ -1,0 +1,158 @@
+@mixin styles {
+  #main-content > section.home-journey :is(h1, h2) {
+    font-size: var(--text-h1) !important;
+    line-height: var(--line-height-display) !important;
+    letter-spacing: var(--tracking-display);
+  }
+
+  #main-content > section.home-journey :is(h3, p, a) {
+    font-size: var(--text-base) !important;
+    line-height: var(--line-height-body) !important;
+  }
+
+  #main-content > section.home-journey .eyebrow {
+    color: var(--ink-secondary);
+    font-weight: var(--weight-semibold);
+  }
+
+  #main-content > section.home-journey .home-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-4);
+    min-width: 0;
+  }
+
+  #main-content > section.home-journey .home-stack > * {
+    margin: 0 !important;
+  }
+
+  #main-content > section.home-journey .segment__inner > header {
+    grid-column: 1 / -1 !important;
+  }
+
+  #main-content > section.home-journey :is(.home-intro, .home-paths, .home-feature, .home-more) {
+    display: grid;
+    grid-template-columns: var(--grid-template-columns);
+    gap: var(--grid-gutter);
+    width: 100%;
+  }
+
+  #main-content > section.home-journey :is(.home-intro, .home-feature, .home-more) > * {
+    grid-column: span 6;
+    min-width: 0;
+  }
+
+  #main-content > section.home-journey .home-intro {
+    align-items: start;
+  }
+
+  #main-content > section.home-journey .home-intro .hero-copy-block {
+    max-width: none;
+    grid-column: span 7;
+  }
+
+  #main-content > section.home-journey .home-intro .hero-actions {
+    margin-block-start: var(--space-2) !important;
+  }
+
+  #main-content > section.home-journey .home-portrait {
+    grid-column: span 5;
+    aspect-ratio: 1;
+    width: 100%;
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+    background: var(--surface-secondary);
+  }
+
+  #main-content > section.home-journey .home-portrait img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+  }
+
+  #main-content > section.home-journey .home-path {
+    grid-column: span 4;
+    padding-block-start: var(--space-5);
+    box-shadow: inset 0 1px var(--border-strong);
+  }
+
+  #main-content > section.home-journey .home-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--tap-target-min-height);
+    color: var(--accent-link);
+    font-weight: var(--weight-medium);
+    text-decoration: none;
+  }
+
+  #main-content > section.home-journey .home-link:hover {
+    text-decoration: underline;
+  }
+
+  #main-content > section.home-journey .home-stack > .home-link {
+    align-self: flex-start;
+    max-width: 100%;
+  }
+
+  #main-content > section.home-journey .home-feature-note {
+    justify-content: center;
+    padding: var(--space-6);
+    border-radius: var(--radius-xl);
+    background: var(--surface-secondary);
+  }
+
+  #main-content > section.home-journey .home-link-list {
+    width: 100%;
+  }
+
+  #main-content > section.home-journey .home-link-list .home-link {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    padding-block: var(--space-3);
+    box-shadow: inset 0 1px var(--border-strong);
+  }
+
+  @media (min-width: 721px) {
+    #main-content > section.home-journey .home-intro .hero-copy-block {
+      padding-block-start: var(--space-6);
+    }
+  }
+
+  @media (min-width: 721px) and (max-width: 1200px) {
+    #main-content > section.home-journey :is(.home-intro, .home-feature, .home-more) > * {
+      grid-column: span 4;
+    }
+
+    #main-content > section.home-journey .home-path {
+      grid-column: span 4;
+    }
+
+    #main-content > section.home-journey .home-intro .hero-copy-block {
+      grid-column: span 5;
+    }
+
+    #main-content > section.home-journey .home-intro .home-portrait {
+      grid-column: span 3;
+    }
+  }
+
+  @media (max-width: 720px) {
+    #main-content > section.home-journey :is(.home-intro, .home-paths, .home-feature, .home-more) > * {
+      grid-column: 1 / -1;
+    }
+
+    #main-content > section.home-journey .home-intro :is(.hero-copy-block, .home-portrait) {
+      grid-column: 1 / -1;
+    }
+
+    #main-content > section.home-journey :is(.home-intro, .home-paths, .home-feature, .home-more) {
+      row-gap: var(--space-6);
+    }
+  }
+}

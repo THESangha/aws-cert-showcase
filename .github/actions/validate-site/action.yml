@@ -1,0 +1,56 @@
+name: Validate site
+description: Check content, responsive layout, navigation, and typography before deployment.
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - uses: actions/setup-node@v4
+      with:
+        node-version: "22"
+        cache: npm
+    - name: Install Zola
+      shell: bash
+      run: |
+        curl -fsSL https://github.com/getzola/zola/releases/download/v0.22.1/zola-v0.22.1-x86_64-unknown-linux-gnu.tar.gz | tar xz
+        sudo mv zola /usr/local/bin/
+    - name: Install browser dependencies
+      shell: bash
+      run: |
+        npm ci
+        npx playwright install --with-deps chromium
+    - name: Validate site content
+      shell: bash
+      run: |
+        python3 scripts/validate_scheduled_articles.py
+        zola check
+        python3 -m unittest scripts.test_site_routes
+    - name: Check responsive layout and navigation
+      shell: bash
+      env:
+        SITE_URL: http://127.0.0.1:1118
+        CAPTURE_SCREENSHOTS: "0"
+      run: |
+        set -euo pipefail
+        zola serve --interface 127.0.0.1 --port 1118 --base-url http://127.0.0.1 --output-dir "$RUNNER_TEMP/site-preview" > "$RUNNER_TEMP/zola-preview.log" 2>&1 &
+        preview_pid=$!
+        trap 'kill "$preview_pid" 2>/dev/null || true; wait "$preview_pid" 2>/dev/null || true' EXIT
+        ready=false
+        for attempt in {1..60}; do
+          if curl -fsS "$SITE_URL/" > /dev/null; then
+            ready=true
+            break
+          fi
+          if ! kill -0 "$preview_pid" 2>/dev/null; then
+            break
+          fi
+          sleep 1
+        done
+        if [ "$ready" != true ]; then
+          cat "$RUNNER_TEMP/zola-preview.log"
+          exit 1
+        fi
+        npm run check:layout
+        npm run check:navigation
+        npm run check:typography

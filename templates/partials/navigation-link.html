@@ -1,0 +1,11 @@
+{%- if link_item.localized_prefix is defined -%}
+  {%- set localized = load_data(path=link_item.localized_prefix ~ lang ~ ".md", format="plain", required=false) -%}
+{%- else -%}
+  {%- set localized = false -%}
+{%- endif -%}
+{%- if localized -%}
+  {%- set url = get_url(path=link_item.path, lang=lang) -%}
+{%- else -%}
+  {%- set url = get_url(path=link_item.path) -%}
+{%- endif -%}
+<a href="{{ url }}{% if link_item.anchor is defined %}#{{ link_item.anchor }}{% endif %}">{{ macros_translate::translate(key=link_item.key, default=link_item.label, language_strings=site_strings) }}</a>

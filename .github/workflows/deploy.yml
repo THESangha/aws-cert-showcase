@@ -16,18 +16,8 @@ jobs:
         with:
           submodules: true
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Validate scheduled articles
-        run: python3 scripts/validate_scheduled_articles.py
-
-      - name: Install Zola
-        run: |
-          curl -sL https://github.com/getzola/zola/releases/download/v0.22.1/zola-v0.22.1-x86_64-unknown-linux-gnu.tar.gz | tar xz
-          sudo mv zola /usr/local/bin/
+      - name: Validate site
+        uses: ./.github/actions/validate-site
 
       - name: Build site
         run: zola build

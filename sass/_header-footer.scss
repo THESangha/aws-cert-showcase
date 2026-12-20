@@ -4,7 +4,6 @@
   position: sticky;
   z-index: 100;
   top: env(safe-area-inset-top, var(--space-zero));
-  min-height: var(--nav-height);
   border-bottom: var(--hairline-width) solid var(--border-light);
   background: var(--surface-header);
   backdrop-filter: var(--nav-backdrop-filter);
@@ -15,9 +14,7 @@
 #site-nav nav.site-nav-inner {
   width: 100%;
   max-width: var(--container-wide);
-  min-height: var(--nav-height);
   margin-inline: auto;
-  padding-inline: var(--container-gutter);
   background: transparent;
   box-shadow: none;
 }
@@ -34,6 +31,12 @@
   background: var(--ink-primary);
   color: var(--surface-primary);
   box-shadow: none;
+}
+
+#site-nav .brand-monogram,
+body footer#site-footer .footer-monogram {
+  font-size: var(--text-sm);
+  line-height: 1;
 }
 
 #site-nav .nav-links a,
@@ -109,6 +112,11 @@ body footer#site-footer .footer-bottom {
   width: min(var(--container-wide), 100%);
   margin-inline: auto;
   padding-inline: var(--container-gutter);
+}
+
+body footer#site-footer .footer-name {
+  font-size: var(--text-h2);
+  line-height: var(--line-height-heading);
 }
 
 body footer#site-footer .footer-name,

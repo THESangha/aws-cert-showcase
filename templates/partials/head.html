@@ -105,7 +105,7 @@
 
 	{%- if not config.extra.debug.no_styles %}
 		{%- for style in styles %}
-			{% if style == "executive-portfolio.css" or style == "css/bw-system.css" or style == "design-system.css" %}
+			{% if style == "design-system.css" %}
 			<link type="text/css" rel="stylesheet" href="{{ get_url(path=style, cachebust=true) | safe }}" />
 			{% else %}
 			<link type="text/css" rel="stylesheet" href="{{ get_url(path=style) | safe }}" />
@@ -190,25 +190,26 @@
 	{
 		"@context": "https://schema.org",
 		"@type": "Person",
-		"name": "Sangharsh Jadhav",
+		"name": {{ config.extra.site_name | json_encode() | safe }},
 		"url": {{ person_url | json_encode() | safe }},
-		"jobTitle": "Technical Account Manager, Customer Success Manager, and Implementation Lead",
+		"jobTitle": {{ config.extra.identity.job_title | json_encode() | safe }},
 		"homeLocation": {
 			"@type": "Place",
 			"address": {
 				"@type": "PostalAddress",
-				"addressLocality": "Pune",
-				"addressCountry": "IN"
+				"addressLocality": {{ config.extra.identity.locality | json_encode() | safe }},
+				"addressCountry": {{ config.extra.identity.country | json_encode() | safe }}
 			}
 		},
-		"knowsAbout": ["Technical account management", "Enterprise implementation", "AWS cloud", "AI", "Support operations"],
+		"knowsAbout": {{ config.extra.identity.knows_about | json_encode() | safe }},
 		"hasCredential": [
-			{"@type": "EducationalOccupationalCredential", "name": "AWS Certified AI Practitioner"},
-			{"@type": "EducationalOccupationalCredential", "name": "AWS Certified Cloud Practitioner"}
+			{% for credential in config.extra.identity.credentials %}
+			{"@type": "EducationalOccupationalCredential", "name": {{ credential | json_encode() | safe }}}{% if not loop.last %},{% endif %}
+			{% endfor %}
 		],
 		"sameAs": [
-			"https://www.linkedin.com/in/thesangha",
-			"https://substack.com/@selfjournals"
+			{{ config.extra.identity.linkedin | json_encode() | safe }},
+			{{ config.extra.identity.substack_profile | json_encode() | safe }}
 		]
 	}
 	</script>
@@ -223,12 +224,12 @@
 		"mainEntityOfPage": {{ page.permalink | json_encode() | safe }},
 		"author": {
 			"@type": "Person",
-			"name": "Sangharsh Jadhav",
+			"name": {{ config.extra.site_name | json_encode() | safe }},
 			"url": {{ person_url | json_encode() | safe }}
 		},
 		"publisher": {
 			"@type": "Person",
-			"name": "Sangharsh Jadhav",
+			"name": {{ config.extra.site_name | json_encode() | safe }},
 			"url": {{ person_url | json_encode() | safe }}
 		}
 	}

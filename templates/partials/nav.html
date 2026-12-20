@@ -1,31 +1,12 @@
 {% import "macros/translate.html" as macros_translate %}
 {% set site_strings = load_data(path="i18n/site_" ~ lang ~ ".toml", required=false) %}
-{% set localized_profile = load_data(path="content/profile." ~ lang ~ ".md", format="plain", required=false) %}
-{% set localized_reading = load_data(path="content/reading." ~ lang ~ ".md", format="plain", required=false) %}
-{% set localized_articles = load_data(path="content/articles/_index." ~ lang ~ ".md", format="plain", required=false) %}
-{% if localized_profile %}
-{% set profile_url = get_url(path="@/profile.md", lang=lang) %}
-{% else %}
-{% set profile_url = get_url(path="@/profile.md") %}
-{% endif %}
+{% set navigation = load_data(path="data/navigation.toml") %}
 {% set home_url = get_url(path="/") %}
-{% if localized_reading %}
-{% set reading_url = get_url(path="@/reading.md", lang=lang) %}
-{% else %}
-{% set reading_url = get_url(path="@/reading.md") %}
-{% endif %}
-{% if localized_articles %}
-{% set articles_url = get_url(path="@/articles/_index.md", lang=lang) %}
-{% set articles_feed_url = get_url(path="articles/atom.xml", lang=lang) %}
-{% else %}
-{% set articles_url = get_url(path="@/articles/_index.md") %}
-{% set articles_feed_url = get_url(path="articles/atom.xml") %}
-{% endif %}
 <header id="site-nav">
   <nav class="site-nav-inner" aria-label="{{ macros_translate::translate(key='primary_navigation', default='Primary navigation', language_strings=site_strings) }}">
-    <a href="{{ home_url }}" class="site-brand" aria-label="SJ — Sangharsh Jadhav, home">
-      <span class="brand-monogram" aria-hidden="true"><span>SJ</span></span>
-      <span class="brand-name">Sangharsh Jadhav</span>
+    <a href="{{ home_url }}" class="site-brand" aria-label="{{ config.extra.monogram }} — {{ config.extra.site_name }}, home">
+      <span class="brand-monogram" aria-hidden="true"><span>{{ config.extra.monogram }}</span></span>
+      <span class="brand-name">{{ config.extra.site_name }}</span>
     </a>
     <a href="#main-content" class="skip-link">{{ macros_translate::translate(key="skip_to_content", default="Skip to main content", language_strings=site_strings) }}</a>
     <button class="nav-toggle" type="button" aria-label="{{ macros_translate::translate(key='menu', default='Menu', language_strings=site_strings) }}" aria-expanded="false" aria-controls="primary-navigation">
@@ -33,60 +14,35 @@
     </button>
     <div class="nav-menu" id="primary-navigation">
       <ul class="nav-links">
-        <li><a href="{{ home_url }}">{{ macros_translate::translate(key="home", default="Home", language_strings=site_strings) }}</a></li>
-        <li><a href="{{ profile_url }}#overview">{{ macros_translate::translate(key="profile", default="Profile", language_strings=site_strings) }}</a></li>
-        <li><a href="{{ articles_url }}">{{ macros_translate::translate(key="articles", default="Articles", language_strings=site_strings) }}</a></li>
-        <li><a href="{{ get_url(path='@/learning/_index.md') }}">Learning</a></li>
-        <li><a href="{{ reading_url }}">{{ macros_translate::translate(key="reading_ideas", default="Reading & Ideas", language_strings=site_strings) }}</a></li>
+        {% for item in navigation.primary %}
+        <li>{% set link_item = item %}{% include "partials/navigation-link.html" %}</li>
+        {% endfor %}
       </ul>
       <div class="nav-tree">
         <button class="nav-tree-toggle" type="button" aria-expanded="false" aria-controls="site-map-panel">{{ macros_translate::translate(key="site_map", default="Site map", language_strings=site_strings) }} <span class="ui-icon ui-icon--arrow-down" aria-hidden="true"></span></button>
         <div class="nav-tree-panel" id="site-map-panel" hidden>
           <ul class="site-map-tree">
+            {% for item in navigation.map %}
             <li>
-              <a href="{{ home_url }}">{{ macros_translate::translate(key="home", default="Home", language_strings=site_strings) }}</a>
-              <ul><li><a href="{{ home_url }}#explore">{{ macros_translate::translate(key="explore", default="Explore", language_strings=site_strings) }}</a></li></ul>
-            </li>
-            <li>
-              <a href="{{ profile_url }}#overview">{{ macros_translate::translate(key="profile", default="Profile", language_strings=site_strings) }}</a>
+              {% set link_item = item %}{% include "partials/navigation-link.html" %}
+              {% if item.children is defined %}
               <ul>
-                <li><a href="{{ profile_url }}#impact">{{ macros_translate::translate(key="impact", default="Impact", language_strings=site_strings) }}</a></li>
-                <li><a href="{{ profile_url }}#my-path">{{ macros_translate::translate(key="my_path", default="My path", language_strings=site_strings) }}</a></li>
-                <li><a href="{{ profile_url }}#how-i-operate">{{ macros_translate::translate(key="how_i_work", default="How I work", language_strings=site_strings) }}</a></li>
+                {% for child in item.children %}
                 <li>
-                  <a href="{{ profile_url }}#case-studies">{{ macros_translate::translate(key="case_studies", default="Case studies", language_strings=site_strings) }}</a>
-                  <ul><li><a href="{{ profile_url }}#case-studies-follow-up">{{ macros_translate::translate(key="earlier_experience", default="Earlier experience", language_strings=site_strings) }}</a></li></ul>
+                  {% set link_item = child %}{% include "partials/navigation-link.html" %}
+                  {% if child.children is defined %}
+                  <ul>
+                    {% for grandchild in child.children %}
+                    <li>{% set link_item = grandchild %}{% include "partials/navigation-link.html" %}</li>
+                    {% endfor %}
+                  </ul>
+                  {% endif %}
                 </li>
-                <li><a href="{{ profile_url }}#what-changes">{{ macros_translate::translate(key="team_impact", default="Team impact", language_strings=site_strings) }}</a></li>
-                <li><a href="{{ profile_url }}#stack">{{ macros_translate::translate(key="expertise_credentials", default="Expertise & credentials", language_strings=site_strings) }}</a></li>
-                <li><a href="{{ profile_url }}#about-me">{{ macros_translate::translate(key="about", default="About", language_strings=site_strings) }}</a></li>
-                <li><a href="{{ profile_url }}#contact">{{ macros_translate::translate(key="contact", default="Contact", language_strings=site_strings) }}</a></li>
+                {% endfor %}
               </ul>
+              {% endif %}
             </li>
-            <li>
-              <a href="{{ articles_url }}">{{ macros_translate::translate(key="articles_field_notes", default="Articles & field notes", language_strings=site_strings) }}</a>
-              <ul><li><a href="{{ articles_feed_url }}">{{ macros_translate::translate(key="atom_feed", default="Atom feed", language_strings=site_strings) }}</a></li></ul>
-            </li>
-            <li>
-              <a href="{{ get_url(path='@/learning/_index.md') }}">Learning</a>
-              <ul>
-                <li><a href="{{ get_url(path='@/learning/networking/_index.md') }}">Networking Foundations</a></li>
-                <li><a href="{{ get_url(path='@/learning/itsm/_index.md') }}">ITSM & Incident Operations</a></li>
-                <li><a href="{{ get_url(path='@/learning/iso-27001/_index.md') }}">ISO/IEC 27001 Foundations</a></li>
-              </ul>
-            </li>
-            <li>
-              <a href="{{ reading_url }}">{{ macros_translate::translate(key="reading_ideas", default="Reading & ideas", language_strings=site_strings) }}</a>
-              <ul>
-                <li><a href="{{ reading_url }}#books">{{ macros_translate::translate(key="books", default="Books", language_strings=site_strings) }}</a></li>
-                <li><a href="{{ reading_url }}#people">{{ macros_translate::translate(key="people_to_learn_from", default="People to learn from", language_strings=site_strings) }}</a></li>
-                <li><a href="{{ reading_url }}#signals">{{ macros_translate::translate(key="tech_signals", default="Tech signals", language_strings=site_strings) }}</a></li>
-              </ul>
-            </li>
-            <li>
-              <a href="{{ profile_url }}#contact">{{ macros_translate::translate(key="connect", default="Connect", language_strings=site_strings) }}</a>
-              <ul><li><a href="{{ profile_url }}#contact">Email and professional profiles</a></li></ul>
-            </li>
+            {% endfor %}
           </ul>
         </div>
       </div>

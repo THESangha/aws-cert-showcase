@@ -16,7 +16,7 @@ Keep the interface thoughtful, precise, and personal. Preserve the site's conten
 
 Use the supplied copies of Jan Tschichold's *The Principles of the New Typography* and *Composition Templates* as local visual references. Apply their broad lessons through clear reading order, function-led hierarchy, purposeful asymmetry, and disciplined proportion; adapt these ideas to the site's content, accessibility, and responsive layouts rather than reproducing any page or diagram.
 
-On Home, keep the content hierarchy to two type sizes and use weight, color, alignment, and whitespace for emphasis. Keep the free Network Fundamentals resource easy to discover. Do not copy either PDF into the repository or publish it as a site asset; the local files are references, not site content.
+On Home, keep the content hierarchy to two type sizes and use weight, color, alignment, and whitespace for emphasis: the responsive h1 token for major headings and the body token for supporting copy, labels, links, and smaller headings. Keep the free Network Fundamentals resource easy to discover. Do not copy either PDF into the repository or publish it as a site asset; the local files are references, not site content.
 
 ## Color palette
 
@@ -53,26 +53,28 @@ Color guidance:
 
 ## Typography
 
-- Use `-apple-system`, `BlinkMacSystemFont`, `"SF Pro Display"`, `"SF Pro Text"`, `"Helvetica Neue"`, Helvetica, Arial, and sans-serif fallbacks.
+- Use `-apple-system`, `BlinkMacSystemFont`, `"SF Pro Display"`, `"SF Pro Text"`, `"Helvetica Neue"`, Arial, and sans-serif fallbacks.
 - Use the system monospace stack for code.
 - Do not add a remote font dependency. `bundled_fonts = false` is intentional.
-- Body copy is 17px/24px with `-.022em` tracking. Small text is 14px/20px; captions and labels are 12px/16px.
-- Use the responsive tokenized Sass scale (mobile / tablet / desktop): h1 32px/36px → 40px/44px → 48px/52px; h2 24px/28px → 28px/32px → 32px/36px; h3 21px/24px → 24px/28px → 28px/32px; h4 21px/24px → 21px/24px → 24px/28px. Keep headings at 600 weight or lighter.
+- At a 16px browser default, body copy is 17px/24px with `-.022em` tracking. Small text, captions, labels and code use 14px/20px. Font sizes and line heights use `rem` so they respond to browser font preferences.
+- Use the responsive tokenized Sass scale (mobile / tablet / desktop): h1 32px/36px → 40px/44px → 48px/52px; h2 24px/28px → 28px/32px → 32px/36px; h3 21px/24px → 24px/28px → 28px/32px; h4 21px/24px → 21px/24px → 24px/28px. Home intentionally uses its two-size hierarchy instead. Keep headings at 600 weight or lighter.
 - Keep every heading at 600 weight or lighter. Do not use italic taglines. The lede uses `--text-2` and a 640px maximum measure.
 - Preserve balanced wrapping, allow text to reflow at browser zoom, and keep body/secondary text contrast at least 4.5:1.
+- See [Typography research and site audit](./typography-research-v1.md) for the evidence, baseline, trade-offs, and accessibility checks.
 
 ## Layout, spacing, and shape
 
 - Use a 4/8/12-column grid for mobile/tablet/desktop, with 16px mobile and 24px tablet/desktop gutters. Side margins are 32px/48px/76px; content is capped at 1280px. Editorial prose uses the shared 696px measure (the current 68ch measure rounded to the 4px baseline).
 - Use full-width segments alternating `--surface-primary` and `--surface-secondary`; the contact segment uses `--surface-contact` with `--ink-on-contact` and the contact-specific secondary/link tokens. A 1px inset divider separates segments.
 - Segment padding is 64px mobile, 80px tablet, and 96px desktop; heading-to-content spacing is 32px until desktop, then 48px. Cards use a 24px radius, equal padding of 24px mobile and 32px tablet/desktop, and 16px/24px grid gaps. Cards have no fixed height or heavy shadow.
-- Home uses a centered hero. Profile uses the existing employer-focused copy in a responsive side-by-side hero; stack the portrait below the text on mobile. Keep the hero to one primary action, with LinkedIn and Resume as text links. Preserve copy during visual changes unless the user asks for an edit.
+- Home opens with a personal introduction and portrait side by side, stacking the portrait below the copy on mobile. Three editorial paths lead to Profile, Learning, and Articles; a separate feature highlights free Network Fundamentals, followed by a compact list of other resources. Use varied section compositions rather than a repeated card grid. Profile uses the existing employer-focused copy in a responsive side-by-side hero; stack the portrait below the text on mobile. Its hero text uses two type sizes, selective uppercase for role labels, and weight and spacing for hierarchy; retain natural case for the name and descriptive copy. Keep each hero to one primary action, with secondary actions as text links. Preserve copy during visual changes unless the user asks for an edit.
 - Keep the navigation sticky at 52px on desktop and 48px on mobile, with a translucent background, backdrop blur, and a fine bottom rule.
-- The footer uses an asymmetric identity/newsletter grid, then three aligned link groups. At 720 px and below, stack the groups into ruled rows with headings on the left and links on the right, vertically centered with their first link. Keep links left-aligned with at least 44 px of height.
+- The footer uses an asymmetric identity/newsletter grid, then three aligned navigation columns for Explore, Read, and Learn at normal text sizes. At very large user-selected text sizes it may stack the columns to preserve readability. Use compact labels and readable, wrapping links with at least 44 px of height.
 - The footer copyright and Back to top action share the caption size and sit on one aligned row; align Back to top to the right at every viewport width.
 - Stack the footer identity and newsletter at tablet widths when the identity no longer fits its column. Keep their copy aligned to the same edge and readable against the footer surface.
 - In editorial lessons, keep wide tables within the reading area and allow horizontal scrolling on narrower screens without clipping their columns.
 - The site map links to page/section destinations and the articles archive; do not list all article pages inside the header menu.
+- The Articles intro leaves 12px between its title and description and 24px before its actions.
 - Treat the Substack privacy note as important reassurance: keep it readable, high-contrast, and aligned to the newsletter column without turning it into a large card.
 - Duckquill's 720px and 1200px breakpoints are retained where they differ from the provisional 734px and 1068px values. Verify no horizontal overflow at 390px.
 - Include safe-area padding for notched devices and honor reduced-motion preferences.
@@ -82,7 +84,8 @@ Color guidance:
 - Keep `theme = "duckquill"` as the base and make the site distinctive through project-owned templates, partials, content, and CSS.
 - Extend or override Zola templates under `templates/`; do not edit generated `public/` output or vendor theme files for site-specific design changes.
 - Use the local Apple Notes/Bedrock workflow and GitHub PR review for article approval, followed by the daily GitHub Actions release to the website and LinkedIn. This does not add scripts, APIs, or runtime work to visitor page loads. Keep Substack publication manual.
-- Keep global structure reusable in partials. `static/executive-portfolio.css` and `static/css/bw-system.css` retain existing site behavior; the final project-owned token and component layer is modular Sass in `sass/`, compiled and loaded last through Duckquill's `extra.styles` hook. Do not edit files inside `themes/duckquill/`.
+- Keep global structure reusable in partials. Project-owned styles compile into one `design-system.css`, loaded after Duckquill through its `extra.styles` hook. The former stylesheets remain as `sass/_legacy-portfolio.scss` and `sass/_legacy-editorial.scss`, followed by the token and component modules, `sass/_normalization.scss`, and scoped Home composition rules in `sass/_home.scss`; their overlapping rules and specificity still need incremental cleanup. Preserve cascade order when migrating rules. Do not edit files inside `themes/duckquill/`.
+- Store primary, site-map and footer navigation in `data/navigation.toml`; translate their labels through the existing dictionaries and preserve locale-specific destination fallbacks. The site-map template supports up to three levels, enforced by the route tests. Shared footer and article-follow copy lives in `i18n/site_en.toml`, with locale overrides where available.
 - Use Markdown content for authored page/article content and the existing translation dictionaries/macros for interface labels.
 - Preserve canonical URLs, language metadata, translation fallbacks, navigation, and the theme switcher when modifying templates.
 - Use `.layout-showcase` for Home/Profile sections, `.layout-editorial` for Articles and Reading & Ideas, and `.layout-docs` for Learning/ITSM/ISO content. Section TOC sidebars are enabled with `extra.toc_sidebar = true` in their `_index.md` front matter.
@@ -98,7 +101,7 @@ Color guidance:
 
 ## Apple visual layer
 
-- Load `design-system.css` after the existing project styles as the final token and component layer.
+- Load `design-system.css` after the Duckquill stylesheet.
 - Keep cards and page surfaces neutral; preserve semantic reading order and route-specific content.
 - Retain the current light/dark control and persist its choice through `data-theme="light|dark"` on `<html>`.
 - Use Duckquill's 720px and 1200px breakpoints and disable transitions and smooth scrolling under reduced motion.

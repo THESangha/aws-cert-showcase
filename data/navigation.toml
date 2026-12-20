@@ -1,0 +1,121 @@
+[[primary]]
+key = "home"
+label = "Home"
+path = "/"
+
+[[primary]]
+key = "profile"
+label = "Profile"
+path = "@/profile.md"
+localized_prefix = "content/profile."
+anchor = "overview"
+
+[[primary]]
+key = "articles"
+label = "Articles"
+path = "@/articles/_index.md"
+localized_prefix = "content/articles/_index."
+
+[[primary]]
+key = "learning"
+label = "Learning"
+path = "@/learning/_index.md"
+
+[[primary]]
+key = "reading_ideas"
+label = "Reading & Ideas"
+path = "@/reading.md"
+localized_prefix = "content/reading."
+
+[[map]]
+key = "home"
+label = "Home"
+path = "/"
+children = [
+  { key = "explore", label = "Explore", path = "/", anchor = "explore" },
+]
+
+[[map]]
+key = "profile"
+label = "Profile"
+path = "@/profile.md"
+localized_prefix = "content/profile."
+anchor = "overview"
+children = [
+  { key = "impact", label = "Impact", path = "@/profile.md", localized_prefix = "content/profile.", anchor = "impact" },
+  { key = "my_path", label = "My path", path = "@/profile.md", localized_prefix = "content/profile.", anchor = "my-path" },
+  { key = "how_i_work", label = "How I work", path = "@/profile.md", localized_prefix = "content/profile.", anchor = "how-i-operate" },
+  { key = "case_studies", label = "Case studies", path = "@/profile.md", localized_prefix = "content/profile.", anchor = "case-studies", children = [{ key = "earlier_experience", label = "Earlier experience", path = "@/profile.md", localized_prefix = "content/profile.", anchor = "case-studies-follow-up" }] },
+  { key = "team_impact", label = "Team impact", path = "@/profile.md", localized_prefix = "content/profile.", anchor = "what-changes" },
+  { key = "expertise_credentials", label = "Expertise & credentials", path = "@/profile.md", localized_prefix = "content/profile.", anchor = "stack" },
+  { key = "about", label = "About", path = "@/profile.md", localized_prefix = "content/profile.", anchor = "about-me" },
+  { key = "contact", label = "Contact", path = "@/profile.md", localized_prefix = "content/profile.", anchor = "contact" },
+]
+
+[[map]]
+key = "articles_field_notes"
+label = "Articles & field notes"
+path = "@/articles/_index.md"
+localized_prefix = "content/articles/_index."
+children = [
+  { key = "atom_feed", label = "Atom feed", path = "articles/atom.xml", localized_prefix = "content/articles/_index." },
+]
+
+[[map]]
+key = "learning"
+label = "Learning"
+path = "@/learning/_index.md"
+children = [
+  { key = "networking_foundations", label = "Networking Foundations", path = "@/learning/networking/_index.md" },
+  { key = "itsm_incident_operations", label = "ITSM & Incident Operations", path = "@/learning/itsm/_index.md" },
+  { key = "iso_foundations", label = "ISO/IEC 27001 Foundations", path = "@/learning/iso-27001/_index.md" },
+]
+
+[[map]]
+key = "reading_ideas"
+label = "Reading & ideas"
+path = "@/reading.md"
+localized_prefix = "content/reading."
+children = [
+  { key = "books", label = "Books", path = "@/reading.md", localized_prefix = "content/reading.", anchor = "books" },
+  { key = "people_to_learn_from", label = "People to learn from", path = "@/reading.md", localized_prefix = "content/reading.", anchor = "people" },
+  { key = "tech_signals", label = "Tech signals", path = "@/reading.md", localized_prefix = "content/reading.", anchor = "signals" },
+]
+
+[[map]]
+key = "connect"
+label = "Connect"
+path = "@/profile.md"
+localized_prefix = "content/profile."
+anchor = "contact"
+children = [
+  { key = "email_and_profiles", label = "Email and professional profiles", path = "@/profile.md", localized_prefix = "content/profile.", anchor = "contact" },
+]
+
+[[footer]]
+key = "explore"
+label = "Explore"
+links = [
+  { key = "home", label = "Home", path = "/" },
+  { key = "profile", label = "Profile", path = "@/profile.md", localized_prefix = "content/profile.", anchor = "overview" },
+  { key = "case_studies", label = "Case studies", path = "@/profile.md", localized_prefix = "content/profile.", anchor = "case-studies" },
+  { key = "expertise", label = "Expertise", path = "@/profile.md", localized_prefix = "content/profile.", anchor = "stack" },
+  { key = "contact", label = "Contact", path = "@/profile.md", localized_prefix = "content/profile.", anchor = "contact" },
+]
+
+[[footer]]
+key = "read"
+label = "Read"
+links = [
+  { key = "articles", label = "Articles", path = "@/articles/_index.md", localized_prefix = "content/articles/_index." },
+  { key = "reading_ideas", label = "Reading & ideas", path = "@/reading.md", localized_prefix = "content/reading." },
+]
+
+[[footer]]
+key = "learn"
+label = "Learn"
+links = [
+  { key = "learning", label = "Learning", path = "@/learning/_index.md" },
+  { key = "itsm", label = "ITSM", path = "@/learning/itsm/_index.md" },
+  { key = "iso", label = "ISO/IEC 27001", path = "@/learning/iso-27001/_index.md" },
+]

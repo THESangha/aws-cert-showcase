@@ -37,16 +37,14 @@ jobs:
       - name: Release due scheduled articles
         run: python3 scripts/prepare_scheduled_articles.py
 
-      - name: Install Zola
-        run: |
-          curl -sL https://github.com/getzola/zola/releases/download/v0.22.1/zola-v0.22.1-x86_64-unknown-linux-gnu.tar.gz | tar xz
-          sudo mv zola /usr/local/bin/
+      - name: Validate site
+        uses: ./.github/actions/validate-site
 
       - name: Build site
         run: zola build
 
       - name: Verify homepage output
-        run: grep -q '<h1 class="hero-title" id="hero-title">It all starts with asking the right questions.</h1>' public/index.html
+        run: grep -qE '<h1 class="hero-title" id="hero-title">[^<]+</h1>' public/index.html
 
       - name: Configure AWS credentials via OIDC
         uses: aws-actions/configure-aws-credentials@v4
@@ -55,6 +53,7 @@ jobs:
           aws-region: us-east-1
 
       - name: Sync site to S3
+        id: deploy_site
         run: aws s3 sync public/ s3://sangharshjadhav-aws-cert-showcase --delete
 
       - name: Invalidate CloudFront cache
@@ -69,7 +68,7 @@ jobs:
         run: python3 scripts/publish_linkedin.py
 
       - name: Save release and LinkedIn state
-        if: always()
+        if: always() && steps.deploy_site.outcome == 'success'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

@@ -10,7 +10,7 @@ template = "home.html"
       <h1 class="hero-title" id="hero-title">Sangharsh Jadhav</h1>
       <p class="hero-role"><span>Technical Account Manager</span><span>Customer Success Manager</span><span>Implementation Lead</span></p>
       <p class="location">Pune, India · Hybrid / On-Site &amp; Remote · US &amp; Global Time Zones</p>
-      <p class="hero-tagline"><strong>It all starts with asking the right questions.</strong><span>Systems thinking, customer trust, and practical technology leadership.</span></p>
+      <p class="hero-tagline"><strong><q>It all starts with asking the right questions.</q></strong><span>Systems thinking, customer trust, and practical technology leadership.</span></p>
       <p class="hero-copy">I'm a technical account manager with six years in customer-facing technical roles. Most recently I led a 9-person team at Contextine, supporting Solink's enterprise clients, owning escalations, network troubleshooting, and client relationships. I've spent years fixing problems after they happen. Now I want to own the account, spot risk early, and protect renewals. Earlier, I closed high-ticket luxury sales and reconciled about $500K a month in AR/AP, so I'm comfortable with commercial conversations. I can talk credibly with IT and security buyers about networks, cloud, and firewalls.</p>
       <div class="hero-actions">
         <a class="button primary" href="/profile/#case-studies">See selected work</a>
@@ -91,7 +91,7 @@ template = "home.html"
   <h2 id="stack-title">Stack &amp; Verified Credentials</h2>
   <dl class="stack-list"><dt>Platforms &amp; CRM</dt><dd>Salesforce, HubSpot, Zendesk (Admin Center), Jira, ServiceNow, Intercom, Five9, Confluence, Atlassian Rovo</dd><dt>Cloud &amp; Systems</dt><dd>AWS (IAM, EC2, S3, VPC, CloudFront), Linux CLI, Bash Scripting, Windows Server</dd><dt>Networking &amp; Security</dt><dd>LAN/WAN, VLAN Segmentation, Firewalls, VPN, Routing &amp; Switching, DHCP/Static IP, <code>nmap</code>, <code>tcpdump</code>, NVR/VMS &amp; RAID</dd><dt>Data &amp; APIs</dt><dd>Postman (API Testing), SQL (Queries &amp; Joins), ERP &amp; POS Systems, QuickBooks</dd></dl>
   <h3>Certifications</h3>
-  <ul><li>AWS Certified AI Practitioner (AIF-C01), Amazon Web Services</li><li>AWS Certified Cloud Practitioner, Amazon Web Services</li><li>NVQ-J Customer Service Level 2, NCTVET, Jamaica (2022)</li></ul>
+  <ul><li><a href="https://www.credly.com/badges/bf1538c8-0332-40fb-b4cd-d19df80526e1/public_url" target="_blank" rel="noopener noreferrer">AWS Certified AI Practitioner (AIF-C01)</a>, Amazon Web Services</li><li><a href="https://www.credly.com/badges/40e2f6f2-5cc2-41dd-b6c2-d435649a5363/public_url" target="_blank" rel="noopener noreferrer">AWS Certified Cloud Practitioner</a>, Amazon Web Services</li><li>NVQ-J Customer Service Level 2, NCTVET, Jamaica (2022)</li></ul>
   <p><strong>Education:</strong> B.E., Mechanical Engineering, College of Engineering, Osmanabad (2012–2016)</p>
 {% end %}
 

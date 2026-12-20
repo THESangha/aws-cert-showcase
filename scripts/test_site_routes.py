@@ -2,6 +2,7 @@ import json
 import shutil
 import subprocess
 import tempfile
+import tomllib
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
@@ -97,6 +98,127 @@ class SiteRouteTests(unittest.TestCase):
         self.assertIn("case-studies", self.profile.ids)
         self.assertNotIn("explore", self.profile.ids)
 
+    def test_profile_links_to_aws_badges(self):
+        html = (self.site_dir / "profile" / "index.html").read_text(encoding="utf-8")
+        for badge_id, title in (
+            ("bf1538c8-0332-40fb-b4cd-d19df80526e1", "AWS Certified AI Practitioner (AIF-C01)"),
+            ("40e2f6f2-5cc2-41dd-b6c2-d435649a5363", "AWS Certified Cloud Practitioner"),
+        ):
+            self.assertIn(
+                f'<a href="https://www.credly.com/badges/{badge_id}/public_url" '
+                f'target="_blank" rel="noopener noreferrer">{title}</a>',
+                html,
+            )
+
+    def test_site_map_data_does_not_exceed_supported_depth(self):
+        navigation = tomllib.loads((ROOT / "data" / "navigation.toml").read_text(encoding="utf-8"))
+        for item in navigation["map"]:
+            for child in item.get("children", []):
+                for grandchild in child.get("children", []):
+                    self.assertNotIn("children", grandchild, "Site map supports at most three levels")
+
+    def test_shared_identity_uses_site_configuration(self):
+        config = (ROOT / "zola.toml").read_text(encoding="utf-8")
+        replacements = {
+            'site_name = "Sangharsh Jadhav"': 'site_name = "Example Person"',
+            'monogram = "SJ"': 'monogram = "EP"',
+            'email = "smj.engg@icloud.com"': 'email = "example@example.org"',
+            'linkedin = "https://www.linkedin.com/in/thesangha"': 'linkedin = "https://example.org/profile"',
+            'substack_profile = "https://substack.com/@selfjournals"': 'substack_profile = "https://example.org/writing"',
+            'locality = "Pune"': 'locality = "Example City"',
+            'job_title = "Technical Account Manager, Customer Success Manager, and Implementation Lead"': 'job_title = "Example Role"',
+        }
+        for original, replacement in replacements.items():
+            self.assertIn(original, config)
+            config = config.replace(original, replacement, 1)
+        with tempfile.TemporaryDirectory() as temporary:
+            fixture = Path(temporary)
+            shutil.copytree(ROOT / "content", fixture / "content")
+            shutil.copytree(ROOT / "data", fixture / "data")
+            shutil.copytree(ROOT / "i18n", fixture / "i18n")
+            english = fixture / "i18n" / "site_en.toml"
+            english.write_text(
+                english.read_text(encoding="utf-8").replace(
+                    'tagline = "Clarity in thought. Stillness in escalation. Care in every detail."',
+                    'tagline = "Example site promise."',
+                    1,
+                ),
+                encoding="utf-8",
+            )
+            navigation = fixture / "data" / "navigation.toml"
+            navigation.write_text(
+                navigation.read_text(encoding="utf-8").replace(
+                    'key = "home"\nlabel = "Home"',
+                    'key = "custom_home"\nlabel = "Custom home"',
+                    1,
+                ),
+                encoding="utf-8",
+            )
+            for name in ("templates", "static", "themes", "assets", "sass"):
+                (fixture / name).symlink_to(ROOT / name, target_is_directory=True)
+            (fixture / "content" / "profile.hi.md").write_text(
+                '+++\ntitle = "Hindi profile"\n+++\n\n# Overview\n',
+                encoding="utf-8",
+            )
+            (fixture / "content" / "articles" / "alternate.md").write_text(
+                '+++\ntitle = "Example article"\ndate = 2026-01-01\n'
+                'template = "article.html"\n+++\n\nExample content.\n',
+                encoding="utf-8",
+            )
+            config_path = fixture / "alternate.toml"
+            config_path.write_text(config, encoding="utf-8")
+            output = fixture / "site"
+            subprocess.run(
+                ["zola", "--config", str(config_path), "build", "--output-dir", str(output)],
+                cwd=fixture,
+                check=True,
+            )
+            html = (output / "index.html").read_text(encoding="utf-8")
+            page = PageParser(output / "index.html")
+            person = next(item for item in page.structured_data if item["@type"] == "Person")
+            self.assertIn('aria-label="EP — Example Person, home"', html)
+            self.assertIn(">Custom home</a>", html)
+            self.assertIn(">Example site promise.</p>", html)
+            self.assertIn("mailto:example@example.org", html)
+            translated = PageParser(output / "hi" / "profile" / "index.html")
+            self.assertIn("https://sangharshjadhav.com/hi/profile/#overview", translated.links)
+            self.assertIn("https://sangharshjadhav.com/reading/", translated.links)
+            self.assertIn(">परिचय</a>", (output / "hi" / "profile" / "index.html").read_text(encoding="utf-8"))
+            self.assertEqual(person["name"], "Example Person")
+            self.assertEqual(person["jobTitle"], "Example Role")
+            self.assertEqual(person["homeLocation"]["address"]["addressLocality"], "Example City")
+            self.assertEqual(person["sameAs"], ["https://example.org/profile", "https://example.org/writing"])
+            article_path = output / "articles" / "alternate" / "index.html"
+            article = article_path.read_text(encoding="utf-8")
+            self.assertIn('aria-label="Continue with Example Person"', article)
+            self.assertIn("https://example.org/profile", PageParser(article_path).links)
+            self.assertIn("https://example.org/writing", PageParser(article_path).links)
+            listing_path = output / "articles" / "index.html"
+            listing = listing_path.read_text(encoding="utf-8")
+            self.assertIn('class="article-thumbnail-mark">EP</span>', listing)
+            self.assertIn("https://example.org/writing", PageParser(listing_path).links)
+
+    def test_deployments_validate_before_syncing(self):
+        workflows = ROOT / ".github" / "workflows"
+        validation = (
+            ROOT / ".github" / "actions" / "validate-site" / "action.yml"
+        ).read_text(encoding="utf-8")
+        self.assertIn("npm run check:layout", validation)
+        self.assertIn("npm run check:navigation", validation)
+        self.assertIn("npm run check:typography", validation)
+        pr_workflow = (workflows / "validate-site.yml").read_text(encoding="utf-8")
+        self.assertIn("uses: ./.github/actions/validate-site", pr_workflow)
+        for name in ("deploy.yml", "publish-scheduled.yml"):
+            with self.subTest(workflow=name):
+                workflow = (workflows / name).read_text(encoding="utf-8")
+                self.assertLess(
+                    workflow.index("uses: ./.github/actions/validate-site"),
+                    workflow.index("aws s3 sync"),
+                )
+        scheduled = (workflows / "publish-scheduled.yml").read_text(encoding="utf-8")
+        self.assertIn("id: deploy_site", scheduled)
+        self.assertIn("if: always() && steps.deploy_site.outcome == 'success'", scheduled)
+
     def test_profile_target_roles_appear_in_metadata_and_hero(self):
         roles = "Technical Account Manager | Customer Success Manager | Implementation Lead"
         self.assertIn(roles, self.profile.title)
@@ -121,7 +243,7 @@ class SiteRouteTests(unittest.TestCase):
             hero_html,
         )
         self.assertIn(
-            '<p class="hero-tagline"><strong>It all starts with asking the right questions.</strong>'
+            '<p class="hero-tagline"><strong><q>It all starts with asking the right questions.</q></strong>'
             '<span>Systems thinking, customer trust, and practical technology leadership.</span></p>',
             hero_html,
         )
@@ -144,19 +266,15 @@ class SiteRouteTests(unittest.TestCase):
         self.assertIn("Outside work, I try to live as a spiritually grounded citizen of the world", about_html)
         self.assertNotIn(career_summary, about_html)
         home_html = (self.site_dir / "index.html").read_text(encoding="utf-8")
-        for hero_copy in (
-            '<p class="eyebrow">Field Notes · Technical Resources · Ideas</p>',
-            '<h1 class="hero-title" id="hero-title">Practical knowledge for complex work.</h1>',
-            '<p class="hero-copy">Explore field notes, free technical fundamentals, and ideas for technology, customer work, and thoughtful growth.</p>',
-            '<a class="button primary" href="#explore">Explore the site</a>',
-            '<a class="button secondary" href="/profile/">Meet Sangharsh</a>',
-            '<p class="eyebrow">Explore</p>',
-            '<h2 id="explore-title">Practical systems for technical and customer work.</h2>',
-        ):
-            self.assertIn(hero_copy, home_html)
+        self.assertIn('<h1 class="hero-title" id="hero-title">Practical knowledge for complex work.</h1>', home_html)
+        self.assertIn('src="/photo-transparent.webp" alt="Sangharsh Jadhav"', home_html)
+        self.assertIn('href="#explore">Explore the site</a>', home_html)
+        self.assertIn('id="explore"', home_html)
+        self.assertIn('<h2 id="network-title">Free Network Fundamentals.</h2>', home_html)
+        for destination in ("/profile/", "/learning/", "/learning/networking/", "/articles/", "/learning/itsm/", "/learning/iso-27001/", "/reading/"):
+            self.assertIn(f'href="{destination}"', home_html)
         self.assertNotIn("learning path", home_html.lower())
         self.assertEqual(home_html.count('class="button primary"'), 1)
-        self.assertLess(home_html.index("<h3>Free Network Fundamentals</h3>"), home_html.index("<h3>Field Notes</h3>"))
         for metric in (
             "<strong>100%</strong>SLA adherence",
             "<strong>+18%</strong>CSAT",
@@ -178,7 +296,7 @@ class SiteRouteTests(unittest.TestCase):
             '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />',
             html,
         )
-        self.assertRegex(html, r'href="[^"]*css/bw-system\.css\?h=[^"]+"')
+        self.assertRegex(html, r'href="[^"]*design-system\.css\?h=[^"]+"')
         self.assertIn(
             "--surface-primary: #ffffff;",
             (self.site_dir / "design-system.css").read_text(encoding="utf-8"),
@@ -187,15 +305,12 @@ class SiteRouteTests(unittest.TestCase):
 
     def test_design_system_is_compiled_loaded_last_and_tokenized(self):
         html = (self.site_dir / "index.html").read_text(encoding="utf-8")
-        style_links = (
-            "style.css",
-            "executive-portfolio.css",
-            "css/bw-system.css",
-            "design-system.css",
-        )
+        style_links = ("style.css", "design-system.css")
         positions = [html.index(link) for link in style_links]
         self.assertEqual(positions, sorted(positions))
         self.assertRegex(html, r'href="[^"]*design-system\.css\?h=[^"]+"')
+        self.assertNotIn("executive-portfolio.css", html)
+        self.assertNotIn("css/bw-system.css", html)
 
         stylesheets = [
             *ROOT.joinpath("static").rglob("*.css"),
@@ -213,7 +328,7 @@ class SiteRouteTests(unittest.TestCase):
         self.assertRegex(compiled, r"--surface-primary:\s*#ffffff")
         self.assertRegex(compiled, r"backdrop-filter:\s*var\(--nav-backdrop-filter\)")
         self.assertIn("font-weight:var(--weight-semibold)", compiled)
-        self.assertRegex(compiled, r"overflow-wrap:\s*normal\s*!important")
+        self.assertRegex(compiled, r"overflow-wrap:\s*anywhere\s*!important")
         self.assertIn("white-space:nowrap", compiled)
         self.assertRegex(
             compiled,
@@ -249,12 +364,12 @@ class SiteRouteTests(unittest.TestCase):
             "--flow-tight:0.4em",
             "--flow:0.8em",
             "--flow-loose:1.6em",
-            "--text-base:17px",
-            "--text-xs:12px",
-            "--text-sm:14px",
-            "--text-h1:32px",
-            "--text-h1:40px",
-            "--text-h1:48px",
+            "--text-base:1.0625rem",
+            "--text-xs:0.875rem",
+            "--text-sm:0.875rem",
+            "--text-h1:2rem",
+            "--text-h1:2.5rem",
+            "--text-h1:3rem",
         ):
             with self.subTest(token=token):
                 self.assertIn(token, compiled)
@@ -341,7 +456,7 @@ class SiteRouteTests(unittest.TestCase):
         self.assertNotIn("›", footer)
 
         home = (self.site_dir / "index.html").read_text(encoding="utf-8")
-        self.assertIn('class="platform-card-link">Explore fundamentals <span class="ui-icon"', home)
+        self.assertIn('href="/learning/networking/">Explore Network Fundamentals <span class="ui-icon"', home)
         self.assertIn('class="nav-tree-toggle"', home)
 
     def test_navigation_targets_existing_profile_sections(self):
@@ -466,7 +581,9 @@ class SiteRouteTests(unittest.TestCase):
             fixture = Path(temp)
             shutil.copy(ROOT / "zola.toml", fixture / "zola.toml")
             shutil.copytree(ROOT / "content", fixture / "content")
-            for name in ("templates", "static", "themes", "i18n", "assets", "sass"):
+            shutil.copytree(ROOT / "data", fixture / "data")
+            shutil.copytree(ROOT / "i18n", fixture / "i18n")
+            for name in ("templates", "static", "themes", "assets", "sass"):
                 (fixture / name).symlink_to(ROOT / name, target_is_directory=True)
             (fixture / "content" / "seo-fixture.md").write_text(
                 '+++\ntitle = "SEO fixture"\ndescription = "Fixture description."\n'

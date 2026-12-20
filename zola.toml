@@ -27,10 +27,22 @@ default_theme = false
 accent_color = "#0066cc"
 accent_color_dark = "#2997ff"
 bundled_fonts = false
-styles = ["executive-portfolio.css", "css/bw-system.css", "design-system.css"]
+styles = ["design-system.css"]
 scripts = ["site-navigation.js", "design-lab.js"]
 site_name = "Sangharsh Jadhav"
-# Put all your custom variables hereme
+monogram = "SJ"
+
+[extra.identity]
+email = "smj.engg@icloud.com"
+linkedin = "https://www.linkedin.com/in/thesangha"
+resume = "Sangharsh_Jadhav_TAM_Resume.pdf"
+newsletter = "https://selfjournals.substack.com/"
+substack_profile = "https://substack.com/@selfjournals"
+job_title = "Technical Account Manager, Customer Success Manager, and Implementation Lead"
+locality = "Pune"
+country = "IN"
+knows_about = ["Technical account management", "Enterprise implementation", "AWS cloud", "AI", "Support operations"]
+credentials = ["AWS Certified AI Practitioner", "AWS Certified Cloud Practitioner"]
 
 [extra.footer]
 show_copyright = true
@@ -41,15 +53,8 @@ show_powered_by = false
 show_theme_switcher = true
 show_feed = false
 show_repo = false
-links = [
-    { name = "Home", url = "/" },
-    { name = "Profile", url = "/profile/" },
-    { name = "Learning", url = "/learning/" },
-    { name = "Articles", url = "/articles/" },
-    { name = "Reading & Ideas", url = "/reading/" },
-    { name = "Case Studies", url = "/profile/#case-studies" },
-    { name = "About", url = "/profile/#about-me" },
-]
+# Duckquill uses a nonempty list to include the custom navigation partial.
+links = [{ name = "Navigation", url = "/" }]
 
 [languages.hi]
 title = "Sangharsh Jadhav | तकनीकी खाता प्रबंधन और कार्यान्वयन"

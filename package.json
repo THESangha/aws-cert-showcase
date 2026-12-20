@@ -1,6 +1,8 @@
 {
   "scripts": {
     "check:layout": "node scripts/check.mjs",
+    "check:navigation": "node scripts/check-navigation.mjs",
+    "check:typography": "node scripts/check-typography.mjs",
     "shots": "node scripts/shots.mjs"
   },
   "devDependencies": {

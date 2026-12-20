@@ -8,7 +8,8 @@ const outputDirectory = join(process.cwd(), "screenshots", "navigation-review");
 const routes = ["/", "/profile/", "/reading/", "/learning/", "/learning/networking/01-layers/"];
 const widths = [320, 390, 768, 1000, 1024, 1068, 1069, 1440];
 const modes = ["light", "dark"];
-await mkdir(outputDirectory, { recursive: true });
+const captureScreenshots = process.env.CAPTURE_SCREENSHOTS !== "0";
+if (captureScreenshots) await mkdir(outputDirectory, { recursive: true });
 
 const browser = await chromium.launch();
 let failures = 0;
@@ -52,7 +53,7 @@ try {
             assert(menuGeometry.top >= 0 && menuGeometry.bottom <= 600, "menu extends outside viewport");
             assert.notEqual(menuGeometry.background, "rgba(0, 0, 0, 0)", "transparent menu");
             assert.match(menuGeometry.justify, /start/, "menu content aligned to end");
-            if (route === "/") {
+            if (route === "/" && captureScreenshots) {
               await page.screenshot({ path: join(outputDirectory, `menu-${width}-${mode}.png`) });
             }
           }
@@ -62,7 +63,7 @@ try {
           assert(await map.isVisible(), "site map is hidden");
           const bounds = await mapButton.boundingBox();
           assert(bounds && bounds.y >= 0 && bounds.y + bounds.height <= 600, "site map toggle is offscreen");
-          if (route === "/") {
+          if (route === "/" && captureScreenshots) {
             await page.screenshot({ path: join(outputDirectory, `map-${width}-${mode}.png`) });
           }
           const lastLink = map.getByRole("link", { name: "Email and professional profiles" });
@@ -117,12 +118,12 @@ try {
             await page.evaluate(() => new Promise((resolve) => {
               requestAnimationFrame(() => requestAnimationFrame(resolve));
             }));
-            await page.screenshot({ path: join(outputDirectory, `footer-top-${width}-${mode}.png`) });
+            if (captureScreenshots) await page.screenshot({ path: join(outputDirectory, `footer-top-${width}-${mode}.png`) });
             await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
             await page.evaluate(() => new Promise((resolve) => {
               requestAnimationFrame(() => requestAnimationFrame(resolve));
             }));
-            await page.screenshot({ path: join(outputDirectory, `footer-bottom-${width}-${mode}.png`) });
+            if (captureScreenshots) await page.screenshot({ path: join(outputDirectory, `footer-bottom-${width}-${mode}.png`) });
           }
           console.log(`PASS ${label}`);
         } catch (error) {
@@ -149,7 +150,7 @@ try {
       assert(bounds && bounds.y >= 0 && bounds.y + bounds.height <= 400, "short viewport menu overflow");
       const toggleBounds = await page.locator(".nav-tree-toggle").boundingBox();
       assert(toggleBounds && toggleBounds.y >= 0 && toggleBounds.y + toggleBounds.height <= 400, "short viewport map toggle offscreen");
-      await page.screenshot({ path: join(outputDirectory, `map-390x400-${mode}.png`) });
+      if (captureScreenshots) await page.screenshot({ path: join(outputDirectory, `map-390x400-${mode}.png`) });
       const lastLink = page.locator("#site-map-panel").getByRole("link", { name: "Email and professional profiles" });
       await lastLink.scrollIntoViewIfNeeded();
       const lastBounds = await lastLink.boundingBox();

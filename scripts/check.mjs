@@ -15,6 +15,7 @@ const routes = [
 const widths = [390, 768, 1024, 1440];
 const modes = ["light", "dark"];
 const outputDirectory = join(process.cwd(), "screenshots");
+const captureScreenshots = process.env.CAPTURE_SCREENSHOTS !== "0";
 
 function expectedTypeScale(width) {
   if (width <= 720) {
@@ -123,7 +124,7 @@ async function audit(page, width) {
       }
       const card = element.closest(cardSelector);
       if (card && card !== element) return card;
-      return element.closest("header,.hero-copy-block,.about-copy-block,.editorial-content,.editorial-header,.learning-content,.reading-note,.prose,.footer-brand,.footer-newsletter,.footer-link-group,.hero-actions,.platform-card-grid,.learning-grid,.article-list,.hub-grid,.resource-grid,.metric-grid,.three-column,.path-timeline,.timeline-stage,.timeline-substages,.hero-grid,.about-grid,.segment__inner,.footer-feature,.footer-nav,.footer-inner,.footer-bottom,.site-nav-inner");
+      return element.closest("header,.home-stack,.hero-copy-block,.about-copy-block,.editorial-content,.editorial-header,.learning-content,.reading-note,.prose,.footer-brand,.footer-newsletter,.footer-link-group,.hero-actions,.platform-card-grid,.learning-grid,.article-list,.hub-grid,.resource-grid,.metric-grid,.three-column,.path-timeline,.timeline-stage,.timeline-substages,.hero-grid,.about-grid,.segment__inner,.footer-feature,.footer-nav,.footer-inner,.footer-bottom,.site-nav-inner");
     };
     const elementEdgesAlign = (element, owner) => {
       if (element.matches("section.segment")) {
@@ -173,16 +174,102 @@ async function audit(page, width) {
         failures.push(`Section ${index + 1} has no associated heading`);
       }
     }
+    const topHeadings = document.querySelectorAll(
+      '#main-content .segment__inner > :is(h1,h2,h3,h4):first-child,' +
+      '#main-content .segment__inner > :is(svg[aria-hidden="true"],p:has(> svg[aria-hidden="true"])) + :is(h1,h2,h3,h4),' +
+      '#main-content .segment__inner > header > :is(h1,h2,h3,h4):first-child',
+    );
+    for (const heading of topHeadings) {
+      if (getComputedStyle(heading).marginTop !== "0px") {
+        failures.push(`section heading has extra top margin: ${heading.textContent.trim()}`);
+      }
+    }
 
     for (const heading of document.querySelectorAll("#main-content h1,#main-content h2,#main-content h3,#main-content h4")) {
       const style = getComputedStyle(heading);
-      const expected = typeScale[heading.tagName.toLowerCase()];
+      const tag = heading.tagName.toLowerCase();
+      const expected = heading.closest(".home-journey") && tag === "h2"
+        ? typeScale.h1
+        : heading.closest(".home-journey") && tag === "h3"
+          ? [17, 24]
+          : typeScale[tag];
       const actual = [Number.parseFloat(style.fontSize), Number.parseFloat(style.lineHeight)];
       const weight = Number.parseInt(style.fontWeight, 10);
       if (actual[0] !== expected[0] || actual[1] !== expected[1] || weight > 600) {
         failures.push(`${heading.tagName.toLowerCase()} scale expected ${expected.join("/")}, got ${actual.join("/")} weight ${weight}`);
       }
       details.push({ kind: "type", tag: heading.tagName.toLowerCase(), expected, actual, weight });
+    }
+
+    const homeSections = document.querySelectorAll(".home-journey");
+    for (const section of homeSections) {
+      for (const element of section.querySelectorAll("h1,h2,h3,p,a")) {
+        const size = Number.parseFloat(getComputedStyle(element).fontSize);
+        if (size !== 17 && size !== typeScale.h1[0]) {
+          failures.push(`home uses an unexpected text size: ${size}px on ${element.tagName.toLowerCase()}`);
+        }
+      }
+      if (homeSections.length) {
+        const intro = document.querySelector(".home-intro");
+        const copy = intro.querySelector(".hero-copy-block").getBoundingClientRect();
+        const portrait = intro.querySelector(".home-portrait");
+        const image = portrait.querySelector("img");
+        const imageBounds = portrait.getBoundingClientRect();
+        if (!image.complete || !image.naturalWidth) failures.push("home portrait did not load");
+        if (viewportWidth <= 720 ? imageBounds.top < copy.bottom : imageBounds.left < copy.right) {
+          failures.push("home portrait is not beside desktop copy or below mobile copy");
+        }
+        const explore = document.querySelector("#explore");
+        if (Math.abs(explore.querySelector("header").getBoundingClientRect().left -
+            explore.querySelector(".home-paths").getBoundingClientRect().left) > 0.5) {
+          failures.push("home introduction to paths is not aligned with the paths");
+        }
+      }
+    }
+
+    for (const code of document.querySelectorAll("#main-content code, #main-content pre code span")) {
+      if (code.getClientRects().length && getComputedStyle(code).fontSize !== "14px") {
+        failures.push(`code text does not use the 14px type token: ${code.textContent.trim().slice(0, 40)}`);
+      }
+    }
+
+    const profileHero = document.querySelector(".profile-hero");
+    if (profileHero) {
+      for (const element of profileHero.querySelectorAll(".hero-copy-block > p, .hero-tagline strong, .hero-tagline span")) {
+        const style = getComputedStyle(element);
+        if (style.fontSize !== "17px" || style.lineHeight !== "24px") {
+          failures.push(`profile hero text does not use 17px/24px: ${element.className || element.tagName}`);
+        }
+      }
+      for (const selector of ["h1", ".location", ".hero-tagline", ".hero-copy"]) {
+        if (getComputedStyle(profileHero.querySelector(selector)).textTransform !== "none") {
+          failures.push(`profile hero ${selector} does not retain its authored case`);
+        }
+      }
+      const roleStyle = getComputedStyle(profileHero.querySelector(".hero-role"));
+      const quoteStyle = getComputedStyle(profileHero.querySelector(".hero-tagline strong"));
+      const copyStyle = getComputedStyle(profileHero.querySelector(".hero-copy"));
+      if (roleStyle.textTransform !== "uppercase" ||
+          Number(roleStyle.fontWeight) <= Number(copyStyle.fontWeight) ||
+          Number(quoteStyle.fontWeight) <= Number(copyStyle.fontWeight)) {
+        failures.push("profile hero role and quote do not provide the intended case and weight hierarchy");
+      }
+      const copyBounds = profileHero.querySelector(".hero-copy-block").getBoundingClientRect();
+      const portraitBounds = profileHero.querySelector(".profile-hero-portrait").getBoundingClientRect();
+      if (viewportWidth <= 720 ? portraitBounds.top < copyBounds.bottom : portraitBounds.left < copyBounds.right) {
+        failures.push("profile portrait is not placed beside desktop copy or below mobile copy");
+      }
+    }
+
+    const articlesHeader = document.querySelector("#articles-intro header");
+    if (articlesHeader) {
+      const title = articlesHeader.querySelector("h1").getBoundingClientRect();
+      const description = articlesHeader.querySelector("h1 + p").getBoundingClientRect();
+      const actions = articlesHeader.querySelector(".hero-actions").getBoundingClientRect();
+      if (Math.abs(description.top - title.bottom - 12) > 0.5 ||
+          Math.abs(actions.top - description.bottom - 24) > 0.5) {
+        failures.push("articles intro needs 12px after the title and 24px before the actions");
+      }
     }
 
     const alignmentSelector = "#main-content h1,#main-content h2,#main-content h3,#main-content h4,#main-content p,#main-content img,#main-content .bento-card,#main-content .learning-card,#main-content .learning-path-feature,#main-content .platform-card,#main-content .hub-card,#main-content .resource-card,#main-content .article-card,#main-content .case-study,#main-content button,#main-content .button,#main-content section.segment,#site-footer h1,#site-footer h2,#site-footer h3,#site-footer h4,#site-footer p,#site-footer img,#site-footer button,#site-footer .button";
@@ -240,6 +327,10 @@ async function audit(page, width) {
       if (Math.max(...padding) - Math.min(...padding) > 0.5) {
         failures.push(`card ${index + 1} padding differs: ${padding.join("/")}`);
       }
+      const firstChild = card.firstElementChild;
+      if (firstChild && getComputedStyle(firstChild).marginTop !== "0px") {
+        failures.push(`card ${index + 1} first element has top margin: ${getComputedStyle(firstChild).marginTop}`);
+      }
       const cta = card.querySelector(".learning-card-link,.platform-card-link,.article-card-link,a:last-child");
       const description = cta?.previousElementSibling;
       if (description?.matches("p,.article-card-hook")) {
@@ -254,6 +345,7 @@ async function audit(page, width) {
 
     const spacingPairs = [
       [".hero-copy-block > .hero-copy + .hero-actions", "--space-5"],
+      [".segment .eyebrow + h1", "--space-3"],
       [".learning-content > p + .learning-path-feature", "--space-5"],
       [".learning-path-feature + .learning-grid", "--grid-gutter"],
       [".learning-content > p + .learning-grid", "--section-heading-gap"],
@@ -292,6 +384,24 @@ async function audit(page, width) {
     const footerBrand = footer.querySelector(".footer-brand").getBoundingClientRect();
     const footerNewsletter = footer.querySelector(".footer-newsletter").getBoundingClientRect();
     const footerBottom = footer.querySelector(".footer-bottom").getBoundingClientRect();
+    const footerNote = footer.querySelector(".footer-note");
+    const footerContacts = footer.querySelector(".footer-social-links");
+    const noteGap = footerContacts.getBoundingClientRect().top - footerNote.getBoundingClientRect().bottom;
+    const expectedNoteGap = Number.parseFloat(getComputedStyle(footerNote).getPropertyValue("--space-5"));
+    if (noteGap < expectedNoteGap - 0.5) {
+      failures.push(`footer tagline to contact divider gap ${noteGap}px is below ${expectedNoteGap}px`);
+    }
+    if (viewportWidth <= 720) {
+      const privacyNote = footer.querySelector(".footer-newsletter-note");
+      const privacyText = document.createRange();
+      privacyText.selectNodeContents(privacyNote);
+      const textBounds = privacyText.getBoundingClientRect();
+      const topSpace = textBounds.top - privacyNote.getBoundingClientRect().top;
+      const bottomSpace = footer.querySelector(".footer-link-group").getBoundingClientRect().top - textBounds.bottom;
+      if (Math.abs(topSpace - bottomSpace) > 2) {
+        failures.push(`newsletter privacy text is not balanced between dividers: ${topSpace}px/${bottomSpace}px`);
+      }
+    }
     const backToTopLink = footer.querySelector(".footer-bottom > :last-child");
     const backToTop = backToTopLink.getBoundingClientRect();
     const copyright = footer.querySelector(".footer-bottom p");
@@ -320,7 +430,8 @@ async function audit(page, width) {
     ) > 1 || copyright.getBoundingClientRect().right > backToTop.left + 0.5) {
       failures.push("footer copyright and back-to-top link are not aligned on the same row");
     }
-    for (const group of footer.querySelectorAll(".footer-link-group")) {
+    const footerGroups = [...footer.querySelectorAll(".footer-link-group")];
+    for (const [groupIndex, group] of footerGroups.entries()) {
       const heading = group.querySelector("h2");
       const links = [...group.querySelectorAll("a")];
       const headingText = document.createRange();
@@ -329,14 +440,16 @@ async function audit(page, width) {
       firstLinkText.selectNodeContents(links[0]);
       const headingBounds = headingText.getBoundingClientRect();
       const firstLinkBounds = firstLinkText.getBoundingClientRect();
-      if (viewportWidth <= 720) {
-        const headingCenter = headingBounds.top + headingBounds.height / 2;
-        const linkCenter = firstLinkBounds.top + firstLinkBounds.height / 2;
-        if (Math.abs(headingCenter - linkCenter) > 1 || headingBounds.right > firstLinkBounds.left) {
-          failures.push(`footer group heading and first link are misaligned: ${heading.textContent.trim()}`);
-        }
-      } else if (Math.abs(headingBounds.left - firstLinkBounds.left) > 0.5) {
-        failures.push(`footer group heading and links have different left edges: ${heading.textContent.trim()}`);
+      const bounds = group.getBoundingClientRect();
+      const firstGroup = footerGroups[0].getBoundingClientRect();
+      const previousGroup = groupIndex > 0 ? footerGroups[groupIndex - 1].getBoundingClientRect() : null;
+      const firstGroupLink = footerGroups[0].querySelector("a").getBoundingClientRect();
+      if (Math.abs(bounds.top - firstGroup.top) > 0.5 ||
+          (previousGroup && previousGroup.right > bounds.left + 0.5) ||
+          Math.abs(links[0].getBoundingClientRect().top - firstGroupLink.top) > 0.5 ||
+          Math.abs(headingBounds.left - firstLinkBounds.left) > 0.5 ||
+          headingBounds.bottom > firstLinkBounds.top) {
+        failures.push(`footer group is not aligned in a separate column: ${heading.textContent.trim()}`);
       }
       for (const link of links) {
         if (Math.abs(link.getBoundingClientRect().left - links[0].getBoundingClientRect().left) > 0.5) {
@@ -389,7 +502,7 @@ async function audit(page, width) {
   }, { viewportWidth: width, typeScale: expectedTypeScale(width) });
 }
 
-await mkdir(outputDirectory, { recursive: true });
+if (captureScreenshots) await mkdir(outputDirectory, { recursive: true });
 const browser = await chromium.launch({ headless: true });
 let checks = 0;
 let failures = 0;
@@ -437,11 +550,13 @@ try {
         }
 
         const baseName = `${route.name}-${width}-${mode}`;
-        await page.screenshot({
-          path: join(outputDirectory, `${baseName}.png`),
-          fullPage: true,
-          animations: "disabled",
-        });
+        if (captureScreenshots) {
+          await page.screenshot({
+            path: join(outputDirectory, `${baseName}.png`),
+            fullPage: true,
+            animations: "disabled",
+          });
+        }
 
         url.searchParams.set("grid", "1");
         const gridResponse = await page.goto(url.toString(), { waitUntil: "domcontentloaded" });
@@ -453,11 +568,13 @@ try {
         if (!emit(route.name, width, mode, "dev overlay", "grid", "visible on localhost with ?grid=1", String(overlayVisible), overlayVisible)) {
           routeFailed = true;
         }
-        await page.screenshot({
-          path: join(outputDirectory, `${baseName}-grid.png`),
-          fullPage: true,
-          animations: "disabled",
-        });
+        if (captureScreenshots) {
+          await page.screenshot({
+            path: join(outputDirectory, `${baseName}-grid.png`),
+            fullPage: true,
+            animations: "disabled",
+          });
+        }
 
         checks += 1;
         failures += routeFailed ? 1 : 0;

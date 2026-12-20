@@ -1,7 +1,10 @@
 {% extends "base.html" %}
 {% import "partials/segment.html" as segment %}
+{% import "macros/translate.html" as macros_translate %}
 
 {% block content %}
+{% set site_strings = load_data(path="i18n/site_" ~ lang ~ ".toml", required=false) %}
+{% set site_defaults = load_data(path="i18n/site_en.toml") %}
 {{ segment::open(section_id="article-content", heading_id="page-title", segment_class="editorial-segment") | safe }}
 <article class="editorial-page layout-editorial">
 	{%- if page.extra.banner -%}
@@ -18,11 +21,11 @@
 	<div class="editorial-content prose">
 		{{ page.content | safe }}
 	</div>
-	<aside class="article-follow" aria-label="Continue with Sangharsh Jadhav">
-		<p>Continue the conversation</p>
+	<aside class="article-follow" aria-label="Continue with {{ config.extra.site_name }}">
+		<p>{{ macros_translate::translate(key="article_continue", default=site_defaults.article_continue, language_strings=site_strings) }}</p>
 		<div class="hero-actions">
-			<a class="button primary" href="https://www.linkedin.com/in/thesangha" target="_blank" rel="noopener noreferrer">Follow on LinkedIn</a>
-			<a class="button secondary" href="https://substack.com/@selfjournals" target="_blank" rel="noopener noreferrer">Read on Substack</a>
+			<a class="button primary" href="{{ config.extra.identity.linkedin }}" target="_blank" rel="noopener noreferrer">{{ macros_translate::translate(key="article_follow_linkedin", default=site_defaults.article_follow_linkedin, language_strings=site_strings) }}</a>
+			<a class="button secondary" href="{{ config.extra.identity.substack_profile }}" target="_blank" rel="noopener noreferrer">{{ macros_translate::translate(key="article_read_substack", default=site_defaults.article_read_substack, language_strings=site_strings) }}</a>
 		</div>
 	</aside>
 </article>

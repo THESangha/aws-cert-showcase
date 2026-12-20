@@ -1,3 +1,5 @@
+@use "legacy-portfolio";
+@use "legacy-editorial";
 @use "../themes/duckquill/sass/mods/no-edge-highlight";
 @use "../themes/duckquill/sass/mods/modern-hr";
 @use "../themes/duckquill/sass/mods/modern-headings";
@@ -7,4 +9,7 @@
 @use "layout";
 @use "header-footer";
 @use "components";
-@include tokens.normalize;
+@use "normalization";
+@use "home";
+@include normalization.normalize;
+@include home.styles;
