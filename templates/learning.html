@@ -3,12 +3,12 @@
 
 {% block content %}
 {{ segment::open(section_id="learning-hub", heading_id="learning-title", segment_class="learning-hub layout-docs") | safe }}
-  <header>
+  <header{% if section.extra.left_align_intro %} class="learning-header--left-aligned"{% endif %}>
     <p class="eyebrow">Guided learning</p>
     <h1 id="learning-title">{{ section.title }}</h1>
     {% if section.description %}<p class="learning-description">{{ section.description }}</p>{% endif %}
   </header>
-  <div class="learning-content prose{% if section.extra.center_intro %} learning-content--centered{% endif %}">
+  <div class="learning-content prose{% if section.extra.left_align_intro %} learning-content--left-aligned{% endif %}">
     {{ section.content | safe }}
   </div>
   {% if section.pages %}

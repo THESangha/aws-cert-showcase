@@ -1683,6 +1683,12 @@
     margin-block-start: var(--grid-gutter) !important;
   }
 
+  #main-content #learning-hub .segment__inner > :is(.learning-header--left-aligned, .learning-content--left-aligned) {
+    grid-column: 1 / -1 !important;
+    justify-self: start;
+    margin-inline: 0;
+  }
+
   #main-content .segment__inner > .learning-content:has(> .learning-grid) {
     display: grid;
     grid-template-columns: var(--grid-template-columns) !important;
