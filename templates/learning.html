@@ -8,7 +8,7 @@
     <h1 id="learning-title">{{ section.title }}</h1>
     {% if section.description %}<p class="learning-description">{{ section.description }}</p>{% endif %}
   </header>
-  <div class="learning-content prose">
+  <div class="learning-content prose{% if section.extra.center_intro %} learning-content--centered{% endif %}">
     {{ section.content | safe }}
   </div>
   {% if section.pages %}

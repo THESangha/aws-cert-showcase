@@ -64,6 +64,7 @@ Color guidance:
 
 ## Layout, spacing, and shape
 
+- When a standalone text content block needs separation below it, use `--rhythm` with a 1.5rem fallback. Avoid indiscriminate bottom padding on nested containers, cards, or navigation where spacing is already managed.
 - Use a 4/8/12-column grid for mobile/tablet/desktop, with 16px mobile and 24px tablet/desktop gutters. Side margins are 32px/48px/76px; content is capped at 1280px. Editorial prose uses the shared 696px measure (the current 68ch measure rounded to the 4px baseline).
 - Use full-width segments alternating `--surface-primary` and `--surface-secondary`; the contact segment uses `--surface-contact` with `--ink-on-contact` and the contact-specific secondary/link tokens. A 1px inset divider separates segments.
 - Segment padding is 64px mobile, 80px tablet, and 96px desktop; heading-to-content spacing is 32px until desktop, then 48px. Cards use a 24px radius, equal padding of 24px mobile and 32px tablet/desktop, and 16px/24px grid gaps. Cards have no fixed height or heavy shadow.

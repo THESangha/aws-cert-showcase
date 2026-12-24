@@ -239,6 +239,19 @@ async function audit(page, width) {
       if (Math.abs(readingNote.getBoundingClientRect().width - expectedWidth) > 0.5) {
         failures.push("reading note width changes with fallback font metrics");
       }
+      const expectedPadding = Number.parseFloat(getComputedStyle(document.documentElement).fontSize) * 1.5;
+      if (Number.parseFloat(noteStyle.paddingBottom) < expectedPadding) {
+        failures.push("reading note is missing bottom spacing");
+      }
+      const jump = document.querySelector(".reading-hub > .resource-jump");
+      if (jump && Number.parseFloat(getComputedStyle(jump).paddingBottom) < expectedPadding) {
+        failures.push("reading section navigation is missing bottom spacing");
+      }
+      for (const link of document.querySelectorAll(".reading-hub > .resource-jump a")) {
+        if (link.getBoundingClientRect().height < 44) {
+          failures.push(`reading section link is shorter than 44px: ${link.textContent.trim()}`);
+        }
+      }
       if (previousFont) readingNote.style.setProperty("font-family", previousFont, previousPriority);
       else readingNote.style.removeProperty("font-family");
     }

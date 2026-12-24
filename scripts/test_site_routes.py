@@ -347,13 +347,15 @@ class SiteRouteTests(unittest.TestCase):
                 self.assertIn('class="segment learning-hub layout-docs"', html)
                 self.assertNotIn('id="sidebar"', html)
 
-    def test_networking_listing_omits_empty_sidebar_and_preserves_credit(self):
+    def test_networking_listing_omits_empty_sidebar_and_retains_license_notice(self):
         html = (self.site_dir / "learning" / "networking" / "index.html").read_text(
             encoding="utf-8"
         )
+        notice = (self.site_dir / "third-party-notices.txt").read_text(encoding="utf-8")
         self.assertNotIn('id="sidebar"', html)
-        self.assertIn("This learning path adapts", html)
-        self.assertIn("third-party-notices.txt", html)
+        self.assertNotIn("This learning path adapts", html)
+        self.assertIn("Copyright (c) 2026 Matt Black", notice)
+        self.assertIn("MIT License", notice)
 
     def test_spacing_and_type_tokens_are_shared_across_breakpoints(self):
         compiled = "".join(

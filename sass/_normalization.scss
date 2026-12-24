@@ -85,6 +85,15 @@
     max-width: var(--container-read);
     font-size: var(--text-base);
     line-height: var(--line-height-body);
+    padding-block-end: var(--rhythm, 1.5rem);
+  }
+
+  #main-content > .reading-hub > .resource-jump {
+    padding-block-end: var(--rhythm, 1.5rem);
+  }
+
+  #main-content .reading-hub > .resource-jump a {
+    min-height: var(--tap-target-min-height);
   }
 
   #main-content .segment__inner > :is(header, h2) {

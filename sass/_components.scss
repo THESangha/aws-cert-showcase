@@ -318,6 +318,16 @@ a.external::after {
   align-items: stretch;
 }
 
+.learning-hub .learning-content--centered {
+  padding-bottom: var(--rhythm, 1.5rem);
+}
+
+@media (min-width: 1201px) {
+  .learning-hub .learning-content--centered {
+    margin-inline: auto;
+  }
+}
+
 @media (max-width: $breakpoint-tablet) {
   .metrics-bar,
   .hero-stats {

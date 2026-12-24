@@ -30,6 +30,7 @@ Act as the developer for Sangharsh Jadhav’s professional website. Make focused
 - Treat performance as a first-class usability requirement. Avoid heavy assets, unnecessary scripts, remote fonts, blocking third parties, runtime APIs, and oversized article indexes; follow the measured budgets in the design system.
 - Keep navigation understandable: compact header, collapsible small-screen navigation, public site map, clear appearance control, and footer navigation.
 - Use responsive layouts that work on narrow screens without horizontal overflow.
+- Give standalone text content blocks bottom separation when needed, using `--rhythm` with a 1.5rem fallback; avoid compounding spacing on nested containers, cards, and navigation.
 - Preserve keyboard access, semantic landmarks, focus visibility, clear labels, and reduced-motion considerations.
 - Keep page reading natural; avoid full-page scroll traps, fixed footers covering content, or unnecessary interruptions.
 - Preserve authored page copy, section order, and content placement during visual work unless the user explicitly requests content changes. Treat the live site as a visual reference, not as the source of truth for locally curated copy.
